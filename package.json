@@ -1,0 +1,20 @@
+{
+  "name": "got-a-minute",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
+    "verify": "biome check --error-on-warnings && tsc && node --test",
+    "fix": "biome check --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "22.20.8",
+    "typescript": "7.0.2"
+  }
+}

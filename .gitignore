@@ -1,0 +1,12 @@
+node_modules
+.DS_Store
+
+# 실제 번호와 키는 .env에, 녹음·대화 기록처럼 실행 중에 생긴 데이터는 data/에 둬요.
+.env
+.env.*
+!.env.example
+/data/
+
+# 에이전트가 이 컴퓨터에만 두는 설정과 작업 폴더예요.
+.claude/settings.local.json
+.claude/worktrees/
