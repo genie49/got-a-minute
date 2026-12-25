@@ -2,11 +2,14 @@
 
 가상 친구가 실제 전화로 말을 걸어와서, 틈틈이 수다를 떨다 보면 영어가 익숙해지는 도구예요. 독립 앱이 아니라 Muse나 Claude Code 같은 에이전트(아래에서는 호스트)에 붙어서 동작해요.
 
-- 호스트가 시켜서 전화를 걸기도 하고, 사용자가 뭐 하는지 궁금해진 친구가 스스로 걸기도 해요. 수업이 아니라 친구와 떠드는 느낌이 핵심이에요.
-- 통화가 끝난 뒤의 피드백은 친구가 아니라 호스트가 해요.
-- 친구는 최대 두 명이에요. 지금은 [Maisie와 Victor](docs/decisions/0004-friend-voices.md)이고, 친구마다 전화번호 하나와 전담 에이전트 하나를 둬요.
+- 친구가 걸어오기도 하고 사용자가 먼저 걸기도 해요. 수업이 아니라 친구와 떠드는 느낌이 핵심이에요.
+- 언제 왜 전화할지, 통화 뒤에 무엇을 피드백할지, 일정을 어떻게 짤지는 친구가 아니라 [호스트가 MCP로 총괄해요](docs/decisions/0008-host-runs-learning.md).
+- [그룹 하나에 API 키 하나](docs/decisions/0007-groups-and-people.md)가 있고, 그 안에 친구 두 명과 서로 친한 사용자 여러 명이 있어요. 친구마다 기억을 따로 둬요.
+- 친구는 그룹마다 여자 한 명과 남자 한 명, 두 명이에요. [Maisie와 Victor](docs/decisions/0004-friend-voices.md)이고, 친구마다 전화번호 하나와 전담 에이전트 하나를 둬요.
 - 사용자는 영어로 말하다가 [한국어를 섞기도 해요](docs/decisions/0005-mixed-speech.md). 친구는 알아듣고, 영어로만 대답하면서 막힌 표현을 자연스럽게 영어로 돌려줘요.
-- 전화는 [한국AI통신](docs/decisions/0002-phone-provider.md), 듣기와 말하기는 [ElevenLabs](docs/decisions/0003-voice-provider.md), 답을 만드는 LLM은 [OpenRouter로 부르는 Nemotron과 예비 GLM](docs/decisions/0006-language-model.md)으로 정했어요. LLM은 중국에 있는 서버로 부르지 않아요. 정하지 않은 것을 정해진 것처럼 코드나 문서에 쓰지 않아요.
+- 전화는 [한국AI통신](docs/decisions/0002-phone-provider.md), 듣기와 말하기는 [ElevenLabs](docs/decisions/0003-voice-provider.md), 답을 만드는 LLM은 [OpenRouter로 부르는 Nemotron과 예비 GLM](docs/decisions/0006-language-model.md)으로 정했어요. LLM은 중국에 있는 서버로 부르지 않아요. 데이터는 [PostgreSQL에 저장하고 Railway에 배포해요](docs/decisions/0009-postgres-on-railway.md). 정하지 않은 것을 정해진 것처럼 코드나 문서에 쓰지 않아요.
+
+사용자가 정한 요구사항 전체는 [docs/requirements.md](docs/requirements.md)에 있어요.
 
 ## 작업 방법
 
@@ -53,6 +56,7 @@ push한 것은 나중에 지워도 남는다고 봐요. 그래서 번호, 키, �
 
 ## 기록과 보고
 
+- 배우는 방법이나 기억처럼 답이 뻔하지 않은 것은 [논문을 근거로 실험해서](docs/decisions/0010-experiments.md) 정하고, 실패한 실험도 `docs/experiments/`에 리포트를 남겨요.
 - 나중에 이유를 다시 물을 만한 결정은 `docs/decisions/번호-제목.md`에 짧게 남겨요. 무엇을, 왜, 버린 대안, 정한 사람(사용자나 에이전트), 확신도를 적어요. 형식은 [첫 기록](docs/decisions/0001-solo-public-harness.md)을 따라요. 결정을 뒤집을 때는 새 기록을 쓰고 옛 기록에 링크를 달아요.
 - 보고는 결론과 사용자가 정할 것부터 적어요. 읽거나 실행해서 확인한 것만 단정하고, 확인하지 못한 것은 무엇을 왜 못 봤는지 적어요.
 - 문서와 주석은 한국어 해요체로, 코드 식별자는 영어로 써요.
