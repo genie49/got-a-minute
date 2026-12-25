@@ -6,7 +6,7 @@
 - 통화가 끝난 뒤의 피드백은 친구가 아니라 호스트가 해요.
 - 친구는 최대 두 명이에요. 지금은 [Maisie와 Victor](docs/decisions/0004-friend-voices.md)이고, 친구마다 전화번호 하나와 전담 에이전트 하나를 둬요.
 - 사용자는 영어로 말하다가 [한국어를 섞기도 해요](docs/decisions/0005-mixed-speech.md). 친구는 알아듣고, 영어로만 대답하면서 막힌 표현을 자연스럽게 영어로 돌려줘요.
-- 전화는 [한국AI통신](docs/decisions/0002-phone-provider.md), 듣기와 말하기는 [ElevenLabs](docs/decisions/0003-voice-provider.md)로 정했고, 답을 만드는 LLM은 아직 정하지 않았어요. 정하지 않은 것을 정해진 것처럼 코드나 문서에 쓰지 않아요.
+- 전화는 [한국AI통신](docs/decisions/0002-phone-provider.md), 듣기와 말하기는 [ElevenLabs](docs/decisions/0003-voice-provider.md), 답을 만드는 LLM은 [OpenRouter로 부르는 Nemotron과 예비 GLM](docs/decisions/0006-language-model.md)으로 정했어요. LLM은 중국에 있는 서버로 부르지 않아요. 정하지 않은 것을 정해진 것처럼 코드나 문서에 쓰지 않아요.
 
 ## 작업 방법
 

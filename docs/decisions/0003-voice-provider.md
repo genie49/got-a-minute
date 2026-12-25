@@ -5,7 +5,7 @@
 ## 무엇을
 
 - 친구는 듣기(STT), 답 만들기(LLM), 말하기(TTS)를 이어 붙여 만들어요. 음성을 받아 음성으로 바로 답하는 라이브 모델은 쓰지 않아요.
-- 듣기와 말하기는 둘 다 [ElevenLabs](https://elevenlabs.io)에 맡겨요. 듣기는 Scribe v3 Live, 말하기는 Eleven v4 Turbo예요. LLM은 아직 정하지 않았어요.
+- 듣기와 말하기는 둘 다 [ElevenLabs](https://elevenlabs.io)에 맡겨요. 듣기는 Scribe v3 Live, 말하기는 Eleven v4 Turbo예요. LLM은 [0006](0006-language-model.md)에서 정했어요.
 - 친구는 20대 여자 한 명과 20대 남자 한 명이고, 둘 다 원어민 영어로 말해요. 이름과 목소리는 [0004](0004-friend-voices.md)에서 정했어요.
 - 통화 음성과 글은 ElevenLabs에 기본으로 남아요. 통화가 끝난 뒤 간단히 지울 수 있으면 지우고, 복잡하면 그대로 둬요.
 
