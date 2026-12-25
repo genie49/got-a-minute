@@ -1,4 +1,5 @@
 import { Loudness } from "./loudness.ts";
+import { NoiseGate } from "./noise-gate.ts";
 import type { Brain, Ears, Heard, Line, Listening, Message, Voice } from "./parts.ts";
 import { Reply } from "./reply.ts";
 import { CALLED_YOU, callRules, MISSED, PICKED_UP, QUIET } from "./signs.ts";
@@ -113,6 +114,7 @@ class Conversation {
   private readonly listening: Listening;
   private readonly speaker: Speaker;
   private readonly loudness = new Loudness();
+  private readonly gate = new NoiseGate();
   private readonly said: Said[] = [];
   private turn: Turn;
   /** 확정해 달라고 하고 기다리는 차례예요. 그동안 온 글은 친구가 말하기 시작했어도 이 차례의 것이에요. */
@@ -157,7 +159,7 @@ class Conversation {
       line.onHangUp(() => resolve("user hung up"));
       line.onAudio((audio) => {
         this.loudness.hear(audio, this.now());
-        this.listening.hear(audio);
+        for (const sound of this.gate.pass(audio)) this.listening.hear(sound);
       });
       line.onPickUp(() => {
         this.floorOpenAt = this.now();

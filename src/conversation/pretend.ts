@@ -10,6 +10,8 @@ const LOUD = 0x20;
 const SILENT = 0xff;
 /** 소리만으로는 말하는 줄 모를 만큼 작은 목소리예요. */
 export const SOFT = 0xf0;
+/** 스피커폰에서 되돌아온 친구의 목소리예요. 휴대전화가 100분의 1로 줄여요. */
+export const ECHO = 0xf5;
 /** 카페 소음이나 옆 사람의 말처럼 멀리서 나는 소리예요. 전화기에 대고 한 말의 9분의 1쯤 돼요. */
 export const FAINT = 0xd0;
 /** 찻길 옆처럼 말소리의 4분의 1쯤 되는 소음이에요. */
@@ -71,6 +73,8 @@ export class PretendCall {
   private settling = Infinity;
   private leftover = "";
   private isRespelled = false;
+  /** 받아쓰기에 소리가 갔는지. 조용한 소리만 갔으면 그동안 한 말은 적히지 않아요. */
+  private hasReachedEars = false;
 
   constructor(t: TestContext, friend: Friend, caller: Options["caller"] = "friend") {
     mock.timers.enable({ apis: ["setTimeout", "setInterval", "Date"] });
@@ -98,7 +102,9 @@ export class PretendCall {
             this.onHeard = onHeard;
             const hearing = setInterval(() => this.hear(), HEAR_EVERY_MS);
             return {
-              hear: () => {},
+              hear: (audio) => {
+                this.hasReachedEars ||= audio.some((byte) => byte !== SILENT);
+              },
               settle: () => void this.settle(),
               close: () => clearInterval(hearing),
             };
@@ -151,7 +157,9 @@ export class PretendCall {
   async says(text: string, finished = true): Promise<void> {
     const words = text.split(" ");
     for (const [index, word] of words.entries()) {
+      this.hasReachedEars = false;
       await this.pass(WORD_MS, this.voice);
+      if (!this.hasReachedEars) continue;
       const isLast = index === words.length - 1;
       this.spoken.push({ word, at: Date.now(), finished: isLast && finished });
     }

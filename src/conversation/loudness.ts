@@ -24,6 +24,12 @@ const LEVELS = Float64Array.from({ length: 256 }, (_, byte) => {
   return ((((bits & 0x0f) << 3) + 0x84) << ((bits & 0x70) >> 4)) - 0x84;
 });
 
+export function loudnessOf(audio: PhoneAudio): number {
+  let sum = 0;
+  for (const byte of audio) sum += LEVELS[byte] ?? 0;
+  return sum / audio.length;
+}
+
 /**
  * 받아쓴 글은 소리보다 늦게 와요. 말을 멈춘 때와 말이 겹친 때를 바로 알려고 소리의 크기도 직접 봐요.
  */
@@ -41,9 +47,7 @@ export class Loudness {
   private usual = FAINTEST_VOICE;
 
   hear(audio: PhoneAudio, now: number): void {
-    let sum = 0;
-    for (const byte of audio) sum += LEVELS[byte] ?? 0;
-    const level = sum / audio.length;
+    const level = loudnessOf(audio);
     this.loudest = Math.max(this.loudest, level);
     this.noise = level < this.noise ? level : this.noise + (level - this.noise) * NOISE_RISE;
     if (level < FAINTEST_VOICE || level < this.noise * ABOVE_NOISE) return;

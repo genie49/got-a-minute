@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { type TestContext, test } from "node:test";
-import { FAINT, type Friend, NOISY, PretendCall, SOFT, WORD_MS } from "./pretend.ts";
+import { ECHO, FAINT, type Friend, NOISY, PretendCall, SOFT, WORD_MS } from "./pretend.ts";
 
 /** 첫마디를 나누고 사용자가 말할 차례까지 온 통화예요. */
 async function chatting(t: TestContext, friend: Friend, voice?: number): Promise<PretendCall> {
@@ -539,6 +539,21 @@ test("친구가 말할 때 옆 사람이 말해도 멈칫하지 않아요", asyn
   await call.pass(6000);
   assert.deepEqual(finished(call), [STORY]);
   assert.equal(call.count("held"), 0);
+});
+
+test("스피커폰에서 작게 되돌아온 친구의 말은 사용자의 말에 섞이지 않아요", async (t) => {
+  const call = await knowingVoice(t);
+  const { voice } = call;
+  await call.says("What happened today?");
+  await call.pass(1500);
+  call.voice = ECHO;
+  await call.says("So I was at the bus stop");
+  await call.pass(4000);
+  call.voice = voice;
+  await call.says("Which bus stop was it?");
+  await call.pass(3000);
+  assert.deepEqual(finished(call).slice(0, 1), [STORY]);
+  assert.equal(lastHeard(call), "Which bus stop was it?");
 });
 
 test("스피커폰으로 바꿔 갑자기 작아진 목소리도, 한 번 알아들으면 바로 멈춰요", async (t) => {
