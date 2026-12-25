@@ -1,6 +1,6 @@
 import type { Heard } from "./parts.ts";
-import { STUCK } from "./signs.ts";
-import { sameWords } from "./turn-taking.ts";
+import { CALLED_YOU, PICKED_UP, STUCK } from "./signs.ts";
+import { sameWords, wordsIn } from "./turn-taking.ts";
 
 /** 오간 말 한 줄이에요. note는 말이 아니라 통화에서 일어난 일이에요. */
 export interface Said {
@@ -42,6 +42,12 @@ export class Turn {
     return this.note !== "" || this.hasWords;
   }
 
+  /** 전화가 이어지자마자 한 "여보세요?" 같은 말뿐인지예요. 두 낱말까지는 그렇게 봐요. */
+  get isOnlyHello(): boolean {
+    const isOpening = this.note === PICKED_UP || this.note === CALLED_YOU;
+    return isOpening && wordsIn(this.text).length <= 2;
+  }
+
   /** 아직 확정되지 않은 말이 있는지 */
   get isOpen(): boolean {
     return this.fresh !== "";
@@ -80,9 +86,11 @@ export class Turn {
   }
 
   said(): Said[] {
+    // 받으면서 한 "여보세요?"는 매번 다른 말로 적혀요. 그대로 전하면 친구가 하지도 않은 말을 되물어요.
+    const words = this.isOnlyHello ? "" : this.text;
     const said: Said[] = [
       { who: "note", text: this.note },
-      { who: "user", text: this.text },
+      { who: "user", text: words },
       { who: "note", text: this.isStuck ? STUCK : "" },
     ];
     return said.filter(({ text }) => text);

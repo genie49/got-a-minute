@@ -71,8 +71,8 @@ class Transcript implements Listening {
   }
 
   settle(): void {
+    // 끊긴 동안 쌓인 소리는 이어지자마자 확정하면 짧은 말이 사라져서, 글이 먼저 오게 둬요.
     if (this.isOpen) this.sendWaiting(true);
-    else this.tell("", true);
   }
 
   close(): void {

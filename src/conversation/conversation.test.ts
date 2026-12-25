@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { type TestContext, test } from "node:test";
-import { type Friend, NOISY, PretendCall, SOFT, WORD_MS } from "./pretend.ts";
+import { FAINT, type Friend, NOISY, PretendCall, SOFT, WORD_MS } from "./pretend.ts";
 
 /** 첫마디를 나누고 사용자가 말할 차례까지 온 통화예요. */
-async function chatting(t: TestContext, friend: Friend): Promise<PretendCall> {
+async function chatting(t: TestContext, friend: Friend, voice?: number): Promise<PretendCall> {
   const call = new PretendCall(t, friend);
+  if (voice) call.voice = voice;
   await call.pickUp();
   await call.pass(200);
   await call.says("Hello?");
@@ -63,6 +64,20 @@ test("전화를 받자마자 한 말이 인사가 아니면 거기에 답해요"
   assert.deepEqual(finished(call), ["Oh, call me later then!"]);
 });
 
+test("받으면서 한 인사는 다른 말로 적힐 때가 많아서 모델에 전하지 않아요", async (t) => {
+  const call = new PretendCall(t, okay);
+  await call.pickUp();
+  await call.says("배달이요");
+  await call.pass(3000);
+  await call.says("I just got home");
+  await call.pass(3000);
+  assert.deepEqual(lastAsked(call), [
+    { role: "user", content: "[They just picked up the phone.]" },
+    { role: "assistant", content: "Hey! Got a minute?" },
+    { role: "user", content: "I just got home" },
+  ]);
+});
+
 test("사용자가 건 전화는 받으면서 친구가 먼저 말해요", async (t) => {
   const call = new PretendCall(t, () => "Hey, what's up?", "user");
   await call.pickUp();
@@ -100,13 +115,32 @@ test("잠깐 쉬었다가 한 문장을 더 해도 늦지 않게 답해요", asy
   assert.ok(gap <= 1000, `${gap}ms`);
 });
 
-test("소리로는 모를 만큼 작게 말해도 글을 보고 답해요", async (t) => {
+test("확정되면서 낱말 끝의 s만 바뀌면, 미리 준비한 답을 그대로 말해요", async (t) => {
   const call = await chatting(t, okay);
-  call.voice = SOFT;
+  call.missesPlurals = true;
+  await call.says("I bought three apples");
+  const gap = await gapWithin(call, 3000);
+  assert.ok(gap <= 1000, `${gap}ms`);
+  assert.equal(call.asked.length, 1);
+});
+
+test("소리로는 모를 만큼 작게 들리는 전화에서도 글을 보고 답해요", async (t) => {
+  const call = await chatting(t, okay, SOFT);
   await call.says("I went to the store");
   await call.pass(3000);
   assert.equal(lastHeard(call), "I went to the store");
   assert.equal(call.count("started"), 1);
+});
+
+test("말하다가 잠깐 쉴 때는 확정하지 않아서, 문장이 토막 나지 않아요", async (t) => {
+  const call = await chatting(t, okay);
+  const before = call.settles;
+  await call.says("So I will bring", false);
+  await call.pass(500);
+  await call.says("some coffee");
+  await call.pass(3000);
+  assert.equal(call.settles, before + 1);
+  assert.equal(lastHeard(call), "So I will bring some coffee");
 });
 
 const waitsForNoun: Friend = (heard) => {
@@ -131,6 +165,9 @@ test("낱말을 못 찾고 오래 막혀 있으면 거들어요", async (t) => {
   await call.pass(5000);
   assert.match(lastHeard(call), /^So yesterday I went to the\n\[They got stuck/);
   assert.deepEqual(finished(call), ["The convenience store?"]);
+  // 기다리는 방법까지 알려 주면 거들 차례에도 가끔 더 기다려요.
+  const canWait = call.asked.map(([rules]) => rules?.content.includes("[listening]"));
+  assert.deepEqual(canWait, [true, false]);
 });
 
 test("거들려는 참에 말을 이으면 거들지 않아요", async (t) => {
@@ -190,7 +227,7 @@ test("말끝을 맺지 않았으면 더 기다렸다가 말해요", async (t) =>
   const call = await chatting(t, okay);
   await call.says("I think", false);
   const gap = await gapWithin(call, 4000);
-  assert.ok(gap >= 1400 && gap <= 1800, `${gap}ms`);
+  assert.ok(gap >= 1450 && gap <= 1800, `${gap}ms`);
 });
 
 test("억양이 강해서 글이 올 때마다 달라져도, 확정된 글로 늦지 않게 답해요", async (t) => {
@@ -198,7 +235,7 @@ test("억양이 강해서 글이 올 때마다 달라져도, 확정된 글로 �
   call.hasAccent = true;
   await call.says("I went to the store and bought rice balls");
   const gap = await gapWithin(call, 4000);
-  assert.ok(gap <= 1200, `${gap}ms`);
+  assert.ok(gap <= 1400, `${gap}ms`);
   assert.equal(lastHeard(call), "I went to the store and bought rice balls");
   assert.equal(call.count("started"), 1);
 });
@@ -235,7 +272,7 @@ test("글이 늦게 올 때 잠깐 쉬었다가 말을 이어도, 그 위로 말
 
 test("늘 시끄러운 곳에서도 늦지 않게 답해요", async (t) => {
   const call = await chatting(t, okay);
-  call.background = NOISY;
+  call.background = FAINT;
   await call.pass(4000);
   await call.says("I went to the store");
   const gap = await gapWithin(call, 3000);
@@ -247,7 +284,7 @@ test("글이 늦게 와도, 확정해 달라고 해서 늦지 않게 답해요",
   call.lagMs = 900;
   await call.says("cookies");
   const gap = await gapWithin(call, 3000);
-  assert.ok(gap <= 1200, `${gap}ms`);
+  assert.ok(gap <= 1500, `${gap}ms`);
 });
 
 test("짧은 대답이 확정되면서 빈 글이 돼도, 그 전에 들은 말에 답해요", async (t) => {
@@ -286,7 +323,7 @@ test("받아쓰기가 한참 밀려도, 늦게 온 말에 답해요", async (t) 
 test("확정된 글이 조금 늦으면, 말하기 전에 기다렸다가 끝까지 들어요", async (t) => {
   const call = await chatting(t, (heard) => (heard.endsWith("and") ? "[listening]" : "Okay."));
   await call.says("I went to the store");
-  await call.pass(280);
+  await call.pass(400);
   // 마지막 낱말만 글이 밀려서, 확정된 글에야 들어 있어요.
   call.lagMs = 5000;
   call.settleMs = 900;
@@ -302,7 +339,7 @@ test("확정된 글이 늦게 와도, 그 전에 온 글로 답하고 두 번 �
     call.moments.length = 0;
     await call.says("I went to the", false);
     const gap = await gapWithin(call, 5000);
-    assert.ok(gap <= 2100, `${gap}ms`);
+    assert.ok(gap <= 2300, `${gap}ms`);
     assert.equal(lastHeard(call), "I went to the");
     assert.equal(call.count("started"), 1);
   }
@@ -315,7 +352,7 @@ test("확정된 글이 늦게 오는 동안 글이 계속 바뀌어도, 오자�
   for (const line of ["I went to the store", "and bought rice balls"]) {
     await call.says(line);
     const gap = await gapWithin(call, 4000);
-    assert.ok(gap <= 2300, `${gap}ms`);
+    assert.ok(gap <= 2500, `${gap}ms`);
     assert.equal(lastHeard(call), line);
   }
 });
@@ -473,6 +510,48 @@ test("맞장구로 시작해서 길게 끼어들어도, 말하는 동안 다시 
   assert.equal(call.count("gave way"), 1);
 });
 
+// ---- 멀리서 말소리가 날 때 ----
+
+/** 몇 마디를 주고받아서, 사용자의 목소리가 평소에 얼마나 큰지 알게 된 통화예요. */
+async function knowingVoice(t: TestContext): Promise<PretendCall> {
+  const call = await chatting(t, (heard) => (heard.includes("happened") ? STORY : "Okay."));
+  await call.says("I'm home now");
+  await call.pass(2000);
+  call.moments.length = 0;
+  return call;
+}
+
+test("옆 사람의 말이 적혔다가 확정하면서 사라지면, 답하지 않고 기다려요", async (t) => {
+  const call = await knowingVoice(t);
+  call.voice = FAINT;
+  call.settlesEmpty = true;
+  await call.says("Dinner is almost ready, guys!");
+  await call.pass(4000);
+  assert.deepEqual(call.moments, []);
+});
+
+test("친구가 말할 때 옆 사람이 말해도 멈칫하지 않아요", async (t) => {
+  const call = await knowingVoice(t);
+  await call.says("What happened today?");
+  await call.pass(2000);
+  call.voice = FAINT;
+  await call.says("Dinner is almost ready, guys!");
+  await call.pass(6000);
+  assert.deepEqual(finished(call), [STORY]);
+  assert.equal(call.count("held"), 0);
+});
+
+test("스피커폰으로 바꿔 갑자기 작아진 목소리도, 한 번 알아들으면 바로 멈춰요", async (t) => {
+  const call = await knowingVoice(t);
+  call.voice = FAINT;
+  await call.says("So tell me what happened today?");
+  await call.pass(3500);
+  assert.equal(lastHeard(call), "So tell me what happened today?");
+  assert.equal(call.isFriendSpeaking, true);
+  await call.says("wait which bus stop?");
+  assert.equal(call.isFriendSpeaking, false);
+});
+
 // ---- 확정한 말이 한 번 더 적힐 때 ----
 
 test("첫인사가 바로 한 번 더 적혀도 첫마디를 끝까지 해요", async (t) => {
@@ -509,9 +588,22 @@ test("친구가 말할 때 기침했는데 방금 한 말이 한 번 더 적혀�
   assert.equal(call.count("gave way"), 0);
 });
 
-test("한참 뒤에 조용한데 방금 한 말이 한 번 더 적혀도 멈추지 않아요", async (t) => {
+test("시끄러운 곳에서 방금 한 말이 다르게 한 번 더 적혀도 멈추지 않아요", async (t) => {
   const call = await chatting(t, tellsStory);
   call.hasLeftovers = true;
+  call.hasAccent = true;
+  call.background = NOISY;
+  await call.pass(4000);
+  await call.says("What happened today?");
+  await call.pass(8000);
+  assert.deepEqual(finished(call), [STORY]);
+  assert.equal(call.count("gave way"), 0);
+});
+
+test("조용한데 한참 뒤에 엉뚱한 말이 적혀도 멈추지 않아요", async (t) => {
+  const call = await chatting(t, tellsStory);
+  call.hasLeftovers = true;
+  call.hasAccent = true;
   call.leftoverAfterMs = 4000;
   await call.says("What happened today?");
   await call.pass(8000);
@@ -591,7 +683,6 @@ test("상대가 끊으면 오간 말을 순서대로 돌려줘요", async (t) =>
   await call.hangUp();
   assert.deepEqual(await call.said, [
     { who: "note", text: "[They just picked up the phone.]" },
-    { who: "user", text: "Hello?" },
     { who: "friend", text: "Hey! Got a minute?" },
     { who: "user", text: "I went to the store" },
     { who: "friend", text: "Oh nice! What did you get?" },

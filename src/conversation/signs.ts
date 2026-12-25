@@ -12,11 +12,15 @@ const LISTENING = /^\W*listening\W*(?:$|\])/i;
 /** 이 말을 마치면 전화를 끊겠다는 표시 */
 const HANG_UP = /\[\s*hang(?:s|ing)?[ -]up\s*\]/gi;
 
-export const CALL_RULES = `How the phone call reaches you
-- Your friend often stops in the middle of a sentence to look for a word, and you get what they have said so far. If it sounds like they haven't finished, answer only [listening] and they will go on. For example: "My sister wants to", "I think-", "그 뭐지?"
-- A line in square brackets is not something your friend said. It tells you what just happened on the call. When it says they got stuck, don't answer [listening] again. Say the word you think they were looking for, or ask about it.
+const WAIT = `- Your friend often stops in the middle of a sentence to look for a word, and you get what they have said so far. If it sounds like they haven't finished, answer only [listening] and they will go on. For example: "My sister wants to", "I think-", "그 뭐지?"`;
+const ALWAYS = `- A line in square brackets is not something your friend said. It tells you what just happened on the call. When it says they got stuck, say the word you think they were looking for, or ask about it.
 - When one of your own lines ends with a dash (—), your friend started talking there and never heard the rest. Go with what they said. Come back to your point only if it still matters.
 - When your friend has to go, or says bye or good night, say a quick goodbye and end that line with [hang up]. That ends the call.`;
+
+/** 거들 차례에도 기다리는 방법을 알려 주면, 가끔은 거들지 않고 더 기다리겠다고 해요. */
+export function callRules(canWait: boolean): string {
+  return ["How the phone call reaches you", ...(canWait ? [WAIT] : []), ALWAYS].join("\n");
+}
 
 export function isListening(answer: string): boolean {
   return LISTENING.test(answer);

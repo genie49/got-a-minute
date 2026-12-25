@@ -19,9 +19,13 @@ export function isAcknowledgement(text: string): boolean {
   return ONLY_ACKNOWLEDGEMENTS.test(wordsIn(text).join(" "));
 }
 
-/** 문장부호나 대소문자만 바뀐 것은 같은 말로 봐요. */
+/**
+ * 같은 말로 볼 만큼만 바뀌었는지예요. 확정되면서 문장부호가 바뀌거나 "apple"이 "apples"가 될 때가
+ * 많은데, 그래도 대답은 달라지지 않아요.
+ */
 export function sameWords(one: string, other: string): boolean {
-  return wordsIn(one).join(" ") === wordsIn(other).join(" ");
+  const plain = (text: string) => wordsIn(text).map((word) => word.replace(/s$/, ""));
+  return plain(one).join(" ") === plain(other).join(" ");
 }
 
 /** 이미 한 말에 있던 낱말뿐인지예요. */

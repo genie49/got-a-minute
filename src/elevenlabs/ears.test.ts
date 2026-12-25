@@ -79,10 +79,8 @@ test("연결이 끊기면 받아쓰던 말을 마무리하고, 그동안 한 말
   gets("I went to the");
   sockets[0]?.close();
   assert.deepEqual(heard.at(-1), { text: "", finished: false, settled: true });
-  // 끊긴 동안에는 확정해 줄 곳이 없으니 기다리지 않게 해요.
-  listening.settle();
-  assert.equal(heard.length, 3);
   listening.hear(sound(60));
+  listening.settle();
   mock.timers.tick(200);
   start(sockets[1]);
   assert.deepEqual(sentTo(sockets[1]), ["2400ms", "60ms"]);

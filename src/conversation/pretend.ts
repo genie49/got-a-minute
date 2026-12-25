@@ -10,8 +10,10 @@ const LOUD = 0x20;
 const SILENT = 0xff;
 /** 소리만으로는 말하는 줄 모를 만큼 작은 목소리예요. */
 export const SOFT = 0xf0;
-/** 카페처럼 끊이지 않는 소음이에요. 말소리의 9분의 1쯤 돼요. */
-export const NOISY = 0xd0;
+/** 카페 소음이나 옆 사람의 말처럼 멀리서 나는 소리예요. 전화기에 대고 한 말의 9분의 1쯤 돼요. */
+export const FAINT = 0xd0;
+/** 찻길 옆처럼 말소리의 4분의 1쯤 되는 소음이에요. */
+export const NOISY = 0xc0;
 /** 사람도 친구도 낱말 하나를 이만큼에 말해요. */
 export const WORD_MS = 300;
 
@@ -41,13 +43,15 @@ export class PretendCall {
   leftoverAfterMs = 650;
   /** 억양이 강해서, 확정하기 전에는 같은 말이 올 때마다 다르게 적혀요. */
   hasAccent = false;
+  /** 확정하기 전에는 낱말 끝의 s가 빠져서 적혀요. */
+  missesPlurals = false;
   /** 확정하면서 빈 글이 돼요. 한참 조용하다가 짧게 한 말이 가끔 이래요. */
   settlesEmpty = false;
   /** 확정된 글이 오기까지 걸리는 시간 */
   settleMs = SETTLE_MS;
   /** 확정해 달라는 말을 듣지 못해서, 확정된 글이 오지 않아요. */
   missesSettles = false;
-  /** 받아쓰기 연결이 끊겼어요. 그동안 한 말은 다시 이어진 뒤에 적혀요. */
+  /** 받아쓰기 연결이 끊겼어요. 그동안 한 말은 다시 이어진 뒤에 적히고, 확정해 달라는 말은 사라져요. */
   isCutOff = false;
   /** 사용자의 목소리와, 말하지 않을 때 나는 소리 */
   voice = LOUD;
@@ -183,8 +187,9 @@ export class PretendCall {
     if (this.isCutOff) return;
     const spoken = this.spoken.slice(0, this.settling);
     const heard = spoken.filter(({ at }) => at <= Date.now() - this.lagMs);
-    const text = heard.map(({ word }) => word).join(" ") || this.leftover;
+    let text = heard.map(({ word }) => word).join(" ") || this.leftover;
     if (!text) return;
+    if (this.missesPlurals) text = text.replace(/s\b/g, "");
     this.isRespelled = this.hasAccent && !this.isRespelled;
     this.onHeard({
       text: this.isRespelled ? respell(text) : text,
@@ -196,8 +201,7 @@ export class PretendCall {
   private async settle(): Promise<void> {
     this.settles += 1;
     const order = this.settles;
-    if (this.isCutOff) this.onHeard({ text: "", finished: false, settled: true });
-    if (this.isCutOff || this.missesSettles) return;
+    if (this.missesSettles || this.isCutOff) return;
     this.settling = this.spoken.length;
     await later(this.settleMs);
     const spoken = this.spoken.splice(0, this.settling);

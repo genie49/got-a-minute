@@ -1,19 +1,21 @@
 import { Loudness } from "./loudness.ts";
 import type { Brain, Ears, Heard, Line, Listening, Message, Voice } from "./parts.ts";
 import { Reply } from "./reply.ts";
-import { CALL_RULES, CALLED_YOU, MISSED, PICKED_UP, QUIET } from "./signs.ts";
+import { CALLED_YOU, callRules, MISSED, PICKED_UP, QUIET } from "./signs.ts";
 import { Speaker } from "./speaker.ts";
 import { type Said, Turn } from "./turn.ts";
-import { isAcknowledgement, onlyRepeats, sameWords, wordsIn } from "./turn-taking.ts";
+import { isAcknowledgement, onlyRepeats, sameWords } from "./turn-taking.ts";
 
 /** 계속 들을지, 이제 말할지를 이 간격으로 다시 정해요. */
 const STEP_MS = 20;
 
-/**
- * 말이 이만큼 멎으면 그때까지 들은 말을 확정해 달라고 하고, 답을 준비하기 시작해요. 확정하기 전의 글은
- * 마지막 낱말이 빠졌거나, 억양이 강하면 몇 초씩 이렇게 저렇게 바뀌어요. 확정된 글은 0.25초쯤 뒤에 와요.
- */
+/** 말이 이만큼 멎었는데 문장을 끝맺은 것 같으면, 아직 확정되지 않은 글로도 답을 준비해 둬요. */
 const PAUSE_MS = 300;
+/**
+ * 말이 이만큼 멎으면 그때까지 들은 말을 확정해 달라고 해요. 확정된 글은 0.25초쯤 뒤에 와요. 더 일찍
+ * 확정하면 낱말 사이에서 잠깐 쉴 때마다 말이 토막 나서, "rice balls"가 "nice balls"로 적히기도 해요.
+ */
+const SETTLE_AFTER_MS = 600;
 /**
  * 문장을 끝맺은 것 같으면 이만큼, 하다 만 것 같으면 더 기다렸다가 말해요. 끝맺었는지는 받아쓰기도
  * 가끔 틀려서, 정말 하다 만 말이면 모델이 답하지 않고 더 들어요.
@@ -34,14 +36,12 @@ const TEXT_LAG_MS = 300;
 const TEXT_DUE_MS = 1100;
 /** 소리와 글이 이만큼 따로 놀면 둘 중 하나는 말이 아니에요. */
 const UNRELATED_MS = 1500;
-/** 소리가 이만큼 멎지 않았으면 지금도 나고 있는 거예요. */
-const STILL_SOUNDING_MS = 200;
 /** 확정된 글이 이만큼 안 오면, 그때까지 온 글을 믿고 답해요. */
 const SETTLE_WITHIN_MS = 1000;
 /** 이만큼 안 오면 잃어버린 거라서, 다음에 말이 멎을 때 다시 확정해 달라고 해요. */
 const SETTLE_LOST_MS = 3000;
-/** 조용한데도 방금 확정한 말이 한 번 더 적힐 때가 있어요. 거의 확정된 글이 온 지 2초 안에 그래요. */
-const LEFTOVERS_MS = 2200;
+/** 확정한 말이 한 번 더 적힐 때가 있어요. 거의 확정해 달라고 한 지 이만큼 안에 그래요. */
+const LEFTOVERS_MS = 2500;
 
 /** 친구가 말하는 중에 사용자의 말소리가 이만큼 이어지면, 글이 오기 전이라도 일단 멈춰요. */
 const CUTTING_IN_MS = 600;
@@ -119,12 +119,10 @@ class Conversation {
   private settling: Turn | null = null;
   /** 마지막으로 확정해 달라고 한 때 */
   private askedAt = Number.NEGATIVE_INFINITY;
-  /** 마지막으로 확정된 말과, 그 말을 확정해 달라고 한 때와 확정된 글이 온 때 */
-  private settled = {
-    text: "",
-    askedAt: Number.NEGATIVE_INFINITY,
-    heardAt: Number.NEGATIVE_INFINITY,
-  };
+  /** 그때 확정해 달라고 한 구간에서 가장 컸던 소리 */
+  private askedLoudest = 0;
+  /** 마지막으로 확정된 말과, 그 말을 확정해 달라고 한 때 */
+  private lastSettled = { text: "", askedAt: Number.NEGATIVE_INFINITY };
   /** 말할 때를 기다리며 미리 만드는 답 */
   private draft: Reply | null = null;
   /** 지금 하고 있는 말과, 그 말을 하게 한 차례 */
@@ -194,38 +192,35 @@ class Conversation {
     const turn = this.settling ?? this.turn;
     // 확정을 기다리는 동안 온 글은, 늦게 와도 확정해 달라고 하기 전에 한 말이에요.
     const saidBy = this.settling ? this.askedAt : now;
-    const text = turn.hear(this.isLeftover(heard, now) ? { ...heard, text: "" } : heard, saidBy);
+    const text = turn.hear(this.isDoubtful(heard, now) ? { ...heard, text: "" } : heard, saidBy);
     if (!heard.settled) return;
     this.settling = null;
-    if (text) this.settled = { text, askedAt: this.askedAt, heardAt: now };
+    if (!text) return;
+    this.lastSettled = { text, askedAt: this.askedAt };
+    this.loudness.getUsedTo(this.askedLoudest);
   }
 
   /**
-   * 새로 한 말이 아니라 방금 확정한 말이 한 번 더 적힌 것인지예요. 억양이 강하면 "home"이 "홈"으로
-   * 적히기도 해서, 그 뒤로 말소리가 없었으면 다른 낱말이어도 믿지 않아요. 한참 지나서는 말소리가
-   * 없었고 낱말도 같을 때만 믿지 않아요.
+   * 사용자가 한 말로 믿기 어려운 글인지예요. 조용하거나 멀리서 다른 사람이 말할 때도 "Hmm" 같은 글이
+   * 적혀서, 그런 글은 확정돼야 믿어요. 방금 확정한 말은 곧 한 번 더 적히기도 해요. 억양이 강하면 "home"이
+   * "홈"으로 적히기도 해서, 그 뒤로 말소리가 없었으면 다른 낱말이어도 믿지 않아요.
    */
-  private isLeftover({ text, settled }: Heard, now: number): boolean {
+  private isDoubtful({ text, settled }: Heard, now: number): boolean {
     if (this.settling && settled) return false;
-    const isSilent = this.loudness.lastAt < this.settled.askedAt;
-    const repeats = onlyRepeats(text, this.settled.text);
-    const isRecent = now - this.settled.heardAt <= LEFTOVERS_MS;
-    return isRecent ? isSilent || repeats : isSilent && repeats;
+    const { lastSettled, loudness } = this;
+    if (loudness.isFarAway(this.settling ? this.askedLoudest : loudness.loudest)) return true;
+    if (now - lastSettled.askedAt > LEFTOVERS_MS) return false;
+    return loudness.lastAt < lastSettled.askedAt || onlyRepeats(text, lastSettled.text);
   }
 
   private keepListening(now: number): void {
     const { turn } = this;
     if (this.draft && !this.answers(this.draft, turn)) this.dropDraft(this.draft);
-    const quietSince = this.quietSince(turn, now);
-    const quietMs = now - quietSince;
-    if (quietMs >= PAUSE_MS) {
-      const spoke = quietSince > Math.max(this.floorOpenAt, this.askedAt);
-      const isUnsettled = spoke || (turn.isOpen && turn.hasWords);
-      if (isUnsettled && !this.settling) this.settle(now);
-      // 확정을 기다리는 동안에도, 문장이 끝난 글이 와 있으면 넷 중 셋은 그대로 확정돼요.
-      const isSure = turn.finished || !this.mayStillChange(now);
-      if (turn.needsAnswer && isSure) this.draft ??= this.think();
-    }
+    const quietMs = now - this.quietSince(turn, now);
+    if (this.isTimeToSettle(quietMs, now)) this.settle(now);
+    // 문장이 끝난 글이 와 있으면 넷 중 셋은 그대로 확정돼요.
+    const isSure = turn.finished || !this.mayStillChange(now);
+    if (quietMs >= PAUSE_MS && turn.needsAnswer && isSure) this.draft ??= this.think();
     if (!turn.needsAnswer) {
       this.sitInSilence(quietMs, now);
       return;
@@ -233,18 +228,30 @@ class Conversation {
     const { draft } = this;
     if (draft?.keepsListening && !turn.isStuck) this.letThemFinish(quietMs);
     else if (draft?.keepsListening || draft?.hasFailed) this.recover(draft);
-    else if (draft?.isReady && this.isTimeToTalk(draft, quietMs, now)) this.startTalking(draft);
+    else if (draft?.isReady && this.isTimeToTalk(draft, quietMs, now))
+      this.startTalking(draft, now);
+  }
+
+  private isTimeToSettle(quietMs: number, now: number): boolean {
+    const { turn } = this;
+    const { lastAt } = this.loudness;
+    if (this.settling) return false;
+    if (turn.isOpen && turn.hasWords) return quietMs >= SETTLE_AFTER_MS;
+    // 믿을 만한 글이 없어도, 말소리가 났으면 확정해서 정말 한 말인지 봐요.
+    const spoke = lastAt > Math.max(this.floorOpenAt, this.askedAt);
+    return spoke && now - lastAt >= SETTLE_AFTER_MS;
   }
 
   private settle(now: number): void {
     this.settling = this.turn;
     this.askedAt = now;
+    this.askedLoudest = this.loudness.startOver();
     this.listening.settle();
   }
 
-  /** 확정된 글이 곧 와서, 지금까지 온 글이 바뀔 수 있어요. */
+  /** 확정된 글이 아직 오지 않아서, 지금까지 온 글이 바뀔 수 있어요. */
   private mayStillChange(now: number): boolean {
-    return this.settling !== null && now - this.askedAt < SETTLE_WITHIN_MS;
+    return this.settling ? now - this.askedAt < SETTLE_WITHIN_MS : this.turn.isOpen;
   }
 
   private isTimeToTalk(draft: Reply, quietMs: number, now: number): boolean {
@@ -270,8 +277,9 @@ class Conversation {
       return;
     }
     const { lastAt, since } = this.loudness;
-    const voiceMs = lastAt - Math.max(since, this.floorOpenAt);
-    const isMissed = voiceMs >= SHORTEST_WORD_MS && this.nudges < MOST_NUDGES;
+    const isLongEnough = lastAt - Math.max(since, this.floorOpenAt) >= SHORTEST_WORD_MS;
+    const isVoice = isLongEnough && !this.loudness.isFarAway(this.askedLoudest);
+    const isMissed = isVoice && this.nudges < MOST_NUDGES;
     if (quietMs < AWKWARD_MS && !(isMissed && now - lastAt >= STUCK_MS)) return;
     if (this.nudges === MOST_NUDGES) this.end("nobody answers");
     this.nudges += 1;
@@ -280,12 +288,10 @@ class Conversation {
 
   /** 사용자가 말을 멈춘 때예요. 소리로 재는 게 가장 빠르고, 소리와 글이 따로 놀면 글을 믿어요. */
   private quietSince({ changedAt }: Turn, now: number): number {
-    const { lastAt, since, brokeSilenceAt } = this.loudness;
+    const { lastAt, brokeSilenceAt } = this.loudness;
     let quietSince = lastAt;
     const isTooSoft = changedAt - lastAt > UNRELATED_MS;
-    // 소음이 이어지던 중이라도, 방금 새로 나기 시작한 소리는 말일 수 있어요.
-    const isNewSound = now - lastAt < STILL_SOUNDING_MS && now - since < UNRELATED_MS;
-    const isNoise = !isNewSound && now - Math.max(changedAt, brokeSilenceAt) > UNRELATED_MS;
+    const isNoise = now - Math.max(changedAt, brokeSilenceAt) > UNRELATED_MS;
     if (isTooSoft) quietSince = changedAt;
     else if (isNoise) quietSince = Math.min(lastAt, changedAt);
     return Math.max(this.floorOpenAt, quietSince);
@@ -301,10 +307,8 @@ class Conversation {
 
   /** 만들어 둔 답이 지금까지 들은 말에도 맞는지예요. */
   private answers(reply: Reply, turn: Turn): boolean {
-    // 전화가 이어지자마자 하는 "Hello?"에는 준비해 둔 첫마디가 그대로 맞아요.
-    const isOpening = turn.note === PICKED_UP || turn.note === CALLED_YOU;
-    const isHello = isOpening && wordsIn(turn.text).length <= 2;
-    return sameWords(reply.to, turn.text) || (isHello && !reply.to);
+    // 전화가 이어지자마자 하는 인사에는 준비해 둔 첫마디가 그대로 맞아요.
+    return sameWords(reply.to, turn.text) || (turn.isOnlyHello && !reply.to);
   }
 
   private dropDraft(draft: Reply): void {
@@ -314,7 +318,7 @@ class Conversation {
   }
 
   private messages(): Message[] {
-    const system = `${this.options.friend}\n\n${CALL_RULES}`;
+    const system = `${this.options.friend}\n\n${callRules(!this.turn.isStuck)}`;
     const messages: Message[] = [{ role: "system", content: system }];
     for (const { who, text } of [...this.said, ...this.turn.said()]) {
       const role = who === "friend" ? "assistant" : "user";
@@ -349,8 +353,10 @@ class Conversation {
 
   // ---- 말하기 ----
 
-  private startTalking(reply: Reply): void {
+  private startTalking(reply: Reply, now: number): void {
     if (this.turn.hasWords) this.nudges = 0;
+    // 첫마디는 확정하기 전에 말해요. 여기까지 들은 말이 다음 차례에 또 들리지 않게 끊어 둬요.
+    if (!this.settling && this.turn.isOpen) this.settle(now);
     this.talking = { turn: this.turn, reply };
     this.turn = new Turn();
     this.draft = null;
@@ -377,6 +383,7 @@ class Conversation {
   private seemsToCutIn(now: number): boolean {
     const { lastAt, since } = this.loudness;
     if (this.falseAlarms >= MOST_FALSE_ALARMS) return false;
+    if (this.loudness.isFarAway(this.loudness.loudest)) return false;
     if (this.loudness.runningMs(now) >= CUTTING_IN_MS) {
       // 말이라면 새 글이 왔을 때가 지났으니 소음이에요.
       return now - Math.max(since, this.turn.changedAt) < UNRELATED_MS;
