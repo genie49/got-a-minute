@@ -1,0 +1,76 @@
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import { toNodeHandler } from "@modelcontextprotocol/node";
+import { type AuthInfo, createMcpHandler, McpServer } from "@modelcontextprotocol/server";
+import type { Database } from "../database/database.ts";
+import { type Group, groupWithKey } from "../group/groups.ts";
+import { callTools } from "./call-tools.ts";
+import { friendTools } from "./friend-tools.ts";
+import { groupTools } from "./group-tools.ts";
+import { INSTRUCTIONS } from "./instructions.ts";
+import { learningTools } from "./learning-tools.ts";
+import { memoryTools } from "./memory-tools.ts";
+import { overviewTool } from "./overview.ts";
+import { type Desk, offer, type Tool } from "./tool.ts";
+
+export const TOOLS: Tool[] = [
+  overviewTool,
+  ...callTools,
+  ...learningTools,
+  ...groupTools,
+  ...friendTools,
+  ...memoryTools,
+];
+
+/** 도구 하나가 받는 글은 길어야 친구 몇 주 치의 이야기라서, 이보다 큰 요청은 읽지 않아요. */
+const MOST_BYTES = 1024 * 1024;
+
+/** 호스트가 붙는 MCP 서버예요. 그룹의 API 키를 Bearer 토큰으로 보내면 그 그룹만 볼 수 있어요. */
+export function createHostServer(desk: Omit<Desk, "group">): Server {
+  const handler = createMcpHandler(
+    ({ authInfo }) => {
+      const server = new McpServer(
+        { name: "got-a-minute", version: "1.0.0" },
+        { instructions: INSTRUCTIONS },
+      );
+      const group = authInfo?.extra?.group as Group;
+      for (const tool of TOOLS) offer(server, tool, { ...desk, group });
+      return server;
+    },
+    { onerror: (error) => console.error("MCP 요청을 처리하지 못했어요:", error.message) },
+  );
+  const answer = toNodeHandler(handler, { maxRequestBodySize: MOST_BYTES });
+
+  return createServer(async (request, response) => {
+    try {
+      const { pathname } = new URL(request.url ?? "/", "http://localhost");
+      if (pathname === "/health") {
+        await desk.db.query("select 1");
+        reply(response, 200, { ok: true });
+      } else if (pathname === "/mcp") {
+        const auth = await authOf(desk.db, request);
+        if (auth) await answer(Object.assign(request, { auth }), response);
+        else {
+          response.setHeader("www-authenticate", "Bearer");
+          reply(response, 401, { error: "그룹의 API 키를 Authorization: Bearer …로 보내 주세요." });
+        }
+      } else {
+        reply(response, 404, { error: "없는 주소예요. MCP는 /mcp에 있어요." });
+      }
+    } catch (error) {
+      console.error("요청을 처리하지 못했어요:", error);
+      if (!response.headersSent) reply(response, 500, { error: "서버에 문제가 생겼어요." });
+    }
+  });
+}
+
+async function authOf(db: Database, request: IncomingMessage): Promise<AuthInfo | undefined> {
+  const [, key] = request.headers.authorization?.match(/^Bearer (\S+)$/i) ?? [];
+  const group = key && (await groupWithKey(db, key));
+  if (!key || !group) return undefined;
+  return { token: key, clientId: group.id, scopes: [], extra: { group } };
+}
+
+function reply(response: ServerResponse, status: number, body: object): void {
+  response.writeHead(status, { "content-type": "application/json; charset=utf-8" });
+  response.end(JSON.stringify(body));
+}

@@ -1,0 +1,794 @@
+say	uses	sentence
+It's about a ten-minute walk from …	yes	It's a five-minute walk from the station.
+It's about a ten-minute walk from …	yes	It's about ten minutes' walk from my house.
+It's about a ten-minute walk from …	no	I walk ten minutes to work.
+There's this … near my place	yes	There's this cafe near my place I love.
+There's this … near my place	yes	There is this tiny bar near my place.
+There's this … near my place	no	Is there this size in blue?
+It's full of …	yes	My room is full of books.
+It's full of …	yes	The fridge is full of kimchi.
+It's full of …	no	I'm full of course.
+the best part about … is …	yes	The best part is the food.
+the best part about … is …	yes	The best thing about my job is lunch.
+the best part about … is …	yes	What's the best part of living there?
+the best part about … is …	no	He's my best friend.
+It has a … vibe	yes	It has a really chill vibe.
+It has a … vibe	yes	I love the vibes there.
+It has a … vibe	yes	It has a cozy vibe.
+It has a … vibe	yes	I like the vibe here.
+It has a … vibe	yes	Good vibes only.
+It's packed	yes	The subway was packed this morning.
+It's packed	yes	It's always packed on Fridays.
+It's packed	yes	It's packed.
+It's packed	yes	It gets packed on weekends.
+It's packed	yes	It was so packed.
+It's packed	yes	The place is always packed.
+It's packed	no	I packed my bag last night.
+It's packed	no	I haven't packed yet, and my flight is tomorrow.
+It's packed	no	My mom packed me some kimchi.
+It's packed	no	I packed a lunch today.
+It reminds me of …	yes	That reminds me of my school days.
+It reminds me of …	yes	He reminded me of my dad.
+It reminds me of …	no	Can you remind me about it tomorrow?
+It comes with …	yes	It comes with free fries.
+It comes with …	yes	The room came with a desk.
+It comes with …	yes	It comes with fries.
+It comes with …	yes	Does it come with a drink?
+It comes with …	yes	It came with a free coffee.
+It comes with …	yes	The set comes with your choice of side.
+It comes with …	no	Do you want to come with me?
+It comes with …	no	My friend came with me.
+It comes with …	no	She comes with her kids.
+It's nothing fancy	yes	It's nothing fancy, just soup.
+What I like most is …	yes	What I like most is the view.
+What I like most is …	yes	What I like about him is his honesty.
+What I like most is …	yes	What I love most is the quiet.
+the kind of person who …	yes	He's the kind of person who never says no.
+It's on the quiet side	yes	It's on the small side.
+It's on the quiet side	yes	He's on the quiet side.
+It's on the quiet side	yes	It's on the quiet side.
+It's on the quiet side	yes	He's on the shy side.
+It's on the quiet side	yes	It's a bit on the expensive side.
+It's on the quiet side	no	It's on the other side of the street.
+It's on the quiet side	no	It's on the left side.
+It's on the quiet side	no	My office is on the right side.
+It takes up a lot of space	yes	The bed takes up half the room.
+It takes up a lot of space	yes	It took up all my time.
+It takes up a lot of space	yes	It takes up a lot of space.
+It takes up a lot of space	yes	Work takes up all my time.
+It takes up a lot of space	yes	It took up too much space.
+It takes up a lot of space	no	I took up tennis last year.
+It takes up a lot of space	no	I want to take up a new hobby.
+in the middle of nowhere	yes	We were in the middle of nowhere.
+It's worth the trip	yes	It was worth it.
+It's worth the trip	yes	It's worth the wait.
+It's worth the trip	yes	It's worth a try.
+It's worth the trip	yes	It's worth trying.
+It's worth the trip	yes	It's worth it.
+It's worth the trip	yes	It's worth the money.
+It's worth the trip	yes	Is it worth a visit?
+It's worth the trip	yes	It's worth seeing.
+It looks out over …	yes	The room looks out over the sea.
+It looks out over …	no	I looked out the window.
+It looks out over …	no	Look out!
+It's kind of run-down	yes	The house is a bit run-down.
+It's kind of run-down	yes	It's a rundown building.
+It's kind of run-down	yes	It's kind of run down.
+It stands out	yes	She really stands out.
+It stands out	yes	Nothing stood out.
+It stands out	yes	It makes the sign stand out.
+It stands out	yes	He's standing out in the crowd.
+It stands out	no	I stood outside for an hour.
+these days	yes	These days I'm busy.
+on my way home	yes	I'm on my way.
+on my way home	yes	I bought milk on the way home.
+on my way home	no	There's no parking on my street.
+once in a while	yes	Every once in a while I cook.
+every other day	yes	I run every other day.
+every other day	no	Every other person had a dog.
+I got into …	yes	I got into yoga last year.
+I got into …	yes	How did you get into photography?
+I got into …	yes	I'm really into hiking these days.
+I got into …	yes	I got into yoga.
+I got into …	yes	How did you get into cooking?
+I got into …	yes	I'm getting into jazz these days.
+I got into …	yes	I got into this drama because of my sister.
+I got into …	no	I got into the car.
+I got into …	no	I got into a fight with my brother.
+I got into …	no	He got into Seoul National University.
+I got into …	no	I got into trouble at work.
+I got into …	no	I almost got into an accident.
+I used to … but not anymore	yes	I used to live in Daegu.
+I used to … but not anymore	yes	I used to hate cilantro.
+I used to … but not anymore	yes	We used to play soccer every day.
+I used to … but not anymore	yes	Did you use to live there?
+I used to … but not anymore	yes	I used to live in Busan.
+I used to … but not anymore	yes	We used to go there a lot.
+I used to … but not anymore	yes	There used to be a bakery here.
+I used to … but not anymore	yes	I used to hate it.
+I used to … but not anymore	yes	My dad used to smoke.
+I used to … but not anymore	yes	Did you know he used to sing?
+I used to … but not anymore	yes	People used to say that.
+I used to … but not anymore	yes	I really used to love it.
+I used to … but not anymore	yes	She never used to call me.
+I used to … but not anymore	no	I'm so used to it.
+I used to … but not anymore	no	I'm already used to the noise.
+I used to … but not anymore	no	I'm not really used to spicy food.
+I used to … but not anymore	no	I'm totally used to waking up early.
+I used to … but not anymore	no	Everybody gets used to it.
+I used to … but not anymore	no	I'm still not used to it.
+I used to … but not anymore	no	I'm pretty used to living alone now.
+I used to … but not anymore	no	I'm finally used to my new job.
+I used to … but not anymore	no	I've become used to it.
+I used to … but not anymore	no	You'll get used to it.
+I used to … but not anymore	no	Are you used to the weather now?
+I used to … but not anymore	no	I'm more used to typing on my phone.
+It's part of my routine	yes	It's part of my routine now.
+I always end up …ing	yes	I ended up staying home.
+I always end up …ing	yes	We always end up fighting.
+I always end up …ing	yes	He'll end up quitting.
+I always end up …ing	no	On weekends, up in the mountains, it's cold.
+first thing in the morning	yes	I drink water first thing in the morning.
+I'm trying to cut down on …	yes	I'm cutting down on sugar.
+I'm trying to cut down on …	yes	I need to cut back on coffee.
+I'm trying to cut down on …	yes	I want to cut down my coffee.
+I'm trying to cut down on …	no	They cut down the tree.
+on a regular basis	yes	I exercise on a regular basis.
+on a regular basis	yes	I see him on a daily basis.
+stick to …	yes	I'll stick to water.
+stick to …	yes	I couldn't stick with it.
+stick to …	no	The rice sticks to the pan.
+stick to …	no	My shirt is sticking to my back.
+stick to …	no	I got stuck with the bill.
+stick to …	no	I got stuck with my boss in the elevator.
+get back into …	yes	I'm getting back into running.
+get back into …	no	I got back into bed.
+get back into …	no	I got back into the car.
+whenever I get the chance	yes	I read whenever I can.
+whenever I get the chance	yes	Whenever I get the chance, I travel.
+I've been meaning to …	yes	I've been meaning to call you.
+I'm not much of a … person	yes	I'm not much of a cook.
+I'm not much of a … person	yes	I'm not really a morning person.
+I'm not much of a … person	yes	I'm not much of a morning person.
+I'm not much of a … person	yes	I'm not really a coffee person.
+I'm not much of a … person	yes	He's not much of a talker.
+I'm not much of a … person	no	It's not really a problem.
+I'm not much of a … person	no	It's not really a big deal.
+I'm not much of a … person	no	That's not really an option.
+wind down	yes	I watch TV to wind down.
+wind down	yes	How do you wind down at night?
+out of habit	yes	I check my phone out of habit.
+It was my first time …ing	yes	It was my first time.
+It was my first time …ing	yes	It was my first time flying.
+It was my first time …ing	no	The first time I met her, she was crying.
+the other day	yes	I saw him the other day.
+all of a sudden	yes	All of a sudden it started raining.
+at first …, but then …	yes	At first I hated it.
+at first …, but then …	no	It was love at first sight.
+at first …, but then …	no	At first glance it looks easy.
+I had no idea	yes	I had no idea.
+I had no idea	yes	I have no idea what he said.
+It took me forever to …	yes	It took me forever to get home.
+It took me forever to …	yes	It takes forever.
+I'll never forget …	yes	I'll never forget that day.
+I'll never forget …	no	I never forget birthdays.
+luckily	yes	Luckily, I had an umbrella.
+in the end	yes	In the end, we stayed home.
+in the end	no	I get paid in the end of the month.
+It turns out …	yes	It turns out he was right.
+It turns out …	yes	It turned out to be a mistake.
+It turns out …	yes	It turned out fine.
+It turns out …	yes	How did it turn out?
+It turns out …	yes	It turns out he was lying.
+out of nowhere	yes	She called me out of nowhere.
+long story short	yes	Long story short, I quit.
+I was about to …	yes	I was about to call you.
+I was about to …	yes	We were just about to leave.
+I was about to …	yes	I was just about to sleep.
+I was about to …	no	The class was about to be honest nothing.
+by the time …	yes	By the time I got there, it was over.
+I ran into …	yes	I ran into my ex yesterday.
+I ran into …	yes	I keep running into him.
+I ran into …	no	He ran into the house.
+I ran into …	no	I ran into a wall.
+I ran into …	no	We ran into some problems.
+What happened was …	yes	What happened was, I overslept.
+That's when I realized …	yes	That's when I realized it was Sunday.
+That's when I realized …	yes	That's when it started raining.
+before I knew it	yes	Before I knew it, it was over.
+I should've …	yes	I should've called you.
+I should've …	yes	I should have studied more.
+I should've …	yes	You shouldn't have done that.
+I should've …	yes	We should have left earlier.
+I should've …	yes	I should have told you earlier.
+I should've …	yes	I shouldn't have eaten that.
+I should've …	yes	You should have seen his face.
+I should've …	yes	I should have never said that.
+I should've …	yes	Yeah, I should have.
+I should've …	yes	I should have brought an umbrella.
+I should've …	yes	I should've had breakfast.
+I should've …	no	I should have breakfast every day.
+I should've …	no	I think I should have some rest.
+I should've …	no	You should have dinner with us.
+I should've …	no	We should have a party.
+I should've …	no	I should have a day off this week.
+I should've …	no	He should have more confidence.
+I should've …	no	You should have it checked.
+to make things worse	yes	To make things worse, it rained.
+to make things worse	yes	That made it worse.
+We got caught in …	yes	We got caught in the rain.
+We got caught in …	yes	I got caught in traffic.
+looking back	yes	Looking back, it was fun.
+looking back	no	He kept looking back at me.
+the next thing I knew	yes	The next thing I knew, I was asleep.
+It could've been worse	yes	It could've been worse.
+It could've been worse	yes	It could have been a lot worse.
+I had second thoughts	yes	I'm having second thoughts.
+I had second thoughts	yes	On second thought, no.
+It's changed a lot	yes	Seoul has changed a lot.
+It's changed a lot	yes	You haven't changed much.
+It's changed a lot	no	I changed a lot of money at the airport.
+back then	yes	Back then I was shy.
+back then	no	I came back then slept.
+way better than …	yes	It's way better than before.
+way better than …	yes	It's way too expensive.
+way better than …	yes	It's way better.
+way better than …	yes	That's way cheaper than Seoul.
+compared to …	yes	Compared to last year, it's nice.
+We have a lot in common	yes	We have so much in common.
+It's not what it used to be	yes	It's not what it used to be.
+It's not what it used to be	yes	I'm not as young as I used to be.
+It's not what it used to be	yes	Seoul isn't what it used to be.
+It's the same, except …	yes	It's the same, except the color.
+on the other hand	yes	On the other hand, it's cheap.
+on the other hand	no	He had a ring on the other hand.
+I went from … to …	yes	I went from hating it to loving it.
+I went from … to …	yes	I went from shy to loud.
+I went from … to …	no	I went from Seoul to Busan by train.
+I went from … to …	no	I go from home to work by bus.
+I went from … to …	no	The bus goes from Gangnam to Hongdae.
+It's more of a … than a …	yes	It's more of a hobby.
+It's more of a … than a …	yes	It's more of a snack than a meal.
+nowhere near as … as …	yes	It's nowhere near as good.
+nowhere near as … as …	yes	I'm nowhere near done.
+the more …, the more …	yes	The more I think about it, the more I like it.
+the more …, the more …	yes	The older I get, the less I sleep.
+the more …, the more …	yes	The more, the better.
+the more …, the more …	yes	The more I learn the harder it gets.
+the more …, the more …	yes	The harder I try, the worse it gets.
+the more …, the more …	yes	The sooner, the better.
+the more …, the more …	yes	The more I practice, the easier it gets.
+the more …, the more …	yes	The older I get, the more I like it.
+the more …, the more …	yes	The more I think about it the worse I feel.
+I feel like …	yes	I feel like nobody listens to me.
+I feel like …	yes	I felt like I was dreaming.
+I feel like …	yes	I feel like he doesn't like me.
+I feel like …	yes	I feel like I'm getting sick.
+I feel like …	no	I feel like pizza tonight.
+I feel like …	no	I don't feel like cooking.
+I feel like …	no	I feel like eating something spicy.
+to be honest	yes	To be honest, I forgot.
+I'm not a big fan of …	yes	I'm not a big fan of cilantro.
+I'm not a big fan of …	yes	I'm not a fan.
+It depends on …	yes	It depends on the weather.
+It depends on …	yes	That depends.
+It depends on …	yes	It really depends.
+That makes sense	yes	That makes sense.
+That makes sense	yes	It doesn't make sense.
+That makes sense	yes	That makes a lot of sense.
+That makes sense	yes	It doesn't make any sense.
+That makes sense	yes	That made no sense.
+That makes sense	yes	That makes total sense.
+That makes sense	yes	It made no sense.
+I'd rather …	yes	I'd rather stay home.
+I'd rather …	yes	I would rather walk.
+the thing is, …	yes	The thing is, I'm broke.
+the thing is, …	no	The first thing is to relax.
+if you ask me	yes	If you ask me, it's too long.
+if you ask me	no	If you ask me tomorrow, I'll know.
+I can't stand …	yes	I can't stand him.
+I can't stand …	yes	I can't stand the heat.
+I can't stand …	yes	I can't stand waiting in line.
+I can't stand …	yes	She can't stand loud people.
+I can't stand …	no	I can't stand up.
+I can't stand …	no	My legs hurt so I couldn't stand.
+I see your point, but …	yes	I see your point.
+I see your point, but …	yes	I get your point, but no.
+overrated	yes	It's so overrated.
+in my experience	yes	In my experience, no.
+as far as I know	yes	As far as I know, yes.
+I get why …	yes	I get why you left.
+I get why …	yes	I see why.
+to be fair	yes	To be fair, he tried.
+It's not that …, it's just …	yes	It's not that I don't care, it's just hard.
+It's not that …, it's just …	yes	It's not that I hate it.
+It's not that …, it's just …	yes	It's not that I hate it, it's just boring.
+It's not that …, it's just …	yes	It's not that the food is bad.
+It's not that …, it's just …	yes	It's not that he's mean.
+It's not that …, it's just …	no	It's not that bad.
+It's not that …, it's just …	no	It's not that far from here.
+It's not that …, it's just …	no	It's not that expensive.
+It's not that …, it's just …	no	It's not that hard.
+It's not that …, it's just …	no	No, it's not that one.
+at the end of the day	yes	At the end of the day, it's money.
+at the end of the day	no	I'm so tired at the end of the day.
+at the end of the day	no	We close at the end of the day.
+What gets me is …	yes	What gets me is the price.
+What gets me is …	yes	What bothers me is his tone.
+I'm so happy for you	yes	I'm so happy for you!
+I'm so happy for you	no	Money can't make you happy for long.
+I can't wait to …	yes	I can't wait to see you.
+I can't wait to …	yes	I can't wait!
+I can't wait to …	yes	I can't wait for summer.
+I can't wait to …	no	I can't wait for him any longer.
+I can't wait to …	no	I couldn't wait for the bus, so I walked.
+That must've been …	yes	That must've been hard.
+That must've been …	yes	It must have been fun.
+I'm kind of nervous about …	yes	I'm nervous about tomorrow.
+It made my day	yes	That made my day.
+It made my day	yes	You just made my day.
+That's such a relief	yes	What a relief!
+That's such a relief	yes	I'm so relieved.
+I got used to …	yes	I got used to it.
+I got used to …	yes	I'm getting used to the noise.
+I got used to …	yes	I'm used to it.
+I got used to …	yes	Everybody gets used to it.
+I got used to …	yes	You'll get used to it.
+I got used to …	yes	She gets used to things fast.
+I got used to …	yes	I'm getting used to my new job.
+I'm sick of …	yes	I'm sick of rain.
+I'm sick of …	yes	I'm so tired of this.
+I was so embarrassed	yes	I was so embarrassed.
+I was so embarrassed	yes	It was so embarrassing.
+I'm in the mood for …	yes	I'm in the mood for pizza.
+I'm in the mood for …	yes	I'm not in the mood.
+It means a lot	yes	That means a lot to me.
+It means a lot	yes	It meant a lot.
+I couldn't help …ing	yes	I couldn't help laughing.
+I couldn't help …ing	yes	I can't help it.
+I couldn't help …ing	yes	I couldn't help but laugh.
+I couldn't help …ing	no	I couldn't help anyone.
+I couldn't help …ing	no	Sorry I couldn't help anything.
+It was a letdown	yes	The movie was a letdown.
+It was a letdown	yes	It was such a letdown.
+It was a letdown	yes	It was a huge letdown.
+It's getting on my nerves	yes	He gets on my nerves.
+It's getting on my nerves	yes	It's getting on my nerves.
+I was blown away	yes	I was blown away.
+I was blown away	yes	It blew me away.
+I was blown away	no	My hat was blown away by the wind.
+I can relate	yes	I can relate.
+I can relate	yes	I can totally relate to that.
+I can relate	yes	I can so relate.
+I'm torn between …	yes	I'm torn between two jobs.
+I'm torn between …	yes	I'm torn.
+I've got mixed feelings about …	yes	I have mixed feelings about it.
+Are you free …?	yes	Are you free tonight?
+Are you free …?	yes	Are you guys free this Saturday?
+Are you free …?	yes	Are you busy tonight?
+Are you free …?	no	Are you free from work now that you quit?
+I'm planning on …ing	yes	I'm planning on going to Jeju.
+I'm planning on …ing	yes	I'm planning to go.
+I'm planning on …ing	yes	I plan to stay home.
+I'm planning on …ing	no	The plan to build a mall failed.
+I'm thinking about …ing	yes	I'm thinking about quitting.
+I'm thinking about …ing	yes	I'm thinking of moving.
+I'm thinking about …ing	yes	I'm thinking about moving.
+I'm thinking about …ing	yes	I'm thinking of quitting.
+I'm thinking about …ing	yes	We're thinking about getting a dog.
+I'm thinking about …ing	no	I was thinking about something else.
+I'm thinking about …ing	no	I'm not thinking about anything.
+I'm thinking about …ing	no	I keep thinking about everything he said.
+I'm thinking about …ing	no	I was thinking about nothing.
+I'm thinking about …ing	no	I'm thinking about string cheese.
+I'm supposed to …	yes	I'm supposed to be there at six.
+What time works for you?	yes	What time works for you?
+What time works for you?	yes	Friday works for me.
+What time works for you?	yes	Does Monday work for you?
+What time works for you?	yes	Does Friday work for you?
+What time works for you?	yes	Six works for me.
+What time works for you?	yes	That works for me.
+What time works for you?	yes	Whatever works for you.
+What time works for you?	yes	Would Sunday work better for you?
+What time works for you?	no	He works for me.
+What time works for you?	no	My sister works for them.
+What time works for you?	no	She used to work for us.
+I can't make it	yes	I can't make it tonight.
+I can't make it	yes	Can you make it by six?
+I can't make it	yes	I couldn't make it to the party.
+I can't make it	yes	I'm glad you made it.
+I can't make it	yes	I can't make it.
+I can't make it	yes	Sorry, I couldn't make it to your party.
+I can't make it	yes	Can you make it on Friday?
+I can't make it	yes	I made it!
+I can't make it	yes	We made it on time.
+I can't make it	yes	I don't think I can make it.
+I can't make it	yes	I hope you can make it.
+I can't make it	yes	I'm not going to make it.
+I can't make it	yes	Did you make it to the train?
+I can't make it	no	How do you make it?
+I can't make it	no	I make it with kimchi and pork.
+I can't make it	no	I'll make it at home.
+I can't make it	no	My mom can make it for you.
+I can't make it	no	Did you make it yourself?
+I can't make it	no	I make it every morning.
+I can't make it	no	Can you make it less spicy?
+I can't make it	no	We should make it official.
+as soon as …	yes	Call me as soon as you can.
+I'm looking forward to …	yes	I'm looking forward to it.
+I'm looking forward to …	yes	I look forward to seeing you.
+just in case	yes	Just in case, take an umbrella.
+just in case	yes	In case it rains.
+just in case	no	In case of fire, use the stairs.
+I changed my mind	yes	I changed my mind.
+I changed my mind	yes	He keeps changing his mind.
+It's up to you	yes	It's up to you.
+It's up to you	yes	It's totally up to you.
+It's up to you	yes	I'll leave it up to you.
+It's up to you	yes	It's not up to me.
+It's up to you	yes	That's up to you.
+It's up to you	yes	That's up to him.
+It's up to you	no	He came up to me and asked my name.
+It's up to you	no	A stranger walked up to me on the street.
+It's up to you	no	She ran up to me.
+It's up to you	no	I look up to him.
+It's up to you	no	I'll make it up to you.
+Something came up	yes	Something came up at work.
+Something came up	yes	Sorry, something's come up.
+Something came up	no	Your name came up.
+push it back	yes	They pushed the meeting back.
+push it back	yes	Can we push it back an hour?
+push it back	no	He pushed me back.
+at the last minute	yes	He canceled at the last minute.
+at the last minute	yes	It was a last-minute trip.
+ahead of time	yes	Book ahead of time.
+ahead of time	yes	Tell me in advance.
+I'm up for …	yes	I'm up for anything.
+I'm up for …	yes	Are you up for a movie?
+I'm up for …	yes	I'm down for that.
+I'm up for …	yes	I'm totally up for it.
+I'm up for …	yes	I'm up for it.
+I'm up for …	yes	I'm always up for some coffee.
+I'm up for …	yes	Who's up for a beer?
+I'm up for …	no	We met up for a drink.
+I'm up for …	no	Let's meet up for some coffee.
+I'm up for …	no	I woke up for the meeting.
+I'm up for …	no	I got up for a glass of water.
+I'm up for …	no	I stayed up for the game.
+I'm up for …	no	He showed up for the interview.
+I'm up for …	no	People were lined up for the bus.
+I'm up for …	no	I want to make up for it.
+I'm up for …	no	I dressed up for the party.
+I'm up for …	no	We teamed up for a project.
+I'm up for …	no	I saved up for a bike.
+Let's play it by ear	yes	Let's play it by ear.
+It's still up in the air	yes	It's still up in the air.
+Can I take a rain check?	yes	Can I take a rain check?
+Can I take a rain check?	yes	I'll take a raincheck.
+Have you ever …?	yes	Have you ever been to Jeju?
+How long does it take to …?	yes	How long does it take?
+How long does it take to …?	yes	How long did it take you to get there?
+How long does it take to …?	no	How long is this movie?
+Is it okay if I …?	yes	Is it okay if I leave early?
+Is it okay if I …?	yes	Is it cool if I bring a friend?
+How did it go?	yes	How did it go?
+How did it go?	yes	How'd it go?
+How did it go?	yes	How did your interview go?
+How did it go?	yes	So how did the date go?
+How did it go?	yes	How did the interview go?
+How did it go?	yes	How did your first day at work go?
+How did it go?	yes	How did everything go?
+How did it go?	no	How did you go there?
+How did it go?	no	How did you go to Busan?
+How did it go?	no	How did they go home?
+How did it go?	no	How did he go to work without a car?
+What's it like …ing?	yes	What's it like living there?
+What's it like …ing?	yes	What was it like?
+What's it like …ing?	yes	What's your boss like?
+What's it like …ing?	no	What is your favorite, like, ever?
+How come …?	yes	How come you're late?
+Do you want me to …?	yes	Do you want me to help?
+Do you want me to …?	yes	He wants me to go.
+Can you do me a favor?	yes	Can you do me a favor?
+Can you do me a favor?	yes	I need a favor.
+Can you do me a favor?	yes	Do me a big favor.
+What do you recommend?	yes	What do you recommend?
+What do you recommend?	yes	Any recommendations?
+What do you recommend?	yes	I highly recommend it.
+How do you like …?	yes	How do you like Seoul?
+How do you like …?	yes	How are you liking your new job?
+How do you like …?	yes	How did you like the movie?
+What made you …?	yes	What made you quit?
+What made you …?	no	What made you so angry was silly.
+I was wondering if …	yes	I was wondering if you're free.
+I was wondering if …	yes	I was just wondering what he said.
+Would you mind …ing?	yes	Would you mind waiting?
+Would you mind …ing?	yes	Do you mind if I sit here?
+Is there any way …?	yes	Is there any way to fix it?
+Is there any way …?	yes	There's no way I'm going.
+Is there any way …?	yes	Is there a way to do it?
+Do you happen to know …?	yes	Do you happen to know his number?
+Do you happen to know …?	yes	I happened to see him.
+What's the deal with …?	yes	What's the deal with him?
+What if …?	yes	What if it rains?
+It's not a big deal	yes	It's not a big deal.
+It's not a big deal	yes	It's no big deal.
+There's something wrong with …	yes	There's something wrong with my phone.
+There's something wrong with …	yes	What's wrong with you?
+I ran out of …	yes	I ran out of milk.
+I ran out of …	yes	We're running low on rice.
+I ran out of …	yes	My battery ran out.
+I ran out of …	yes	We're running out of time.
+I ran out of …	yes	We ran out.
+I ran out of …	yes	I'm running low on battery.
+I ran out of …	yes	I ran out of the good coffee.
+I ran out of …	no	I ran out of the room.
+I ran out of …	no	He ran out of the house without shoes.
+I ran out of …	no	I ran out to buy milk.
+I'm running late	yes	I'm running late.
+I'm running late	yes	Sorry, I'm running a bit late.
+I left my … at …	yes	I left my phone at home.
+I left my … at …	yes	I left my umbrella on the bus.
+I left my … at …	yes	I left my bag in the taxi.
+I left my … at …	yes	I left it at home.
+I left my … at …	yes	I left it at the cafe.
+I left my … at …	yes	She left her wallet in the taxi.
+I left my … at …	no	I left my job in March.
+I left my … at …	no	I leave my house at seven.
+I left my … at …	no	I leave the office at six.
+I left my … at …	no	I left my hometown in 2010.
+I left my … at …	no	He left his wife in May.
+I left my … at …	no	I left the company in 2020.
+I'm stuck	yes	I'm stuck at work.
+I'm stuck	yes	I was stuck in the elevator.
+I'm stuck	no	Something is stuck to your shoe.
+get a refund	yes	Can I get a refund?
+get a refund	yes	I got my money back.
+get rid of …	yes	I got rid of my car.
+get rid of …	yes	I want to get rid of it.
+I can't figure out …	yes	I can't figure it out.
+I can't figure out …	yes	I'm trying to figure out why.
+deal with …	yes	I have to deal with customers.
+deal with …	yes	I'm dealing with a lot.
+It broke down	yes	My car broke down.
+It broke down	yes	The machine keeps breaking down.
+get it fixed	yes	I need to get it fixed.
+get it fixed	yes	I got my phone fixed.
+get it fixed	yes	I had my car repaired.
+It worked out	yes	It all worked out.
+It worked out	yes	It worked out in the end.
+It worked out	yes	It'll work out.
+It worked out	yes	It didn't work out.
+It worked out	yes	We dated but it didn't work out.
+It worked out	yes	It's not working out.
+It worked out	yes	It won't work out.
+It worked out	yes	I hope it works out.
+It worked out	yes	It worked out.
+It worked out	yes	Things are working out.
+It worked out	yes	Everything worked out fine.
+It worked out	yes	It all worked out in the end.
+It worked out	no	I work out every day.
+It worked out	no	I do it before I work out.
+I'll make it up to you	yes	I'll make it up to you.
+It slipped my mind	yes	It slipped my mind.
+It slipped my mind	yes	It totally slipped my mind.
+It's acting up	yes	My phone is acting up.
+It's acting up	yes	My stomach is acting up again.
+It fell through	yes	The plan fell through.
+It fell through	yes	Our trip fell through.
+It can't hurt to …	yes	It can't hurt to ask.
+It can't hurt to …	yes	It doesn't hurt to try.
+It can't hurt to …	yes	It wouldn't hurt to call.
+It's on sale	yes	They're on sale.
+It's on sale	yes	I bought it on sale.
+It's sold out	yes	Tickets sold out.
+It's sold out	yes	It's out of stock.
+take a day off	yes	I took a day off.
+take a day off	yes	I'm taking Friday off.
+take a day off	yes	I have the day off.
+take a day off	yes	I'm off tomorrow.
+sign up for …	yes	I signed up for a class.
+sign up for …	yes	How do I sign up?
+It's a good deal	yes	That's a good deal.
+It's a good deal	yes	It was a great deal.
+It's a good deal	no	I have a good deal of work.
+I can't afford …	yes	I can't afford it.
+stay late	yes	I stayed late at work.
+stay late	yes	I worked overtime.
+stay late	yes	I have to work late.
+stay late	yes	I stayed late.
+stay late	yes	I'm working late again.
+stay late	no	I stayed up late.
+put off …	yes	I keep putting it off.
+put off …	yes	I put off my homework.
+put off …	no	The smell put me off.
+in charge of …	yes	I'm in charge of the menu.
+meet the deadline	yes	The deadline is Friday.
+meet the deadline	yes	I missed the deadline.
+meet the deadline	yes	I have two deadlines this week.
+meet the deadline	yes	I have a deadline.
+meet the deadline	yes	I have two deadlines.
+cover for …	yes	Can you cover for me?
+cover for …	yes	I'm covering for him.
+go over …	yes	Let's go over the plan.
+go over …	yes	Can we go over it again?
+go over …	no	We went over the bridge.
+go over …	no	Come go over there.
+behind schedule	yes	We're behind schedule.
+behind schedule	yes	We're ahead of schedule.
+call in sick	yes	I called in sick.
+get the hang of …	yes	I'm getting the hang of it.
+get the hang of …	yes	You'll get the hang of it.
+I'm swamped	yes	I'm swamped.
+It was a rip-off	yes	What a rip-off.
+It was a rip-off	yes	They ripped me off.
+It was a rip-off	yes	I got ripped off.
+It was a rip-off	yes	It was a rip-off.
+It was a rip-off	yes	What a rip off.
+It was a rip-off	no	Rip off the tape.
+treat myself to …	yes	I treated myself to sushi.
+treat myself to …	yes	Treat yourself!
+split the bill	yes	Let's split the bill.
+split the bill	yes	We split it.
+split the bill	yes	Let's split.
+split the bill	no	He split the wood.
+It adds up	yes	It adds up.
+It adds up	yes	It all adds up.
+on short notice	yes	Sorry for the short notice.
+follow up with …	yes	I'll follow up with him.
+follow up with …	yes	I had a follow-up call.
+go for a walk	yes	Let's go for a walk.
+go for a walk	yes	I went for a run.
+It's freezing	yes	It's freezing outside.
+It's freezing	no	I put it in the freezing part.
+I missed the bus	yes	I missed the bus.
+I missed the bus	yes	I missed my stop.
+I missed the bus	yes	I almost missed my flight.
+I got lost	yes	I got lost.
+I got lost	yes	We got so lost.
+stay up late	yes	I stayed up late.
+stay up late	yes	I stayed up all night.
+check it out	yes	Check it out.
+check it out	yes	You should check out this place.
+check it out	yes	You should check out the new cafe.
+check it out	yes	I'll check that place out.
+check it out	yes	Let me check it out.
+check it out	yes	I checked them out.
+check it out	no	We checked out of the hotel at eleven.
+check it out	no	I have to check out by noon.
+check it out	no	We checked out early and went to the airport.
+sleep in	yes	I slept in today.
+sleep in	yes	I love sleeping in.
+sleep in	yes	I slept in until noon.
+sleep in	yes	I slept in.
+sleep in	yes	I like to sleep in on Sundays.
+sleep in	yes	I want to sleep in.
+sleep in	yes	I finally slept in.
+sleep in	no	We slept in tents.
+sleep in	no	I slept in Busan that night.
+sleep in	no	My dog sleeps in his house.
+sleep in	no	We slept in different rooms.
+sleep in	no	I slept in this morning on the couch.
+take it easy	yes	Take it easy.
+take it easy	yes	I'm taking it easy today.
+drop … off	yes	I'll drop you off.
+drop … off	yes	I dropped my kids off at school.
+drop … off	no	My phone dropped off the table.
+get stuck in traffic	yes	I got stuck in traffic.
+get stuck in traffic	yes	Traffic was terrible.
+get some fresh air	yes	I need some fresh air.
+take care of …	yes	I take care of my mom.
+take care of …	yes	Take care of yourself.
+It takes a while	yes	It takes a while.
+It takes a while	yes	It took me a while.
+It's pouring	yes	It's pouring.
+It's pouring	yes	It was pouring this morning.
+It's pouring	yes	It was pouring rain.
+It's pouring	yes	It's pouring outside.
+It's pouring	yes	It poured all day.
+It's pouring	yes	It was pouring when I left.
+It's pouring	no	I poured some water in the pan.
+It's pouring	no	I poured coffee all over my shirt.
+It's pouring	no	She poured me a drink.
+It's pouring	no	Pour the sauce and then I'm pouring milk.
+get around	yes	It's easy to get around by bus.
+get away	yes	I need to get away for a while.
+get away	no	He got away with it.
+under the weather	yes	I'm a bit under the weather.
+come down with …	yes	I'm coming down with a cold.
+come down with …	yes	I came down with the flu.
+hang out with …	yes	I hung out with my friends.
+hang out with …	yes	Let's hang out.
+hang out with …	no	I hung out the laundry.
+I grew up in …	yes	I grew up in Daegu.
+We get along	yes	We get along well.
+We get along	yes	Do you get along with your boss?
+catch up with …	yes	Let's catch up soon.
+catch up with …	yes	I need to catch up on sleep.
+keep in touch	yes	Let's keep in touch.
+keep in touch	yes	We lost touch.
+keep in touch	yes	Stay in touch.
+We met through …	yes	We met through work.
+We met through …	yes	I know him through my sister.
+We met through …	no	I know, right through the wall.
+have people over	yes	I had some friends over.
+have people over	yes	We're having people over.
+have people over	yes	I'm having my parents over.
+have people over	yes	We had some friends over.
+have people over	yes	I have people over every Friday.
+have people over	yes	Can I have you over?
+have people over	no	I have to start over.
+have people over	no	I had to start all over again.
+have people over	no	We have to go over the report.
+have people over	no	I have to go over there.
+have people over	no	I have a lot of leftover food.
+have people over	no	I had to move over.
+have people over	no	Do you have to work over the weekend?
+have people over	no	I have been thinking it over.
+look up to …	yes	I look up to my dad.
+look up to …	no	I looked up to the sky.
+be there for …	yes	He was always there for me.
+We hit it off	yes	We hit it off right away.
+We go way back	yes	We go way back.
+take after …	yes	I take after my mom.
+take after …	no	I take a nap. I take after lunch medicine.
+What about you?	yes	What about you?
+What about you?	yes	How about you?
+Let me think	yes	Let me think.
+What do you call it?	yes	What do you call it?
+What do you call it?	yes	What do you call that?
+What do you call it?	yes	What's it called?
+What do you mean?	yes	What do you mean?
+Can you say that again?	yes	Can you say that again?
+Can you say that again?	yes	Could you say it again?
+Can you say that again?	yes	Sorry, can you repeat that?
+Can you say that again?	yes	Say it again?
+Can you say that again?	yes	Come again?
+Can you say that again?	no	I want to come again.
+Can you say that again?	no	Please come again next year.
+Can you say that again?	no	I'd love to come again.
+by the way	yes	By the way, are you free?
+You know what I mean?	yes	You know what I mean?
+How do I put this …	yes	How do I put this?
+How do I put this …	yes	How do I say this in English?
+How do I put this …	yes	How can I explain?
+It's kind of like …	yes	It's kind of like pasta.
+It's kind of like …	yes	It's almost like magic.
+It's kind of like …	yes	It's kind of like a pancake.
+It's kind of like …	yes	It's sort of like jazz.
+It's kind of like …	yes	It tastes almost like chicken.
+It's kind of like …	yes	It was basically like a vacation.
+It's kind of like …	no	I kind of like it.
+It's kind of like …	no	I kind of like him.
+It's kind of like …	no	I sort of like the old one better.
+the thing you use to …	yes	It's the thing you use to open cans.
+the thing you use to …	yes	It's the place where you buy stamps.
+the thing you use to …	yes	the thing you use to open bottles
+the thing you use to …	yes	the place where you buy tickets
+the thing you use to …	yes	the thing you put on your phone
+the thing you use to …	yes	the stuff people put on bread
+the thing you use to …	no	The place you told me about was closed.
+the thing you use to …	no	That's the one you gave me.
+the thing you use to …	no	I like the one they sell at the market.
+the thing you use to …	no	It's a place people don't know.
+the thing you use to …	no	Is this the one you like?
+the thing you use to …	no	One thing you should know, he is late.
+the thing you use to …	no	Some stuff they said was weird.
+What I mean is …	yes	What I mean is, no.
+What I mean is …	yes	That's what I meant.
+What I mean is …	no	You know what I mean?
+or something like that	yes	Or something like that.
+or something like that	yes	Do you want coffee or something?
+Anyway, …	yes	Anyway, I have to go.
+That's a good question	yes	That's a good question.
+speaking of …	yes	Speaking of food, I'm hungry.
+speaking of …	no	I'm not good at speaking of course.
+Where was I?	yes	Where was I?
+Where was I?	yes	Where were we?
+Where was I?	no	Where were we supposed to meet?
+Where was I?	no	Where was I supposed to go?
+in other words	yes	In other words, no.
+What was I gonna say?	yes	What was I gonna say?
+What was I gonna say?	yes	What was I going to say?
+Don't get me wrong	yes	Don't get me wrong, I like it.
+I lost my train of thought	yes	I lost my train of thought.

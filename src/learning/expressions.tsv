@@ -1,0 +1,236 @@
+say	pattern	meaning	when	kind	level	tests	example
+It's about a ten-minute walk from …	minute walk from	…에서 걸어서 10분쯤이야	집이나 가게가 어디 있는지 말할 때	describing	1	opic,toeic	It's about a ten-minute walk from my place, so I go way too often.
+There's this … near my place	there('s| is) this(?= (?!(I|is|or|and|but|one|in|on|at|time)\b)\w)	우리 집 근처에 …가 있는데	상대가 모르는 가게나 장소를 처음 꺼낼 때	describing	1	opic	There's this tiny bakery near my place that only opens on weekends.
+It's full of …	full of	…로 가득해	장소나 방 안의 모습을 그릴 때	describing	1	opic	My closet's full of stuff I haven't worn since college.
+the best part about … is …	best (part|thing) (about|of|is|was)	…의 제일 좋은 점은	좋아하는 곳이나 물건을 자랑할 때	describing	2	opic	The best part about my apartment is the light in the morning.
+It has a … vibe	vibes?	분위기가 …해	가게나 동네의 분위기를 말할 때	describing	2	opic	It has a really cozy vibe, like you're in somebody's living room.
+It's packed	(is|are|was|were|be|gets?|'s|'re)( \w+){0,2}[ -]packed	사람이 꽉 찼어	붐비는 곳을 말할 때	describing	2	opic,toeic	On weekends it's packed, you can't even find a seat.
+It reminds me of …	remind(s|ed)? me of	…가 생각나	무언가를 보고 예전 일이나 사람이 떠오를 때	describing	2	opic	That smell reminds me of my grandma's kitchen.
+It comes with …	(comes?|came) with(?! (me|you|us|him|her|them|my|his|our|their)\b)	…가 딸려 있어	집이나 물건에 딸린 것을 말할 때	describing	2	toeic	The new place comes with a parking spot, which is huge here.
+It's nothing fancy	nothing fancy	대단한 건 아니고	소박한 것을 편하게 소개할 때	describing	3	opic	It's nothing fancy, just a couch and an old projector.
+What I like most is …	what I (like|love) (most|best|about)	제일 마음에 드는 건 …야	여러 장점 가운데 하나를 꼽을 때	describing	3	opic	What I like most is that nobody rushes you out.
+the kind of person who …	kind of (person|guy|girl|friend) who	…하는 그런 사람	사람의 성격을 설명할 때	describing	3	opic	She's the kind of person who remembers your dog's birthday.
+It's on the quiet side	on the (?!(left|right|other|same|opposite|next|wrong|far|north|south|east|west|bright|safe|sunny|dark|flip|plus|positive|negative|back|front|student|teacher|driver|passenger|customer|street|river|sea|mountain|window)s?\b)\w+ side	좀 조용한 편이야	딱 잘라 말하기보다 살짝 그런 편이라고 할 때	describing	3	opic	The rooms are a little on the small side, but they're cute.
+It takes up a lot of space	(takes?|took|taking) up (\w+ ){0,4}(space|room|time)	자리를 많이 차지해	가구나 물건이 클 때	describing	3	opic	This desk takes up half my room and I regret everything.
+in the middle of nowhere	middle of nowhere	아무것도 없는 외딴 곳에	외진 곳에 갔던 이야기를 할 때	describing	3	opic	The cabin was in the middle of nowhere, like zero bars.
+It's worth the trip	worth (it|the|a (visit|trip|try|look|shot|stop|drive)|(go|visit|see|try|check|watch|do|wait|pay|driv)ing)	일부러 갈 만해	멀거나 비싸도 추천할 때	describing	3	opic,toeic	It's an hour away, but it's totally worth the trip.
+It looks out over …	looks? out (over|on)	…가 내다보여	창밖 풍경을 말할 때	describing	4	opic	My window looks out over the river, if you lean a little.
+It's kind of run-down	run-?\s?down	좀 낡고 허름해	오래된 건물이나 동네를 말할 때	describing	4	opic	It's kind of run-down, but that's why the rent's okay.
+It stands out	(stands?|stood|standing) out	눈에 띄어	여럿 가운데 튀는 것을 말할 때	describing	4	opic,toeic	Her apartment really stands out, it's the only yellow door on the street.
+these days	these days	요즘	요즘 하는 일을 말할 때	habits	1	opic	These days I'm in bed by eleven, who even am I.
+on my way home	on (my|the|your) way	집에 가는 길에	오가면서 하는 일을 말할 때	habits	1	opic,toeic	I usually grab something on my way home.
+once in a while	(once in a while|every once in a while)	가끔	자주는 아니지만 하는 일을 말할 때	habits	2	opic	Once in a while I'll cook something that isn't pasta.
+every other day	every other (day|week|weekend)	하루걸러	얼마나 자주 하는지 말할 때	habits	2	opic,toeic	I water it every other day and it's still dying.
+I got into …	(get|got|getting) into(?! (a|an|the|my|your|his|her|our|their|there|some|trouble|bed|college|university|school|debt|conflict\w*|fights?|arguments?|accidents?)\b)	…에 빠졌어	새로 생긴 취미를 말할 때	habits	2	opic	I got into pottery last winter and now I own nine ugly bowls.
+I used to … but not anymore	(?<!('(m|re|s|t|ve)|\b(am|is|are|was|were|be|been|get|gets|got|getting|gotten|become|became|not|not really|so|already|still|totally|pretty|finally|more|quite|very|what it|way it|like it)) )used to(?! (it|this|that|the|my|(?!(bring|sing)\b)\w+ing)\b)	예전엔 …했는데 이젠 안 해	달라진 습관을 말할 때	habits	2	opic	I used to run every morning, but not anymore.
+It's part of my routine	part of my routine	늘 하는 일이야	매일 거르지 않는 일을 말할 때	habits	2	opic	Calling my mom on the bus is kind of part of my routine.
+I always end up …ing	end(s|ed|ing)? up	결국 꼭 …하게 돼	하려던 것과 다르게 흘러갈 때	habits	3	opic	I go in for milk and I always end up buying snacks.
+first thing in the morning	first thing in the morning	아침에 일어나자마자	하루를 시작하는 일을 말할 때	habits	3	opic,toeic	I check the weather first thing in the morning, like an old man.
+I'm trying to cut down on …	cut(ting)? (down|back) on	…를 줄이려고 해	끊고 싶은 습관을 말할 때	habits	3	opic,toeic	I'm trying to cut down on coffee and it's going terribly.
+on a regular basis	on a (regular|daily|weekly) basis	정기적으로	꾸준히 하는 일을 조금 정리해서 말할 때	habits	3	opic,toeic	I don't work out on a regular basis, I just panic before summer.
+stick to …	(?<!\b(is|are|was|were|be|been|got) )(sticks?|stuck) to|sticking to|stick(ing)? with	…를 꾸준히 지키다	계획이나 결심을 지킬 때	habits	3	opic	I made a budget and I actually stuck to it for, like, a week.
+get back into …	(get|got|getting) back into(?! (a|the|my|your|his|her|our|their|bed)\b)	다시 …를 시작하다	쉬었던 일을 다시 할 때	habits	3	opic	I'm trying to get back into reading before bed.
+whenever I get the chance	whenever I (can|get the chance|get a chance)	기회가 될 때마다	좋아하지만 늘 하지는 못하는 일을 말할 때	habits	3	opic	I go home whenever I get the chance, mostly for the food.
+I've been meaning to …	been meaning to	전부터 …하려고 했어	미뤄 둔 일을 말할 때	habits	4	opic	I've been meaning to fix that shelf since, like, August.
+I'm not much of a … person	not (much of an?|really an? (\w+ ){1,2}person)	난 …하는 편은 아니야	취향이 아니라고 부드럽게 말할 때	habits	4	opic	I'm not much of a morning person, so that was brutal.
+wind down	(wind|winding|wound) down	하루를 마무리하며 쉬다	자기 전이나 퇴근 뒤 이야기를 할 때	habits	4	opic	I put on some dumb show to wind down after work.
+out of habit	out of habit	습관적으로	생각 없이 하던 대로 했을 때	habits	4	opic	I still drive past my old place out of habit.
+It was my first time …ing	(my|your|his|her|our|their) (very )?first time|(is|was|['’]s) the first time (that |when )?(I|we|he|she|they)	…한 건 처음이었어	처음 해 본 일을 말할 때	stories	1	opic	It was my first time flying alone and I was so nervous.
+the other day	the other day	며칠 전에	얼마 전 이야기를 꺼낼 때	stories	2	opic	So the other day this guy on the train starts singing.
+all of a sudden	all of a sudden	갑자기	이야기에서 일이 터지는 순간	stories	2	opic	All of a sudden the lights just went out.
+at first …, but then …	at first\b(?=.*\b(but|now)\b)(?! (sight|glance))	처음엔 …했는데	생각이나 상황이 바뀐 이야기를 할 때	stories	2	opic	At first I hated it, but then I kind of got it.
+I had no idea	no idea	전혀 몰랐어	뒤늦게 알게 된 일을 말할 때	stories	2	opic	I had no idea it was her birthday, I felt awful.
+It took me forever to …	(take|took|takes|taking) (me |us |him |her |them )?forever	…하는 데 한참 걸렸어	오래 걸린 일을 과장해서 말할 때	stories	2	opic	It took me forever to find parking.
+I'll never forget …	('ll|will|can|could) never forget	…는 절대 못 잊을 거야	기억에 남는 일을 말할 때	stories	2	opic	I'll never forget the look on his face.
+luckily	luckily	다행히	큰일 날 뻔한 이야기에서 풀리는 순간	stories	2	opic,toeic	Luckily somebody found my wallet and turned it in.
+in the end	in the end(?! of)	결국엔	이야기를 맺을 때	stories	2	opic	In the end we just ordered pizza.
+It turns out …	turn(s|ed)? out	알고 보니 …더라	뜻밖의 사실을 밝힐 때	stories	3	opic,toeic	It turns out we went to the same middle school.
+out of nowhere	out of nowhere	난데없이	예상 못 한 일이 일어났을 때	stories	3	opic	My ex texted me out of nowhere.
+long story short	long story short	짧게 말하면	긴 이야기를 줄일 때	stories	3	opic	Long story short, I don't have a roommate anymore.
+I was about to …	(was|were) (just )?about to	막 …하려던 참이었어	하려던 순간에 일이 생겼을 때	stories	3	opic	I was about to leave when it started pouring.
+by the time …	by the time	…했을 때는 이미	이미 늦어 버린 일을 말할 때	stories	3	opic,toeic	By the time I got there, everything was sold out.
+I ran into …	(run|ran|running) into(?! (the|each)\b)	…를 우연히 만났어	뜻밖에 아는 사람을 만났을 때	stories	3	opic	I ran into my old boss at the grocery store, in pajamas.
+What happened was …	what happened was	어떻게 된 거냐면	사정을 차근차근 설명할 때	stories	3	opic	What happened was, I read the wrong date.
+That's when I realized …	that's when	그때 깨달았어	이야기에서 알아차린 순간	stories	3	opic	That's when I realized my phone was still in the cab.
+before I knew it	before I knew it	어느새	시간이 훌쩍 갔을 때	stories	3	opic	Before I knew it, it was two in the morning.
+I should've …	should(n't)?('ve| have( never| just)? (\w+ed|\w+wn|been|gone|done|had|got|gotten|told|said|thought|bought|brought|taken|seen|eaten|given|come|left|made|put|kept|slept|felt|met|sent|spent|paid|written|worn|driven|chosen|heard|found|read|quit)| have(?=[.,!?]|$))	…할 걸 그랬어	후회되는 일을 말할 때	stories	3	opic	I should've listened to my sister.
+to make things worse	(make|makes|making|made) (things|matters|it) worse	설상가상으로	나쁜 일이 겹쳤을 때	stories	3	opic	And then to make things worse, my phone died.
+We got caught in …	(get|got) caught in	…를 만나서 꼼짝 못 했어	비나 차 막힘을 만났을 때	stories	3	opic	We got caught in the rain with zero umbrellas.
+looking back	looking back(?! at (me|him|her|us|them)\b)	돌이켜보면	예전 일을 지금 눈으로 볼 때	stories	4	opic	Looking back, that was the best worst trip ever.
+the next thing I knew	next thing (I|you) (know|knew)	정신 차려 보니	일이 순식간에 벌어졌을 때	stories	4	opic	The next thing I knew, I was holding someone's baby.
+It could've been worse	could('ve| have) been (a lot |much |way )?worse	그만하길 다행이지	나쁜 일을 넘기며 말할 때	stories	4	opic	I missed the flight, but it could've been worse.
+I had second thoughts	second thoughts?	막상 하려니 망설여졌어	결정하고 나서 흔들릴 때	stories	4	opic	I had second thoughts the minute I paid for it.
+It's changed a lot	changed (a lot(?! of)|so much|much)	많이 바뀌었어	예전과 달라진 곳을 말할 때	comparing	1	opic	My old neighborhood's changed a lot.
+back then	back then	그때는	지금과 다른 예전을 말할 때	comparing	2	opic	Back then we'd just show up at each other's houses.
+way better than …	way (better|worse|more|less|cheaper|easier|harder|bigger|smaller|nicer|faster)	…보다 훨씬 나아	차이가 클 때	comparing	2	opic	It's way better than the place we went last time.
+compared to …	compared (to|with)	…에 비하면	둘을 나란히 놓고 말할 때	comparing	2	opic,toeic	Compared to my last job, this is a vacation.
+We have a lot in common	in common	공통점이 많아	나와 닮은 사람이나 것을 말할 때	comparing	2	opic	My roommate and I have nothing in common except coffee.
+It's not what it used to be	(what|the way|like) (it|they|we) used to (be)?	예전 같지 않아	좋아하던 곳이 변해서 아쉬울 때	comparing	3	opic	That place isn't what it used to be since they changed owners.
+It's the same, except …	same\b.{0,40}\bexcept	…만 빼면 똑같아	비슷하지만 한 가지가 다를 때	comparing	3	opic,toeic	It's basically the same job, except now I get a chair.
+on the other hand	on the other hand	그런데 또	반대쪽 면을 말할 때	comparing	3	opic,toeic	The rent's lower, but on the other hand, no elevator.
+I went from … to …	(goes|went|going) from \w+ing\b.{0,40}\bto	…하다가 …하게 됐어	짧은 사이에 크게 달라졌을 때	comparing	3	opic	I went from hating the gym to being annoying about it.
+It's more of a … than a …	more of an?	…라기보다 …에 가까워	딱 맞는 말을 찾아 고쳐 말할 때	comparing	4	opic	It's more of a snack than a meal, honestly.
+nowhere near as … as …	nowhere near	…에는 한참 못 미쳐	기대보다 덜할 때	comparing	4	opic	It's nowhere near as cold as people say.
+the more …, the more …	the (more|less|better|worse|sooner|later|earlier|longer|older|bigger|higher|closer|harder|easier|faster)\b.{0,60}\bthe (more|less|better|worse|sooner|later|earlier|longer|older|bigger|higher|closer|harder|easier|faster)	…할수록 더 …해	점점 심해지는 것을 말할 때	comparing	4	opic	The more I think about it, the more I want to quit.
+I feel like …	I (feel|felt) like (I|you|he|she|it|we|they|my|your|his|her|our|their|the|this|that|there|if|when|people|every\w*|nobody|no one|(a|an|some|most) (\w+ ){1,3}(is|are|was|were|has|have|had|will|would|can|could))	…인 것 같아	생각을 가볍게 꺼낼 때	opinions	1	opic	I feel like nobody actually likes brunch, they just like pictures.
+to be honest	to be honest	솔직히 말하면	속마음을 꺼낼 때	opinions	2	opic	To be honest, I didn't even finish the movie.
+I'm not a big fan of …	not (really )?an? (big |huge )?fan	…는 별로 안 좋아해	싫다는 말을 부드럽게 할 때	opinions	2	opic	I'm not a big fan of surprise parties.
+It depends on …	(it|that) (kind of |really )?depends	…에 따라 달라	한마디로 답하기 어려울 때	opinions	2	opic,toeic	It depends on who's cooking.
+That makes sense	(makes?|made|making) (total |perfect |more |a lot of |any |no )?sense	말이 되네	상대 말에 수긍할 때	opinions	2	opic,toeic	Oh, that makes sense, you were up all night.
+I'd rather …	(I['’]d|would) (much )?rather	차라리 …할래	둘 중 더 나은 쪽을 고를 때	opinions	2	opic	I'd rather walk than wait for that bus.
+the thing is, …	(?<!of )(the|my) thing is	그게 있잖아	걸리는 점을 꺼낼 때	opinions	3	opic	I want to go, but the thing is, I have no money.
+if you ask me	if you ask me(?! to)	내 생각엔	자기 의견을 슬쩍 얹을 때	opinions	3	opic	If you ask me, she already made up her mind.
+I can't stand …	(can't|cannot|couldn't) stand (?!(up|on|in|for|still|there|here)\b)\w+	…는 정말 못 참아	아주 싫은 것을 말할 때	opinions	3	opic	I can't stand people who play videos out loud on the train.
+I see your point, but …	(see|get) your point	무슨 말인지는 알겠는데	부드럽게 반대할 때	opinions	3	opic,toeic	I see your point, but I'd still take the window seat.
+overrated	(over|under)rated	생각보다 별로인	다들 좋다는 것에 딴지를 걸 때	opinions	3	opic	Okay, but brunch is so overrated.
+in my experience	in my experience	내 경험으로는	겪어 본 일로 말할 때	opinions	3	opic,toeic	In my experience, the cheap one breaks in a month.
+as far as I know	as far as I know	내가 알기로는	확실하지 않다고 덧붙일 때	opinions	3	opic,toeic	As far as I know, they're still together.
+I get why …	I (get|see|understand) why	왜 …하는지는 알겠어	이해는 가지만 할 때	opinions	3	opic	I get why people love it, it's just not for me.
+to be fair	to be fair	그래도 편들어 주자면	흉보다가 한쪽 편도 들어 줄 때	opinions	4	opic	To be fair, he did say he'd be late.
+It's not that …, it's just …	it's not that (I|you|he|she|it|we|they|the|my|there|people)	…라서가 아니라 그냥	오해를 풀며 말할 때	opinions	4	opic	It's not that I don't like him, it's just a lot.
+at the end of the day	(?<=^|[.,!?] |\b(but|and|so) )at the end of the day	결국 중요한 건	핵심만 남겨 말할 때	opinions	4	opic,toeic	At the end of the day, it's just a job.
+What gets me is …	what (gets|bugs|bothers|annoys) me	내가 진짜 거슬리는 건	불만의 핵심을 말할 때	opinions	4	opic	What gets me is he didn't even say sorry.
+I'm so happy for you	happy for (you|him|her|them)	정말 잘됐다	상대의 좋은 소식에 기뻐할 때	feelings	1	opic	Wait, you got the job? I'm so happy for you!
+I can't wait to …	can('t|not) wait( (to|for|till|until)|(?=[.!]|$))|couldn't wait to	빨리 …하고 싶어	기다려지는 일을 말할 때	feelings	1	opic	I can't wait to see your new place.
+That must've been …	must(['’]ve| have) been	정말 …했겠다	상대의 이야기에 공감할 때	feelings	2	opic	Oh no, that must've been so awkward.
+I'm kind of nervous about …	nervous about	…가 좀 긴장돼	앞둔 일이 떨릴 때	feelings	2	opic	I'm kind of nervous about meeting her parents.
+It made my day	(make|made|making|makes) (my|your|his|her) day	덕분에 하루가 행복했어	작은 일로 기분이 좋아졌을 때	feelings	2	opic	Some kid said my coat was cool and it totally made my day.
+That's such a relief	(a relief|relieved)	진짜 다행이다	걱정이 풀렸을 때	feelings	2	opic	They found her cat? Oh, that's such a relief.
+I got used to …	(gets?|got|getting|gotten) used to	…에 익숙해졌어	낯설던 것이 편해졌을 때	feelings	2	opic,toeic	It took a month, but I got used to the noise.
+I'm sick of …	(sick|tired) of	…에 질렸어	같은 일이 지겨울 때	feelings	2	opic	I'm so sick of chicken breast.
+I was so embarrassed	embarrass(ed|ing)	너무 창피했어	부끄러웠던 일을 말할 때	feelings	2	opic	I waved at a total stranger, I was so embarrassed.
+I'm in the mood for …	in the mood	…가 당겨	먹거나 하고 싶은 것을 말할 때	feelings	3	opic	I'm in the mood for something spicy.
+It means a lot	(mean|means|meant) a lot	정말 고마워	마음 써 준 것이 고마울 때	feelings	3	opic	You remembered? Aw, that means a lot.
+I couldn't help …ing	(can't|cannot|couldn't) help (?!\w*thing\b)(\w+ing|but|it|myself)	나도 모르게 …했어	참으려 해도 안 됐을 때	feelings	3	opic	I couldn't help laughing, I'm sorry.
+It was a letdown	a (\w+ )?let[- ]?down	기대보다 실망이었어	기대했던 것이 별로였을 때	feelings	3	opic	Everybody hyped it up and it was kind of a letdown.
+It's getting on my nerves	(get|gets|getting|got) on (my|his|her|your|their) nerves	신경에 거슬려	되풀이되는 일이 짜증 날 때	feelings	3	opic	My neighbor's alarm is really getting on my nerves.
+I was blown away	(I|we)( was| were|'m|'re| got) (\w+ )?blown away|(blew|blows|blown) (me|us) away	완전 감동했어	기대보다 훨씬 좋았을 때	feelings	3	opic	I was blown away, I didn't even take a picture.
+I can relate	can (totally |so |really |definitely )?relate	나도 그 마음 알아	비슷한 일을 겪어 봤을 때	feelings	3	opic	Oh, I can totally relate, I cried at a phone commercial.
+I'm torn between …	torn (between|about|on)	… 사이에서 고민이야	하나를 못 고를 때	feelings	4	opic	I'm torn between the blue one and just not buying anything.
+I've got mixed feelings about …	mixed feelings	…에는 마음이 반반이야	좋기도 하고 싫기도 할 때	feelings	4	opic	I've got mixed feelings about moving back home.
+Are you free …?	are you (guys )?free	…에 시간 돼?	약속을 잡을 때	plans	1	opic,toeic	Are you free Saturday, or is that a work day?
+I'm planning on …ing	plan(s|ned|ning)? (on|to)	…할 계획이야	앞으로 할 일을 말할 때	plans	1	opic,toeic	I'm planning on doing absolutely nothing this weekend.
+I'm thinking about …ing	thinking (about|of) (?!\w*thing\b)\w+ing	…할까 생각 중이야	아직 정하지 않은 일을 말할 때	plans	2	opic	I'm thinking about getting a cat, talk me out of it.
+I'm supposed to …	supposed to	…하기로 되어 있어	약속이나 해야 할 일을 말할 때	plans	2	opic,toeic	I'm supposed to be at my sister's in ten minutes.
+What time works for you?	(?<!\b(I|you|he|she|we|they|who|to|hard|much) )works? (better |best |fine )?for (you|me|us|them|everyone|everybody)	몇 시가 좋아?	시간을 맞출 때	plans	2	opic,toeic	Sunday works for me, I just have to walk the dog first.
+I can't make it	(?<!how )(can|can't|cannot|could|couldn't|won't|not|(able|going|trying|hope|hoping|managed) to|gonna) (\w+ )?make it(?=[.,!?]|$| (to|on|by|tonight|today|tomorrow|this|there|because)\b)|you made it(?=[.,!?]|$)|(make|made) it (to|on time|in time|home|back|here|there)	못 갈 것 같아	약속에 갈 수 있는지 말할 때	plans	2	opic,toeic	I don't think I can make it tonight, I'm still at work.
+as soon as …	as soon as	…하자마자	이어서 할 일을 말할 때	plans	2	opic,toeic	I'll text you as soon as I get home.
+I'm looking forward to …	look(s|ed|ing)? forward to	…가 기대돼	다가오는 일을 기다릴 때	plans	2	opic,toeic	I'm honestly just looking forward to the food.
+just in case	just in case|in case (I|you|he|she|it|we|they|there|something|someone|somebody)	혹시 모르니까	대비하는 일을 말할 때	plans	2	opic,toeic	I brought a jacket just in case.
+I changed my mind	chang(e|ed|es|ing) (my|your|his|her|their) mind	마음이 바뀌었어	결정을 뒤집을 때	plans	2	opic	I was gonna order a salad, but I changed my mind.
+It's up to you	(?<=^|[.,!?] |('s|\b(is|was|be|all|not|really|totally|completely|leave it|leave that)) )up to (you|me|him|her|them)	네가 정해	결정을 넘길 때	plans	2	opic,toeic	Pizza or tacos, it's up to you.
+Something came up	(something|things?)( has|['’]s)?( just)? (came|come) up	일이 생겼어	약속을 미루거나 취소할 때	plans	3	opic,toeic	Hey, something came up, can we do tomorrow instead?
+push it back	push(ed|ing)? (?!(me|you|him|her|us|them|my back)\b)(\w+ ){0,3}back	뒤로 미루다	약속이나 일정을 늦출 때	plans	3	opic,toeic	They pushed the whole thing back to March.
+at the last minute	last[- ]minute	막판에	임박해서 벌어진 일을 말할 때	plans	3	opic,toeic	She canceled at the last minute, like she always does.
+ahead of time	(ahead of time|in advance)	미리	앞서 준비하는 일을 말할 때	plans	3	opic,toeic	You have to book it way ahead of time.
+I'm up for …	('m|'re|'s|am|are|is|be|you|guys|anyone|totally|always|still|not) (up|down) for (it|that|anything|whatever|some|a|the)	…라면 좋아	같이 하자는 말에 응할 때	plans	3	opic	I'm up for anything that isn't karaoke.
+Let's play it by ear	(play|playing|played) it by ear	그때 봐서 정하자	계획을 느슨하게 둘 때	plans	4	opic	I don't know when I'm off, so let's play it by ear.
+It's still up in the air	up in the air	아직 안 정해졌어	결정되지 않은 일을 말할 때	plans	4	opic,toeic	The Boston thing's still kind of up in the air.
+Can I take a rain check?	rain ?check	다음에 해도 돼?	초대를 기분 좋게 미룰 때	plans	4	opic	I'm so tired, can I take a rain check on dinner?
+Have you ever …?	have you (guys )?ever	…해 본 적 있어?	경험을 물을 때	asking	1	opic	Have you ever lost your phone in your own hand?
+How long does it take to …?	how long (does|did|will|would) (it|that|this)	…하는 데 얼마나 걸려?	걸리는 시간을 물을 때	asking	1	opic,toeic	How long does it take to get to the airport from there?
+Is it okay if I …?	(okay|ok|alright|all right|cool|fine) if	…해도 돼?	허락을 구할 때	asking	1	opic,toeic	Is it okay if I put you on speaker for a sec?
+How did it go?	how('d| did) (?!(I|you|he|she|we|they)\b)([\w']+ ){1,5}go	어떻게 됐어?	전에 들은 일의 결과를 물을 때	asking	1	opic	So how did the interview go?
+What's it like …ing?	what(['’]s| is| was|['’]s| are|['’]re) (?!called )(\w+ ){1,3}like\b	…는 어때?	겪어 본 느낌을 물을 때	asking	2	opic	What's it like working with your brother?
+How come …?	how come	왜 …?	이유를 편하게 물을 때	asking	2	opic	How come you never told me you play piano?
+Do you want me to …?	(want|need|like) me to	내가 …해 줄까?	도와주겠다고 할 때	asking	2	opic,toeic	Do you want me to send you the link?
+Can you do me a favor?	(me|you|him|her|them|us) a (\w+ )?favor	부탁 하나 들어줄래?	부탁을 꺼낼 때	asking	2	opic	Can you do me a favor and not tell my mom?
+What do you recommend?	(do|did|would|could|can) (you|they) (\w+ )?recommend|(any|your|some|a|the) recommendations?|I(['’]d| would)? (\w+ )?recommend(?! you\b)	뭐가 좋아?	추천을 부탁할 때	asking	2	opic,toeic	I've never been there, what do you recommend?
+How do you like …?	how (do|did|are) you lik(e|ing)	…는 마음에 들어?	새로운 것이 어떤지 물을 때	asking	2	opic	How do you like the new place so far?
+What made you …?	what made you	어쩌다 …하게 됐어?	계기를 물을 때	asking	3	opic	What made you pick Busan?
+I was wondering if …	wondering (if|whether|how|what|when|why)	혹시 …할 수 있을까 해서	부탁이나 질문을 부드럽게 꺼낼 때	asking	3	opic,toeic	I was wondering if you still had that charger.
+Would you mind …ing?	(would|do) you mind	…해 줄 수 있어?	조심스럽게 부탁할 때	asking	3	opic,toeic	Would you mind keeping an eye on my bag?
+Is there any way …?	there (any|a|no) way	혹시 …할 방법이 있을까?	안 될 것 같은 일을 물을 때	asking	3	opic,toeic	Is there any way you could come a little earlier?
+Do you happen to know …?	you happen to|happen(ed|s)? to (know|have|see|meet|find|remember)	혹시 … 알아?	모를 수도 있는 것을 물을 때	asking	3	opic,toeic	Do you happen to know if they're open on Mondays?
+What's the deal with …?	what(['’]s| is) the deal	…는 도대체 뭐야?	이상한 일의 사정을 물을 때	asking	4	opic	What's the deal with everyone wearing the same jacket?
+What if …?	what if	…하면 어쩌지?	걱정되는 상황을 떠올릴 때	problems	1	opic,toeic	What if nobody shows up?
+It's not a big deal	(big|huge) (of a )?deal	별일 아니야	대수롭지 않다고 할 때	problems	1	opic	You're five minutes late, it's not a big deal.
+There's something wrong with …	wrong with	…가 좀 이상해	고장이나 문제를 말할 때	problems	2	opic,toeic	There's something wrong with my heater, it just clicks.
+I ran out of …	(runs?|ran|running) (out of(?! (the|my|his|her|our|their) (room|house|office|building|car|door|store)\b)|low on)	…가 다 떨어졌어	있던 것을 다 썼을 때	problems	2	opic,toeic	I ran out of clean socks, so, sandals it is.
+I'm running late	running (a little |a bit |so |super |really )?late	좀 늦을 것 같아	늦는다고 알릴 때	problems	2	opic,toeic	I'm running late, start without me.
+I left my … at …	(left|leave) (it|them|(my|your|his|her|the|our|their) (?!(\w+ )?(house|home|place|job|office|company|hometown|country|school|apartment|room|hotel|wife|husband|boyfriend|girlfriend)\b)(\w+ ){0,2}\w+) (at|in|on)	…를 …에 두고 왔어	물건을 두고 왔을 때	problems	2	opic	I left my umbrella on the bus again.
+I'm stuck	stuck(?! (to|in (my|your|his|her|the) (memory|memories|head|mind))\b)	꼼짝 못 하고 있어	갇히거나 막혔을 때	problems	2	opic,toeic	I've been stuck at this gate for two hours.
+get a refund	(refund|(my|your|the|their) money back)	환불받다	산 것에 문제가 있을 때	problems	2	opic,toeic	They wouldn't give me a refund, just store credit.
+get rid of …	(get|got|getting|gotten) rid of	…를 없애다	버리거나 떼어 낼 때	problems	2	opic	I finally got rid of that awful couch.
+I can't figure out …	figur(e|ed|es|ing) (\w+ )?out	…를 도무지 모르겠어	방법이나 이유를 알아내려 할 때	problems	2	opic,toeic	I can't figure out how to turn off this alarm.
+deal with …	(deal|deals|dealt|dealing) with	…를 감당하다	골치 아픈 일을 다룰 때	problems	3	opic,toeic	I had to deal with the landlord all morning.
+It broke down	(break|breaks|broke|broken|breaking) down(?! (all|it|them|into|the (door|wall|ceiling|problem|cost|task|work)s?)\b)	고장 났어	차나 기계가 멈췄을 때	problems	3	opic,toeic	My car broke down like a block from the shop.
+get it fixed	(get|got|getting|have|had|having) (it|that|this|them|my \w+|the \w+) (fixed|repaired|checked|cleaned|replaced|looked at)	고치러 맡기다	사람을 시켜 고칠 때	problems	3	opic,toeic	I keep saying I'll get it fixed and then I don't.
+It worked out	(it|things|everything|that|this|all)('s|'ll|'d)?( (didn't|doesn't|won't|will|would|could|might|can|not|all|just|always|never|really|finally|probably|usually|has|had|is|are|was|were))* (work|works|worked|working)( itself)? out	결국 잘됐어	걱정한 일이 잘 풀렸을 때	problems	3	opic	I was so worried, but it all worked out.
+I'll make it up to you	mak(e|ing) it up to	나중에 꼭 갚을게	미안한 일을 만회하겠다고 할 때	problems	3	opic	I'm so sorry, I'll make it up to you, dinner's on me.
+It slipped my mind	slip(ped|s)? my mind	깜빡했어	잊어버린 일을 말할 때	problems	4	opic,toeic	I meant to call you back and it totally slipped my mind.
+It's acting up	act(s|ed|ing)? up	또 말썽이야	기계나 몸이 말을 안 들을 때	problems	4	opic	My laptop's acting up again.
+It fell through	(fell|fall|falls|fallen|falling) through	무산됐어	계획이 틀어졌을 때	problems	4	opic,toeic	We had a place lined up and it fell through.
+It can't hurt to …	(can['’]t|couldn['’]t|wouldn['’]t|won['’]t|doesn['’]t) hurt (to|for)	…해서 나쁠 건 없지	부담 없이 권할 때	problems	4	opic,toeic	It can't hurt to ask, worst case they say no.
+It's on sale	on sale	세일 중이야	싸게 파는 것을 말할 때	work and money	1	opic,toeic	They're only on sale because they're bright orange.
+It's sold out	(sold out|out of stock)	다 팔렸어	사려던 것이 없을 때	work and money	1	opic,toeic	I got there at nine and it was already sold out.
+take a day off	(day|days|week|time|morning|afternoon|night|monday|friday|tomorrow|today)s? off	하루 쉬다	일을 쉬는 이야기를 할 때	work and money	2	opic,toeic	I took a day off and somehow I'm more tired.
+sign up for …	(sign|signs|signed|signing) (\w+ )?up	…에 신청하다	수업이나 행사에 이름을 올릴 때	work and money	2	opic,toeic	I signed up for a class I'm already scared of.
+It's a good deal	(good|great|better|amazing|decent) deal(?! of)	싸게 잘 산 거야	값이 좋을 때	work and money	2	opic,toeic	Two for ten bucks, that's such a good deal.
+I can't afford …	afford	…할 여유가 없어	돈이나 시간이 모자랄 때	work and money	2	opic,toeic	I can't afford to live on this street, I just walk here.
+stay late	stay(s|ed|ing)? late|(?<!\b(my|your|his|her|our|their) )work(s|ed|ing)? late|overtime	늦게까지 일하다	야근 이야기를 할 때	work and money	2	opic,toeic	I had to stay late and close up by myself.
+put off …	(put|puts|putting) (it |that |this |things )?off(?! (the |my |your )?(lights?|fire|clothes|shoes|socks|coat|jacket|hat|mask|makeup|glasses|pants|ring|watch|curlers)\b)	…를 미루다	하기 싫은 일을 미룰 때	work and money	2	opic,toeic	I keep putting off my taxes.
+in charge of …	in charge	…를 맡고 있어	맡은 일을 말할 때	work and money	2	opic,toeic	They put me in charge of the playlist, big mistake.
+meet the deadline	deadlines?	마감을 맞추다	기한이 있는 일을 말할 때	work and money	2	toeic	I made the deadline with, like, four minutes left.
+cover for …	cover(s|ed|ing)? for	…를 대신해 주다	남의 근무를 대신할 때	work and money	3	toeic	I'm covering for my coworker, he's got the flu.
+go over …	(go|goes|going|went|gone) over (it|that|this|the|my|your|our|some|everything|what)	…를 훑어보다	함께 살펴볼 때	work and money	3	toeic	Can we go over the plan one more time?
+behind schedule	(behind|ahead of|on) schedule	일정보다 늦은	일이 밀렸을 때	work and money	3	toeic	We're so behind schedule it's not even funny.
+call in sick	(call|calls|called|calling) in sick	아파서 못 간다고 알리다	아파서 일을 쉴 때	work and money	3	opic,toeic	Half the team called in sick today.
+get the hang of …	(get|gets|got|getting) the hang of	…에 감을 잡다	새로운 일에 익숙해질 때	work and money	3	opic	I'm finally getting the hang of the espresso machine.
+I'm swamped	swamped	일이 산더미야	몹시 바쁠 때	work and money	3	opic	I'd come, but I'm totally swamped this week.
+It was a rip-off	rip(ped|ping)?([- ]?off| (me|us|you|him|her|them|people) off)	완전 바가지였어	터무니없이 비쌌을 때	work and money	3	opic	Twelve dollars for toast, what a rip-off.
+treat myself to …	treat(ed|ing)? (myself|yourself|himself|herself|ourselves)	나한테 …를 선물하다	나를 위해 돈을 쓸 때	work and money	3	opic	I got paid, so I treated myself to a haircut.
+split the bill	split(ting|s)? (it|that|this|the (bill|check|cost|rent|tab))	나눠 내다	같이 계산할 때	work and money	3	opic	Let's just split the bill, I can't do math right now.
+It adds up	add(s|ed|ing)? up	모이면 꽤 커	작은 돈이나 시간이 쌓일 때	work and money	4	opic,toeic	It's only four bucks a day, but it adds up.
+on short notice	short notice	갑작스럽게	미리 알리지 못했을 때	work and money	4	toeic	Thanks for coming in on such short notice.
+follow up with …	follow(s|ed|ing)?[- ]up	…에게 다시 확인하다	답을 못 받은 일을 챙길 때	work and money	4	toeic	I never heard back, so I should probably follow up with them.
+go for a walk	(go|goes|going|went|gone) for (a|another) (\w+ )?(walk|run|drive|ride|swim|hike|jog)	산책하러 가다	바깥에서 몸을 움직일 때	out and about	1	opic	I went for a walk and accidentally bought a plant.
+It's freezing	freezing	엄청 추워	추운 날씨를 말할 때	out and about	1	opic	It's freezing out here, I can't feel my face.
+I missed the bus	miss(ed|ing)? (the|my|our|a) (last )?(bus|train|flight|stop|exit|subway)	버스를 놓쳤어	탈것을 놓쳤을 때	out and about	1	opic,toeic	I missed the bus by, like, two seconds.
+I got lost	(get|gets|got|getting|gotten) (so |totally |completely |kind of )?lost	길을 잃었어	길을 헤맨 일을 말할 때	out and about	1	opic,toeic	I got lost in a parking garage, so that's my day.
+stay up late	(stay|stays|stayed|staying) up	늦게까지 안 자다	밤늦게까지 깨어 있을 때	out and about	1	opic	I stayed up way too late watching people clean carpets.
+check it out	check(s|ed|ing)? ((it|that|this|them|(the|that|this|your) (\w+ )?\w+) out|out (the|this|that|these|those|some|a|my|your|his|her|our|their))	한번 가 보다	새로운 곳이나 것을 살펴볼 때	out and about	1	opic,toeic	There's a new ramen place, we should check it out.
+sleep in	(sleeps?|slept|sleeping) in(?=[.,!?]|$| (until|till|on|today|tomorrow|this|again|and|but|because|so|late|every)\b)	늦잠을 자다	쉬는 날 이야기를 할 때	out and about	2	opic	I slept in and missed the entire morning.
+take it easy	(take|takes|took|taking) it easy	무리하지 않고 쉬다	쉬엄쉬엄 지낼 때	out and about	2	opic	My back hurts, so I'm just taking it easy today.
+drop … off	(drops?|dropped|dropping) (me|you|him|her|us|them|it|(my|your|his|her|our|their|the) (\w+ )?\w+) off	…를 내려 주다	데려다주거나 맡길 때	out and about	2	opic,toeic	I dropped my brother off at the station.
+get stuck in traffic	(stuck|caught|sitting|sat) in (\w+ ){0,2}traffic	차가 막혀서 갇히다	길이 막혔을 때	out and about	2	opic,toeic	I got stuck in traffic for an hour, for nothing.
+get some fresh air	fresh air	바람을 쐬다	잠깐 밖에 나갈 때	out and about	2	opic	I came outside to get some fresh air and call you.
+take care of …	(take|takes|took|taking) (\w+ )?care of	…를 돌보다	사람이나 일을 챙길 때	out and about	2	opic,toeic	I'm taking care of my neighbor's cat this week.
+It takes a while	(take|takes|took|taking) (me |you |us |him |her |them )?a (little |good )?while	시간이 좀 걸려	금방 되지 않는 일을 말할 때	out and about	2	opic,toeic	It takes a while to warm up, but then it's so good.
+It's pouring	(it('s| is| was)?|start(s|ed)?) pouring|pouring (rain|outside|down)|it poured	비가 쏟아져	비가 많이 올 때	out and about	2	opic	It's pouring and of course I wore white shoes.
+get around	(get|gets|got|getting) around	돌아다니다	교통편을 말할 때	out and about	3	opic,toeic	It's super easy to get around without a car.
+get away	(get|got|getting) away(?! with)	훌쩍 떠나다	일상을 벗어나 쉬고 싶을 때	out and about	3	opic	I just need to get away for a couple days.
+under the weather	under the weather	몸이 좀 안 좋은	가볍게 아플 때	out and about	3	opic,toeic	I'm a little under the weather, that's why I sound like this.
+come down with …	(come|comes|came|coming) down with	…에 걸리다	감기 같은 병이 올 때	out and about	4	opic	I think I'm coming down with something.
+hang out with …	(hang|hangs|hung|hanging) out	…랑 놀다	편하게 시간을 보낼 때	people	1	opic	I mostly just hang out with my roommate.
+I grew up in …	(grow|grew|growing|grown) up	…에서 자랐어	어린 시절을 말할 때	people	1	opic	I grew up in a town with one stoplight.
+We get along	(get|gets|got|getting) along	사이좋게 지내다	누구와 잘 지내는지 말할 때	people	2	opic,toeic	My sister and I didn't get along till she moved out.
+catch up with …	(catch|catches|caught|catching) up	밀린 이야기를 나누다	오랜만에 만날 때	people	2	opic	We need to catch up, it's been weeks.
+keep in touch	(in touch|lost touch|lose touch|losing touch)	연락하고 지내다	떨어져 지내는 사람을 말할 때	people	2	opic,toeic	We still keep in touch, mostly just memes.
+We met through …	(met|know|knew) (?!(go|goes|going|right|all) )(\w+ )?through	…를 통해 알게 됐어	처음 만난 계기를 말할 때	people	2	opic	We met through a friend of a friend.
+have people over	(have|has|had|having) ((\w+ ){0,2}(people|friends?|family|parents|guests?|cousins?|coworkers?|neighbors?|kids|everyone|everybody)|you|him|her|them|someone|somebody) over(?! (there|for|and over)\b)	집에 사람을 부르다	손님을 초대할 때	people	3	opic	I had some people over and now I own six forks.
+look up to …	look(s|ed|ing)? up to(?! (the )?(sky|ceiling|stars?|sun|moon|roof|top|mountains?)\b)	…를 존경하다	본받고 싶은 사람을 말할 때	people	3	opic	I really look up to my aunt, she does whatever she wants.
+be there for …	(?<!\b(stay|stayed|staying|live|lived|work|worked|wait|waited|go|went) )there for (me|you|him|her|us|them|each other)	곁에 있어 주다	힘들 때 함께한 사람을 말할 때	people	3	opic	She was really there for me last year.
+We hit it off	hit it off	만나자마자 잘 통했어	처음부터 친해졌을 때	people	4	opic	We hit it off right away over how bad the food was.
+We go way back	(go|goes) way back	아주 오래된 사이야	오래 알고 지낸 사람을 소개할 때	people	4	opic	Oh, Danny and I go way back, like kindergarten.
+take after …	(take|takes|took) after (my|your|his|her|our|their|me|you|him|us|them|mom|dad)|(do|does|did) (you|he|she|they) take after	…를 닮다	가족과 닮은 점을 말할 때	people	4	opic	I take after my dad, we both talk to dogs.
+What about you?	(what|how) about you	너는?	같은 질문을 돌려줄 때	keeping it going	1	opic	I'm a window seat person, what about you?
+Let me think	(?<!\b(it|that|this|which|he|she|they|\w+thing|not) )let me think	잠깐 생각 좀 하고	대답할 시간이 필요할 때	keeping it going	1	opic	My favorite? Um, let me think.
+What do you call it?	(what (do|did) (you|they|we) call (it|that|those|them|this)|what(['’]s| is|['’]re| are) (it|that|those|they) called)	그걸 뭐라고 하지?	낱말이 생각나지 않을 때	keeping it going	1	opic	I need a, what do you call it, a lint roller.
+What do you mean?	what (do|did) you mean	무슨 뜻이야?	말뜻을 다시 물을 때	keeping it going	1	opic,toeic	Wait, what do you mean she's not coming?
+Can you say that again?	say (that|it) again|come again\?	다시 말해 줄래?	못 들었을 때	keeping it going	1	opic,toeic	Sorry, a truck went by, can you say that again?
+by the way	by the way	그런데 말이야	다른 이야기를 슬쩍 꺼낼 때	keeping it going	1	opic,toeic	Oh, by the way, I found your sweater.
+You know what I mean?	(know|see) what I mean	무슨 말인지 알지?	맞장구를 구할 때	keeping it going	2	opic	It's not bad, it's just weird, you know what I mean?
+How do I put this …	how (do|should|can|would) I (put|explain) (this|that|it)|how (do|should|would) I say( (this|that|it)|(?= ?[,?….-]))	이걸 어떻게 말하지	말을 고르는 동안	keeping it going	2	opic	He's, uh, how do I put this, not a good singer.
+It's kind of like …	(?<!\b(I|you|we|they) )(kind of|sort of|kinda|sorta|almost|basically) like	…랑 비슷한 거야	모르는 낱말을 빗대어 설명할 때	keeping it going	2	opic	It's kind of like a pancake, but with green onions.
+the thing you use to …	(thing|stuff|tool|machine|place)s? (that |which |where )?(you|we|they|people) (use|put|buy|cook|cut|open|clean)	…할 때 쓰는 그거	낱말 대신 쓰임새로 설명할 때	keeping it going	2	opic	Where's the thing you use to open wine?
+What I mean is …	(?<!(know|see|get|understand|say|tell|explain|express) )what I (mean|meant|was trying to say|['’]m trying to say)	내 말은	다시 풀어 말할 때	keeping it going	2	opic,toeic	What I mean is, I like him, I just can't live with him.
+or something like that	or (something|anything)	뭐 그런 거	정확하지 않아도 넘어갈 때	keeping it going	2	opic	He's a lawyer or something like that.
+Anyway, …	anyways?	아무튼	하던 이야기로 돌아가거나 맺을 때	keeping it going	2	opic	Anyway, that's why I'm eating cereal for dinner.
+That's a good question	good question	글쎄, 좋은 질문이네	바로 답하기 어려울 때	keeping it going	2	opic,toeic	Huh, that's a good question, I never thought about it.
+speaking of …	speaking of	… 말이 나와서 말인데	이어지는 이야기를 꺼낼 때	keeping it going	3	opic	Speaking of food, did you eat yet?
+Where was I?	where (was|were) (I|we)(?=[.,!?]|$| (again|going with)\b)	어디까지 말했지?	끊긴 이야기로 돌아갈 때	keeping it going	3	opic	Sorry, my roommate walked in, where was I?
+in other words	in other words	다시 말하면	한 번 더 쉽게 말할 때	keeping it going	3	opic,toeic	She said she's busy, so in other words, no.
+What was I gonna say?	what (was|were) (I|we|you) (gonna|going to|about to) say	뭐라고 하려 했더라?	하려던 말을 잊었을 때	keeping it going	3	opic	Oh, what was I gonna say? It was so good, too.
+Don't get me wrong	(don['’]t|do not) get me wrong	오해하지는 마	흉본 뒤에 덧붙일 때	keeping it going	4	opic	Don't get me wrong, I love my job, I just hate mornings.
+I lost my train of thought	train of thought	무슨 말 하려고 했는지 까먹었어	말하다가 길을 잃었을 때	keeping it going	4	opic	Sorry, I totally lost my train of thought.

@@ -11,5 +11,6 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "noEmit": true
-  }
+  },
+  "exclude": ["node_modules", "experiments/03-memory/engines/libraries"]
 }
