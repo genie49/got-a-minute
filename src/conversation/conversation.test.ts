@@ -90,7 +90,7 @@ test("사용자가 건 전화는 받으면서 친구가 먼저 말해요", async
 test("사용자가 전화를 걸어 바로 인사해도 준비해 둔 첫마디로 답해요", async (t) => {
   const call = new PretendCall(t, () => "Hey, what's up?", "user");
   await call.pickUp();
-  await call.says("Hey Maisie!");
+  await call.says("Hey Emma!");
   const gap = await gapWithin(call, 3000);
   assert.ok(gap <= 600, `${gap}ms`);
   assert.equal(call.asked.length, 1);

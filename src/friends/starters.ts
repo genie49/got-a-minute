@@ -6,7 +6,7 @@ import { type NewNews, writeNews } from "./news.ts";
 
 // 이름과 목소리를 이렇게 고른 이유는 docs/decisions/0004-friend-voices.md에 있어요.
 const STARTERS = [
-  { name: "Maisie", gender: "woman", voiceId: "QtY3JBOUKEB5xzrRfOKc" },
+  { name: "Emma", gender: "woman", voiceId: "QtY3JBOUKEB5xzrRfOKc" },
   { name: "Victor", gender: "man", voiceId: "ArXfhUVzPRAarfbwzkDv" },
 ] as const;
 

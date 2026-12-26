@@ -72,7 +72,9 @@ export function whatYouRemember(facts: Remembered, mostAboutPerson = MOST_ABOUT_
     .join("\n\n");
 }
 
-function thisCall({ group: { timezone }, person, caller, now, reason, history }: Facts): string {
+function thisCall(facts: Facts): string {
+  const { group, person, caller, now, reason, history } = facts;
+  const { timezone } = group;
   const name = person.goesBy;
   const { lastTalkedAt, timesTalked, missed } = history;
   const triedAt = missed && spokenAgo(missed.at, now, timezone);
@@ -93,9 +95,19 @@ function thisCall({ group: { timezone }, person, caller, now, reason, history }:
   lines.push(
     lastTalkedAt
       ? `You two have talked on the phone ${times(timesTalked)}, last time ${spokenAgo(lastTalkedAt, now, timezone)}.`
-      : "This is the first time you two are talking. A friend you both know gave you each other's numbers, so say who you are and get to know each other a little.",
+      : firstTalk(facts),
   );
   return `This call\n${lines.join("\n")}`;
+}
+
+function firstTalk(facts: Facts): string {
+  const first =
+    "This is the first time you two are talking, so say who you are and get to know each other a little.";
+  const friend = facts.otherFriend?.name ?? "A friend you both know";
+  const knowsSomething = whatTheyTold(facts, MOST_ABOUT_PERSON) !== "";
+  if (knowsSomething) return `${first} ${friend} gave you the number.`;
+  // 아무것도 듣지 못했다는 본보기가 없으면, 번호를 준 친구에게 이것저것 들은 척해요.
+  return `${first} ${friend} gave you the number and left out the rest: "${friend} gave me your number, but didn't tell me a thing about you."`;
 }
 
 /** 이번에 꺼낼 만한, 아직 하지 않은 이야기예요. */

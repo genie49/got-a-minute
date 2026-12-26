@@ -27,7 +27,7 @@ async function example(): Promise<{ group: Group; person: Person; friend: Friend
     phone: `010-1234-${String(phones).padStart(4, "0")}`,
   });
   const friend = await addFriend(db, group.id, {
-    name: "Maisie",
+    name: "Emma",
     gender: "woman",
     voiceId: "voice-example",
     card: "",

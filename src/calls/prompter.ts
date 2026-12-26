@@ -81,7 +81,7 @@ function mine(messages: Message[]): string[] {
   return messages.filter(({ role }) => role === "assistant").map(({ content }) => content);
 }
 
-/** 모델이 가끔 대본을 쓰듯 "Maisie: "를 앞에 달아요. 한 번 달면 그 통화 내내 달아요. */
+/** 모델이 가끔 대본을 쓰듯 "Emma: "를 앞에 달아요. 한 번 달면 그 통화 내내 달아요. */
 async function* withoutName(pieces: AsyncIterable<string>, name: string): AsyncIterable<string> {
   const label = `${name}:`;
   let start: string | undefined = "";

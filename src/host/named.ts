@@ -9,7 +9,7 @@ import type { Desk } from "./tool.ts";
 // 호스트는 사람과 친구를 이름으로 불러요. 다른 그룹의 것은 이름을 알아도 찾을 수 없어요.
 
 export const person = z.string().describe("사용자. goes_by나 name으로 적어요.");
-export const friend = z.string().describe("친구 이름. 예: Maisie");
+export const friend = z.string().describe("친구 이름. 예: Emma");
 /** 영어 목소리가 읽는 이름이에요. */
 export const spokenName = z
   .string()

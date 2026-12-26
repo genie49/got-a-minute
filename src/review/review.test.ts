@@ -20,8 +20,8 @@ const PICKED_UP_AT = new Date("2026-01-06T10:00:00Z");
 const NO_NOTES = { secrets: [], notes: [], mine: [], outdated: [], told: [] };
 const NO_TIP_OFFS = { tips_off: [] };
 const NO_LANGUAGE = { summary: "", stuck: [], missed: [], better: [], misused: [] };
-const note = (what: string) => {
-  return { what, day: null, lasting: false, private: false, skip: false };
+const note = (what: string, quote = "I told you.") => {
+  return { quote, what, day: null, lasting: false, private: false, skip: false };
 };
 const phrase = (quote: string, say: string, { hard = "everyday", again = true } = {}) => {
   return { quote, say, meaning: "뜻", example: `${say}.`, hard, again, is_name: false };
@@ -33,7 +33,7 @@ const lines = (...texts: string[]): Said[] =>
   });
 
 let db: Database;
-let maisie: Friend;
+let emma: Friend;
 let victor: Friend;
 let minjun: Person;
 let seoyeon: Person;
@@ -45,7 +45,7 @@ before(async () => {
   const { group } = await createGroup(db, "친구들");
   const [one, other] = await addStarterFriends(db, group.id, "2026-01-05");
   assert.ok(one && other);
-  [maisie, victor] = [one, other];
+  [emma, victor] = [one, other];
   minjun = await addPerson(db, group.id, {
     name: "민준",
     goesBy: "Minjun",
@@ -65,7 +65,7 @@ beforeEach(async () => {
   await db.query("delete from evidence");
   await db.query("delete from level_clues");
   call = await addCall(db, {
-    friendId: maisie.id,
+    friendId: emma.id,
     personId: minjun.id,
     direction: "to person",
     status: "finished",
@@ -78,7 +78,7 @@ const stageOf = async (say: string) =>
   (await progressOf(db, minjun)).find((one) => one.expression.say === say)?.stage;
 
 test("누구에 대한 일인지 나눠 기억하고, 바뀐 일은 바로잡고, 말한 소식을 적어 둔다", async () => {
-  const old = await remember(db, maisie.id, {
+  const old = await remember(db, emma.id, {
     about: minjun.id,
     what: "Minjun lives in Mapo.",
     learnedOn: "2026-01-01",
@@ -86,8 +86,8 @@ test("누구에 대한 일인지 나눠 기억하고, 바뀐 일은 바로잡고
   await finishWith(
     lines("F: Hey! What's up?", "U: I moved to Suwon, and Seoyeon started running every morning."),
   );
-  const news = await newsOf(db, maisie.id);
-  const [first] = await storiesFor(db, maisie.id, minjun.id, "2026-01-06");
+  const news = await newsOf(db, emma.id);
+  const [first] = await storiesFor(db, emma.id, minjun.id, "2026-01-06");
   assert.ok(first);
   const clerk = new PretendClerk(
     {
@@ -108,7 +108,7 @@ test("누구에 대한 일인지 나눠 기억하고, 바뀐 일은 바로잡고
         { ...note("Minjun is Seoyeon's cousin."), about: "Minjun", skip: true },
         { ...note("Minjun "), about: "Minjun" },
       ],
-      mine: [{ ...note("Maisie can't whistle."), lasting: true }],
+      mine: [{ ...note("Emma can't whistle."), lasting: true }],
       outdated: [1, 99],
       told: [1],
     },
@@ -117,7 +117,7 @@ test("누구에 대한 일인지 나눠 기억하고, 바뀐 일은 바로잡고
   );
   await reviewCall(db, clerk, call.id);
 
-  const kept = await memoriesOf(db, maisie.id);
+  const kept = await memoriesOf(db, emma.id);
   assert.deepEqual(
     kept.map(({ about, happensOn, isLasting, isPrivate, toldBy }) => ({
       about,
@@ -145,7 +145,7 @@ test("누구에 대한 일인지 나눠 기억하고, 바뀐 일은 바로잡고
     ],
   );
   assert.ok(!kept.some(({ id }) => id === old.id));
-  const told = (await storiesFor(db, maisie.id, minjun.id, "2026-01-06")).flatMap(({ parts }) =>
+  const told = (await storiesFor(db, emma.id, minjun.id, "2026-01-06")).flatMap(({ parts }) =>
     parts.filter(({ isTold }) => isTold),
   );
   assert.deepEqual(
@@ -162,7 +162,7 @@ test("누구에 대한 일인지 나눠 기억하고, 바뀐 일은 바로잡고
 
 test("있을 거라던 날의 일을 새로 적으면 앞의 것은 내리고, 들었다고만 하면 지나간 일로 적는다", async () => {
   const planned = (about: Person, what: string, happensOn: string) =>
-    remember(db, maisie.id, { about: about.id, what, happensOn, learnedOn: "2026-01-02" });
+    remember(db, emma.id, { about: about.id, what, happensOn, learnedOn: "2026-01-02" });
   await planned(minjun, "Minjun has a job interview.", "2026-01-05");
   await planned(minjun, "Minjun is giving a talk.", "2026-01-03");
   await planned(minjun, "Minjun is seeing the dentist.", "2026-01-04");
@@ -185,7 +185,7 @@ test("있을 거라던 날의 일을 새로 적으면 앞의 것은 내리고, �
     /1\. \[Minjun\] Minjun has a job interview\. \(2026-01-05\)/,
   );
   assert.deepEqual(
-    (await memoriesOf(db, maisie.id)).map(({ what, isOver }) => [what, isOver]),
+    (await memoriesOf(db, emma.id)).map(({ what, isOver }) => [what, isOver]),
     [
       ["Minjun is seeing the dentist.", false],
       ["Minjun is moving.", false],
@@ -201,7 +201,7 @@ test("그날 아침 통화에서 다른 일을 들었다고, 아직 오지 않�
   const interview = "Minjun has a job interview with a design studio on January 6.";
   const checkup = "Minjun has a checkup at the hospital.";
   for (const what of [interview, checkup]) {
-    await remember(db, maisie.id, { about: minjun.id, what, ...today });
+    await remember(db, emma.id, { about: minjun.id, what, ...today });
   }
   await finishWith(
     lines("F: Big day!", "U: The checkup went fine, but I lost my wallet with my ID."),
@@ -216,7 +216,7 @@ test("그날 아침 통화에서 다른 일을 들었다고, 아직 오지 않�
   );
   await reviewCall(db, clerk, call.id);
   assert.deepEqual(
-    (await memoriesOf(db, maisie.id)).map(({ what }) => what),
+    (await memoriesOf(db, emma.id)).map(({ what }) => what),
     [interview, ...notes],
   );
 });
@@ -243,7 +243,7 @@ test("그날이 지난 뒤에 들은 일이 그 약속의 일이면 앞의 것�
   for (const [plan, heard, isKept] of cases) {
     await db.query("delete from memories");
     call = await addCall(db, call);
-    await remember(db, maisie.id, { about: minjun.id, what: plan, ...day });
+    await remember(db, emma.id, { about: minjun.id, what: plan, ...day });
     await finishWith(lines("F: How was Saturday?", "U: It was a long day. I will tell you."));
     const clerk = new PretendClerk(
       { ...NO_NOTES, notes: [{ ...note(heard), about: "Minjun", day: day.happensOn }] },
@@ -251,7 +251,7 @@ test("그날이 지난 뒤에 들은 일이 그 약속의 일이면 앞의 것�
     );
     await reviewCall(db, clerk, call.id);
     assert.deepEqual(
-      (await memoriesOf(db, maisie.id)).map(({ what }) => what),
+      (await memoriesOf(db, emma.id)).map(({ what }) => what),
       isKept ? [plan, heard] : [heard],
     );
   }
@@ -260,8 +260,8 @@ test("그날이 지난 뒤에 들은 일이 그 약속의 일이면 앞의 것�
 test("비밀의 뒷이야기는 옛 비밀을 대신하더라도 비밀로 적는다", async () => {
   const secret = { about: minjun.id, toldBy: minjun.id, isPrivate: true, learnedOn: "2026-01-02" };
   const interview = { what: "Minjun has a secret interview.", happensOn: "2026-01-05" };
-  await remember(db, maisie.id, { ...secret, what: "Minjun might quit his job." });
-  await remember(db, maisie.id, { ...secret, ...interview });
+  await remember(db, emma.id, { ...secret, what: "Minjun might quit his job." });
+  await remember(db, emma.id, { ...secret, ...interview });
   await finishWith(
     lines("F: How's work?", "U: The interview went well! My last day is January 30."),
   );
@@ -286,7 +286,7 @@ Notes:
 2. Minjun's interview went well.`,
   );
   assert.deepEqual(
-    (await memoriesOf(db, maisie.id)).map((one) => [one.what, canHear(one, seoyeon.id)]),
+    (await memoriesOf(db, emma.id)).map((one) => [one.what, canHear(one, seoyeon.id)]),
     fresh.map(({ what }) => [what, false]),
   );
 });
@@ -294,7 +294,7 @@ Notes:
 test("호스트가 두 친구에게 함께 알려 준 일은, 한 친구에게 비밀이라고 하면 둘 다 비밀로 지킨다", async () => {
   const [party, cat] = ["Minjun is planning a party for Seoyeon.", "Seoyeon has a cat."];
   const job = "Minjun might quit his job.";
-  for (const { id } of [maisie, victor]) {
+  for (const { id } of [emma, victor]) {
     for (const what of [party, cat, job]) {
       const about = what === job ? minjun.id : seoyeon.id;
       await remember(db, id, { about, what, learnedOn: "2026-01-02" });
@@ -319,9 +319,9 @@ test("호스트가 두 친구에게 함께 알려 준 일은, 한 친구에게 �
     (await memoriesOf(db, friend.id))
       .filter((one) => canHear(one, person.id))
       .map(({ what }) => what);
-  assert.deepEqual(await toldTo(maisie, minjun), [party, cat, quitting.what]);
+  assert.deepEqual(await toldTo(emma, minjun), [party, cat, quitting.what]);
   assert.deepEqual(await toldTo(victor, minjun), [party, cat, job]);
-  for (const friend of [maisie, victor]) assert.deepEqual(await toldTo(friend, seoyeon), [cat]);
+  for (const friend of [emma, victor]) assert.deepEqual(await toldTo(friend, seoyeon), [cat]);
 });
 
 test("비밀을 짐작하게 하는 이야기는 전에 들은 것까지 비밀로 적는다", async () => {
@@ -330,7 +330,7 @@ test("비밀을 짐작하게 하는 이야기는 전에 들은 것까지 비밀�
     { about: minjun.id, what: "Minjun has a cat." },
     { about: seoyeon.id, toldBy: seoyeon.id, what: "Seoyeon plays the cello." },
   ];
-  for (const one of known) await remember(db, maisie.id, { ...one, learnedOn: "2026-01-02" });
+  for (const one of known) await remember(db, emma.id, { ...one, learnedOn: "2026-01-02" });
   await finishWith(lines("F: Hey!", "U: I'm quitting my job, but please don't tell Seoyeon yet."));
   const fresh = [
     { ...note("Minjun is quitting his job."), private: true },
@@ -355,7 +355,7 @@ Notes:
 3. Minjun is drawing a logo.
 4. Minjun fixed his bike.`,
   );
-  const secrets = (await memoriesOf(db, maisie.id)).filter(({ isPrivate }) => isPrivate);
+  const secrets = (await memoriesOf(db, emma.id)).filter(({ isPrivate }) => isPrivate);
   assert.deepEqual(
     secrets.map(({ what }) => what),
     [
@@ -372,7 +372,7 @@ test("그냥 하던 이야기를 나중에 비밀로 해 달라고 하면, 부�
     { about: seoyeon.id, toldBy: minjun.id, what: "Minjun is getting Seoyeon a cello bow." },
     { about: seoyeon.id, toldBy: seoyeon.id, what: "Seoyeon plays the cello." },
   ];
-  for (const one of known) await remember(db, maisie.id, { ...one, learnedOn: "2026-01-02" });
+  for (const one of known) await remember(db, emma.id, { ...one, learnedOn: "2026-01-02" });
   await finishWith(lines("F: Hey!", "U: Please keep my job and the bow between us, okay?"));
   const again = { ...note("Minjun might quit his job."), about: "Minjun" };
   const clerk = new PretendClerk(
@@ -392,7 +392,7 @@ Notes:
 1. Minjun might quit his job.
 2. Minjun is getting Seoyeon a cello bow.`,
   );
-  const memories = await memoriesOf(db, maisie.id);
+  const memories = await memoriesOf(db, emma.id);
   assert.deepEqual(
     memories.map((one) => [canHear(one, minjun.id), canHear(one, seoyeon.id)]),
     [
@@ -404,14 +404,14 @@ Notes:
 });
 
 test("다른 사람이 털어놓은 비밀은 이 통화에서 들은 일로 다시 적지 않게 보여 주지 않는다", async () => {
-  await remember(db, maisie.id, {
+  await remember(db, emma.id, {
     about: seoyeon.id,
     what: "Seoyeon is moving to Jeju.",
     isPrivate: true,
     toldBy: seoyeon.id,
     learnedOn: "2026-01-02",
   });
-  await remember(db, maisie.id, {
+  await remember(db, emma.id, {
     about: minjun.id,
     what: "Minjun is planning a surprise.",
     isPrivate: true,
@@ -428,28 +428,28 @@ test("다른 사람이 털어놓은 비밀은 이 통화에서 들은 일로 다
 
 test("이미 아는 일을 그대로 다시 적으면 하나만 남긴다", async () => {
   const what = "Minjun has a cat.";
-  await remember(db, maisie.id, { about: minjun.id, what, learnedOn: "2026-01-02" });
+  await remember(db, emma.id, { about: minjun.id, what, learnedOn: "2026-01-02" });
   await finishWith(lines("F: How's the cat?", "U: She is good. She sleeps all day on my bed."));
   const clerk = new PretendClerk(
     { ...NO_NOTES, notes: [{ ...note(what), about: "Minjun" }] },
     NO_LANGUAGE,
   );
   await reviewCall(db, clerk, call.id);
-  assert.equal((await memoriesOf(db, maisie.id)).length, 1);
+  assert.equal((await memoriesOf(db, emma.id)).length, 1);
 });
 
 test("친구가 자기 이야기를 상대의 일로도 적으면 하나만 남긴다", async () => {
   await finishWith(
     lines("F: I failed my road test again.", "U: Oh no, what did you do wrong this time?"),
   );
-  const failed = note("Maisie failed her road test.");
+  const failed = note("Emma failed her road test.");
   const clerk = new PretendClerk(
     { ...NO_NOTES, notes: [{ ...failed, about: "Minjun" }], mine: [failed] },
     NO_LANGUAGE,
   );
   await reviewCall(db, clerk, call.id);
   assert.deepEqual(
-    (await memoriesOf(db, maisie.id)).map(({ about }) => about),
+    (await memoriesOf(db, emma.id)).map(({ about }) => about),
     [null],
   );
 });
@@ -474,13 +474,41 @@ test("친구와 이름이 비슷한 사람의 일을 친구의 일로 적지 않
   );
 });
 
+test("친구가 넘겨짚은 일은 상대가 맞장구만 쳤으면 기억하지 않고, 맞다고 했으면 기억한다", async () => {
+  await finishWith(
+    lines(
+      "F: Victor said you two go way back.",
+      "U: 음. 오케이.",
+      "F: I heard you moved to Busan.",
+      "U: 아, 네...",
+      "F: You have a cat too, right?",
+      "U: 네.",
+      "F: Your sister's getting married, I heard.",
+      "U: Yes, that's right. I worked late today, very busy.",
+    ),
+  );
+  const notes = [
+    note("Minjun knows Victor from way back.", "음. 오케이."),
+    note("Minjun goes way back with Victor.", "you two go way back"),
+    note("Minjun moved to Busan.", "I heard you moved to Busan. / 아, 네..."),
+    note("Minjun is somebody's old friend.", ""),
+    note("Minjun has a cat.", "네."),
+    note("Minjun's sister is getting married.", "Your sister's getting married, I heard."),
+  ].map((one) => ({ ...one, about: "Minjun" }));
+  await reviewCall(db, new PretendClerk({ ...NO_NOTES, notes }, NO_LANGUAGE), call.id);
+  assert.deepEqual(
+    (await memoriesOf(db, emma.id)).map(({ what }) => what),
+    ["Minjun has a cat.", "Minjun's sister is getting married."],
+  );
+});
+
 test("달력에 없는 날짜는 비워 두고 나머지는 그대로 기억한다", async () => {
   await finishWith(lines("F: When is it?", "U: My wedding is on February thirtieth, I think."));
   const wedding = { ...note("Minjun is getting married."), about: "Minjun", day: "2026-02-30" };
   const clerk = new PretendClerk({ ...NO_NOTES, notes: [wedding] }, NO_LANGUAGE);
   await reviewCall(db, clerk, call.id);
   assert.deepEqual(
-    (await memoriesOf(db, maisie.id)).map(({ what, happensOn }) => [what, happensOn]),
+    (await memoriesOf(db, emma.id)).map(({ what, happensOn }) => [what, happensOn]),
     [["Minjun is getting married.", null]],
   );
 });
@@ -567,6 +595,19 @@ test("막힌 말과 되물은 말은 그 사람의 표현이 되고, 하지 않�
   );
   assert.equal(await stageOf("… didn't sit right"), "heard");
   assert.deepEqual((await callWithId(db, call.id)).review, review);
+});
+
+test("맞장구나 머뭇거리는 소리는 막힌 말로 치지 않는다", async () => {
+  const nods = ["아, 오...", "오케이.", "음... 네.", "It was, 음, good"];
+  const stucks = ["음, 그게 체했어", "Today I was going to..."];
+  await finishWith(lines(...[...nods, ...stucks].flatMap((text) => ["F: So?", `U: ${text}`])));
+  const stuck = [...nods, ...stucks].map((quote) => phrase(quote, "oh, okay"));
+  const clerk = new PretendClerk(NO_NOTES, { ...NO_LANGUAGE, stuck });
+  const review = await reviewCall(db, clerk, call.id);
+  assert.deepEqual(
+    review.stuck.map(({ quote }) => quote),
+    stucks,
+  );
 });
 
 test("문장부호만 다른 표현은 새로 만들지 않고 이미 있는 것에 기록한다", async () => {

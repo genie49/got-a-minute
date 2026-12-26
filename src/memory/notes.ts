@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Said } from "../conversation/turn.ts";
 import { isDate } from "../group/local-time.ts";
+import { saysSomething } from "../learning/nods.ts";
 import { anyFormOf } from "../learning/word-forms.ts";
 import type { Clerk } from "../review/clerk.ts";
 import type { Memory } from "./memories.ts";
@@ -96,6 +97,9 @@ export async function takeNotes(clerk: Clerk, call: CallToRemember): Promise<Not
 function shapeFor({ person, others }: CallToRemember) {
   const names = [person, ...others.map(({ name }) => name)];
   const note = {
+    // 친구가 넘겨짚은 말을 상대에게 들은 일로 적어서, 어느 말에서 알았는지부터 적게 해요. 자기 이야기에는 쓸 데가
+    // 없지만, 두 목록의 칸이 다르면 모델이 헷갈려서 빈칸만 끝없이 써요.
+    quote: z.string(),
     what: z.string(),
     day: z.string().nullable(),
     lasting: z.boolean(),
@@ -116,15 +120,47 @@ function shapeFor({ person, others }: CallToRemember) {
   });
 }
 
-type Written = z.infer<ReturnType<typeof shapeFor>>["notes"][number];
+/** 이보다 짧은 말은 다른 말 속에 우연히 들어 있곤 해요. */
+const SHORT = 5;
+
+type Written = Omit<z.infer<ReturnType<typeof shapeFor>>["notes"][number], "quote">;
 
 function writtenIn(
   { notes, mine }: z.infer<ReturnType<typeof shapeFor>>,
-  { friend }: CallToRemember,
+  { friend, said }: CallToRemember,
 ): Written[] {
-  const all = [...notes, ...mine.map((one) => ({ ...one, about: friend }))];
+  const heard = notes.filter(({ quote }) => wasTold(said, quote));
+  const all = [...heard, ...mine.map((one) => ({ ...one, about: friend }))];
   // 가끔 이름만 적고 말아요.
   return all.filter(({ what }) => what.trim().includes(" "));
+}
+
+/**
+ * 모델은 친구가 넘겨짚은 말도 상대에게 들은 일로 적어요. 인용한 것이 친구의 말이면 상대가 그 말에 맞장구만 치지
+ * 않고 대답했는지 봐요. 통화에서 찾지 못한 인용은 말을 다듬어 적은 것이라 믿어요.
+ */
+function wasTold(said: Said[], quote: string): boolean {
+  const wanted = letters(quote);
+  if (!wanted) return false;
+  const lines = said.filter(({ who }) => who !== "note");
+  // 두 사람의 말을 이어서 인용하기도 해요.
+  const quoted = [...lines.keys()].filter((index) => {
+    const line = letters(lines[index]?.text ?? "");
+    return line.includes(wanted) || (line.length > SHORT && wanted.includes(line));
+  });
+  if (quoted.length === 0) return saysSomething(quote, "");
+  return quoted.some((index) => {
+    const line = lines[index];
+    if (line?.who === "user") return saysSomething(line.text, lines[index - 1]?.text ?? "");
+    const after = lines.slice(index + 1);
+    const end = after.findIndex(({ who }) => who === "friend");
+    const reply = after.slice(0, end < 0 ? undefined : end).map(({ text }) => text);
+    return saysSomething(reply.join(" "), line?.text ?? "");
+  });
+}
+
+function letters(text: string): string {
+  return text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 function freshIn(written: Written[], { friend }: CallToRemember): Fresh[] {
@@ -233,6 +269,7 @@ Leave out the weather, what somebody had for lunch, being tired or on a noisy bu
 mine: what you, ${friend}, said about yourself on this call, so you never contradict it later: something that happened to you, what you like or can't do, people and places in your life, and anything you promised to do. Your home, your jobs and whatever else is under You are written down already. Usually none or one.
 
 How to write a note
+- quote is the line of the call that says it, copied exactly. In notes, that's what ${person} said, or your own line if ${person} answered that it's true. When you brought something up and ${person} only went "mm" or "okay", it's still just your guess, so leave it out.
 - what is one fact in one plain English sentence that still makes sense on its own months from now. Repeat the name instead of "he", "she", "his" or "her" unless you've been told which one it is. You can't tell from a name. Turn "next month" or "last weekend" into dates, worked out from the date of the call: "starts in April", "moved on the weekend of March 28".
 - day is only for something that happens on one particular day, like a wedding or an interview: that day as YYYY-MM-DD. For anything else, like where somebody lives or what somebody likes, day is null.
 - lasting is true for what will still be so a year from now, like where somebody lives or works, family, pets, what somebody can't eat or is scared of, a dream, a story from years ago. It's false for what's only going on these days: a plan, an interview, a busy week, a movie.

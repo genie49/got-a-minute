@@ -122,7 +122,7 @@ test("대본처럼 앞에 단 자기 이름은 뺀다", async () => {
   assert.equal(await say("Victor: The van's dead."), "The van's dead.");
   assert.equal(await say("Victor's here."), "Victor's here.");
   assert.equal(await say("Vic"), "Vic");
-  assert.equal(await say("Maisie: that's who I mean."), "Maisie: that's who I mean.");
+  assert.equal(await say("Emma: that's who I mean."), "Emma: that's who I mean.");
 });
 
 test("상대가 한 한국어를 따라 말하면 그 말만 뺀다", async () => {

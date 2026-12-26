@@ -105,7 +105,7 @@ const memories = Array.from({ length: NOTES }, (_, index): Memory => {
   const lasting = index % 4 === 1 ? LASTING[(index - 1) / 4]?.[0] : undefined;
   return {
     id: `${index}`,
-    friendId: "maisie",
+    friendId: "emma",
     about: "minjun",
     what: lasting ?? other,
     happensOn: null,
@@ -147,7 +147,7 @@ for (const [way, { most, isMarked = false }] of Object.entries(WAYS)) {
   const people = { group, person, others: [], otherFriend: undefined, otherStories: [] };
   const history = { lastTalkedAt: null, timesTalked: 0, missed: null };
   const shown = whatYouRemember({ ...people, history, memories: seen, now }, most);
-  const system = `You're Maisie, an American living in Seoul. You're on the phone with your friend Minjun.\n\n${shown}\n\nTalk the way friends do on the phone: one or two short sentences. Answer from what you remember. If it isn't there, say you don't know instead of guessing.`;
+  const system = `You're Emma, an American living in Seoul. You're on the phone with your friend Minjun.\n\n${shown}\n\nTalk the way friends do on the phone: one or two short sentences. Answer from what you remember. If it isn't there, say you don't know instead of guessing.`;
   const answers = await Promise.all(
     LASTING.map(async ([, question, must]) => {
       const { text, inputTokens } = await ask({

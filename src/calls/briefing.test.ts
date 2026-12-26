@@ -16,13 +16,13 @@ const group = {
   monthlyMinutes: 50,
 };
 const friend = {
-  id: "maisie",
+  id: "emma",
   groupId: "group",
-  name: "Maisie",
+  name: "Emma",
   gender: "woman",
   phone: null,
   voiceId: "voice",
-  card: "You are Maisie.",
+  card: "You are Emma.",
 } as const;
 const personNamed = (goesBy: string) => ({
   id: goesBy.toLowerCase(),
@@ -125,7 +125,7 @@ test("그날이 되면 아직 안 끝났을 수 있다고 알려 주고, 자기 
       memories: [
         memory("minjun", "Minjun has an interview.", today),
         memory("minjun", "Minjun saw the dentist.", { ...today, learnedOn: "2026-01-09" }),
-        memory(null, "Maisie has a road test.", { happensOn: "2026-01-07" }),
+        memory(null, "Emma has a road test.", { happensOn: "2026-01-07" }),
       ],
     }),
   );
@@ -165,7 +165,7 @@ test("비밀은 말해 준 사람과 통화할 때만 보인다", () => {
       toldBy: "seoyeon",
     }),
     memory("seoyeon", "Seoyeon started running.", { toldBy: "minjun" }),
-    memory(null, "Maisie promised to keep quiet about it.", { isPrivate: true, toldBy: "minjun" }),
+    memory(null, "Emma promised to keep quiet about it.", { isPrivate: true, toldBy: "minjun" }),
   ];
   const toMinjun = brief(facts({ memories }));
   assert.match(toMinjun, /wants to quit/);
@@ -213,6 +213,16 @@ test("처음 통화할 때는 서로 처음이라고 알려 주고, 사용자가
   const inbound = brief(facts({ caller: "user" }));
   assert.match(inbound, /Minjun is calling you\./);
   assert.doesNotMatch(inbound, /What it's about/);
+});
+
+test("처음 통화할 때는 번호를 준 친구에게 아무것도 듣지 못했다고 알려 준다", () => {
+  const history = { lastTalkedAt: null, timesTalked: 0, missed: null };
+  const otherFriend = { ...friend, id: "victor", name: "Victor" };
+  const nothing = /Victor gave me your number, but didn't tell me a thing about you/;
+  assert.match(brief(facts({ history, otherFriend })), nothing);
+  assert.doesNotMatch(brief(facts({ otherFriend })), nothing);
+  const memories = [memory("minjun", "Minjun has a cat.")];
+  assert.doesNotMatch(brief(facts({ history, otherFriend, memories })), nothing);
 });
 
 test("받지 못한 전화를 보고 다시 걸어오면 왜 걸었는지 떠올리게 한다", () => {

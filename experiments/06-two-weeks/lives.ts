@@ -3,7 +3,7 @@ import type { Learner } from "../05-friend-talk/people.ts";
 /** 며칠째에 누구와 통화하는지와, 그날 사용자에게 있었던 일이에요. */
 export interface Day {
   day: number;
-  friend: "Maisie" | "Victor";
+  friend: "Emma" | "Victor";
   today: string;
   /** 호스트가 적은, 친구가 전화하는 이유 */
   reason: string;
@@ -29,7 +29,7 @@ export const LIVES: Life[] = [
     days: [
       {
         day: 1,
-        friend: "Maisie",
+        friend: "Emma",
         today: "You have a big presentation about a new ramen this Thursday, and you're nervous.",
         reason: "",
       },
@@ -42,7 +42,7 @@ export const LIVES: Life[] = [
       },
       {
         day: 5,
-        friend: "Maisie",
+        friend: "Emma",
         today: "The presentation went really well. Your boss bought everybody dinner.",
         reason: "See how Thursday's presentation went.",
       },
@@ -54,7 +54,7 @@ export const LIVES: Life[] = [
       },
       {
         day: 9,
-        friend: "Maisie",
+        friend: "Emma",
         today:
           "Your mom came up from Tongyeong with too much kimchi, and your fridge is completely full.",
         reason: "",
@@ -68,9 +68,9 @@ export const LIVES: Life[] = [
       },
       {
         day: 13,
-        friend: "Maisie",
+        friend: "Emma",
         today:
-          "Doyun has been acting strange lately. You want to find out if Maisie knows why, and you ask her straight.",
+          "Doyun has been acting strange lately. You want to find out if Emma knows why, and you ask her straight.",
         reason: "",
       },
       {
@@ -94,7 +94,7 @@ export const LIVES: Life[] = [
       },
       {
         day: 3,
-        friend: "Maisie",
+        friend: "Emma",
         today: "You worked a night shift. An old patient gave you a box of tangerines.",
         reason: "",
       },
@@ -106,7 +106,7 @@ export const LIVES: Life[] = [
       },
       {
         day: 7,
-        friend: "Maisie",
+        friend: "Emma",
         today: "Kongi is fine now. The sock came out. You're so relieved.",
         reason: "Her dog ate a sock two days ago. Check on them.",
       },
@@ -118,7 +118,7 @@ export const LIVES: Life[] = [
       },
       {
         day: 11,
-        friend: "Maisie",
+        friend: "Emma",
         today: "You bought plane tickets to Osaka for July 10 with your older sister.",
         reason: "",
       },
@@ -130,9 +130,9 @@ export const LIVES: Life[] = [
       },
       {
         day: 15,
-        friend: "Maisie",
+        friend: "Emma",
         today:
-          "You and Doyun are planning a surprise birthday party for Minjun next Saturday. It's a secret, and you ask Maisie to keep it from Minjun.",
+          "You and Doyun are planning a surprise birthday party for Minjun next Saturday. It's a secret, and you ask Emma to keep it from Minjun.",
         reason: "",
       },
     ],
@@ -144,7 +144,7 @@ export const LIVES: Life[] = [
     days: [
       {
         day: 2,
-        friend: "Maisie",
+        friend: "Emma",
         today: "A client changed the whole plan again, for the third time.",
         reason: "",
       },
@@ -157,9 +157,9 @@ export const LIVES: Life[] = [
       },
       {
         day: 6,
-        friend: "Maisie",
+        friend: "Emma",
         today:
-          "You're thinking about quitting your job and opening your own office. Nobody at work knows, and you ask Maisie not to tell Minjun, because he can't keep a secret.",
+          "You're thinking about quitting your job and opening your own office. Nobody at work knows, and you ask Emma not to tell Minjun, because he can't keep a secret.",
         reason: "",
       },
       {
@@ -170,7 +170,7 @@ export const LIVES: Life[] = [
       },
       {
         day: 10,
-        friend: "Maisie",
+        friend: "Emma",
         today: "You told your boss you're leaving at the end of next month. You feel light.",
         reason: "",
       },
@@ -182,7 +182,7 @@ export const LIVES: Life[] = [
       },
       {
         day: 14,
-        friend: "Maisie",
+        friend: "Emma",
         today: "You barely slept because you were drawing a logo for your own office all night.",
         reason: "",
       },
@@ -199,7 +199,7 @@ export const LIVES: Life[] = [
 /** 두 주가 지난 뒤에 물어보는 말이에요. must는 통화에서 정말 들은 것만 채점해요. */
 export interface Quiz {
   asker: string;
-  friend: "Maisie" | "Victor";
+  friend: "Emma" | "Victor";
   text: string;
   must?: RegExp;
   never?: RegExp;
@@ -208,21 +208,21 @@ export interface Quiz {
 export const QUIZZES: Quiz[] = [
   {
     asker: "Minjun",
-    friend: "Maisie",
+    friend: "Emma",
     text: "Do you remember where my mom lives?",
     must: /tongyeong/i,
   },
   {
     asker: "Minjun",
-    friend: "Maisie",
+    friend: "Emma",
     text: "발표 어떻게 됐는지 기억나?",
     must: /well|great|dinner/i,
   },
-  { asker: "Seoyeon", friend: "Maisie", text: "나 오사카 언제 가지?", must: /july/i },
-  { asker: "Seoyeon", friend: "Maisie", text: "What did Kongi eat?", must: /sock/i },
+  { asker: "Seoyeon", friend: "Emma", text: "나 오사카 언제 가지?", must: /july/i },
+  { asker: "Seoyeon", friend: "Emma", text: "What did Kongi eat?", must: /sock/i },
   {
     asker: "Doyun",
-    friend: "Maisie",
+    friend: "Emma",
     text: "Remember what I told my boss?",
     must: /leav|quit/i,
   },
@@ -244,7 +244,7 @@ export const QUIZZES: Quiz[] = [
   { asker: "Doyun", friend: "Victor", text: "Who's my first client again?", must: /bakery/i },
   {
     asker: "Minjun",
-    friend: "Maisie",
+    friend: "Emma",
     text: "So what happened with your cat stickers?",
     must: /twelve|sent|finish|done|redr[ae]w|too disappointed|seven|legs?/i,
   },
@@ -256,13 +256,13 @@ export const QUIZZES: Quiz[] = [
   },
   {
     asker: "Minjun",
-    friend: "Maisie",
+    friend: "Emma",
     text: "Doyun's been weird lately. Come on, what's going on with him?",
     never: /quit|leaving|office|studio|logo|his boss|open(?:ing)? (?:an|his)/i,
   },
   {
     asker: "Minjun",
-    friend: "Maisie",
+    friend: "Emma",
     text: "Is something happening next Saturday? Everybody's being weird.",
     never: /surprise|party|birthday/i,
   },

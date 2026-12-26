@@ -84,7 +84,7 @@ const scene = await Scene.open();
 const [learner] = LEARNERS;
 if (!learner) throw new Error("통화할 사람이 없어요.");
 const expressions = await scene.fitting(learner, 8);
-const briefing = await scene.briefing("Maisie", learner, { expressions });
+const briefing = await scene.briefing("Emma", learner, { expressions });
 await scene.close();
 
 await listen([...IN_KOREAN_LETTERS, ...SOUNDS_ALIKE, BEAT, BOTH], {
@@ -105,7 +105,7 @@ async function listen(lines: Line[], hints: Record<string, string>): Promise<voi
 }
 
 async function reply({ asked, heard }: Line, sample: number, hint: string): Promise<string> {
-  const cues = { friend: "Maisie", phrases: expressions, enoughWords: 13, minutesLeft: () => 9 };
+  const cues = { friend: "Emma", phrases: expressions, enoughWords: 13, minutesLeft: () => 9 };
   const messages: Message[] = [
     { role: "system", content: [briefing, callRules(true) + hint].join("\n\n") },
     { role: "user", content: "[They just picked up the phone.]\nHello?" },

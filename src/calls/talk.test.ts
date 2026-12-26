@@ -6,7 +6,7 @@ import { type TalkOptions, talk, warmUp } from "./talk.ts";
 const settled = () => new Promise((resolve) => setImmediate(resolve));
 
 const options: TalkOptions = {
-  friend: "Maisie",
+  friend: "Emma",
   briefing: "You are a friend.",
   phrases: [],
   enoughWords: 13,

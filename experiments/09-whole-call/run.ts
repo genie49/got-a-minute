@@ -6,7 +6,7 @@
 // 장면마다 데이터베이스와 서버를 새로 켜고, 끝나면 지워요.
 import { setTimeout as sleep } from "node:timers/promises";
 import { daysAfter, localDate } from "../../src/group/local-time.ts";
-import { type Call, MAISIE, MINJUN, SEOYEON, Stage, sql, VICTOR } from "./stage.ts";
+import { type Call, EMMA, MINJUN, SEOYEON, Stage, sql, VICTOR } from "./stage.ts";
 import { type Caller, type Script, until } from "./world.ts";
 
 const WENT = "It went really well, but I was so nervous.";
@@ -19,7 +19,7 @@ const LONG_STORY =
   "Ah, your strengths and weaknesses, classic. I always say I'm way too honest, and then they just stare at me for a really long time and nobody says anything until someone coughs.";
 
 const ANSWERS: [RegExp, string][] = [
-  [/picked up the phone/, "Hey Minjun, it's Maisie! So how did the interview go?"],
+  [/picked up the phone/, "Hey Minjun, it's Emma! So how did the interview go?"],
   [/just called you/, "Hey, you! What's going on?"],
   [/Neither of you/, "Hello? You still there?"],
   [/장단점/, LONG_STORY],
@@ -45,6 +45,7 @@ const SCRIPT: Script = {
     if (blanks.includes("tips_off")) return { tips_off: [] };
     if (blanks.includes("notes")) {
       const went = {
+        quote: "The interview went well",
         what: "Minjun's interview went well.",
         day: null,
         lasting: false,
@@ -70,10 +71,10 @@ const stopsMs: number[] = [];
 
 const SCENES: Record<string, (stage: Stage) => Promise<void>> = {
   async "친구가 건 전화와 친구에게 건 전화가 한꺼번에 이어져요"(stage) {
-    const { call, dialed } = await stage.callNow("Maisie", "Minjun");
+    const { call, dialed } = await stage.callNow("Emma", "Minjun");
     const minjun = await stage.world.pickUp(dialed);
     const seoyeon = await ring(stage, VICTOR, SEOYEON);
-    const withMaisie = async () => {
+    const withEmma = async () => {
       await reply(minjun, WENT);
       await reply(minjun, ASKED);
       await minjun.hearsFriend(3000);
@@ -88,7 +89,7 @@ const SCENES: Record<string, (stage: Stage) => Promise<void>> = {
       seoyeon.hangUp();
       await seoyeon.isHungUp();
     };
-    await Promise.all([withMaisie(), withVictor()]);
+    await Promise.all([withEmma(), withVictor()]);
     const [other] = await stage.use<[Call]>("list_calls", { person: "Seoyeon" });
     const [mine, theirs] = await Promise.all([stage.ended(call), stage.ended(other.call)]);
     const { transcript, review, friend_remembered: remembered } = mine;
@@ -110,20 +111,20 @@ const SCENES: Record<string, (stage: Stage) => Promise<void>> = {
     world.reject(declined.dialed);
     const { status } = await stage.ended(declined.call);
     stage.check("거절하면 받지 않은 전화로 남아요", status === "missed", status);
-    const cancelled = await stage.callNow("Maisie", "Minjun");
+    const cancelled = await stage.callNow("Emma", "Minjun");
     await stage.use("cancel_call", { call: cancelled.call });
     const { status: after } = await stage.ended(cancelled.call);
     stage.check("취소한 전화로 남아요", after === "cancelled", after);
     const isTold = world.cancelled.includes(cancelled.dialed.id);
     stage.check("사업자에게도 그만 울리라고 해요", isTold, world.cancelled);
-    const stranger = await world.ring(MAISIE, "010-1111-2222");
+    const stranger = await world.ring(EMMA, "010-1111-2222");
     stage.check("모르는 번호는 받지 않아요", stranger === undefined);
   },
 
   async "예약한 전화가 저절로 걸리고, 통화하는 사이에 새 서버로 바꿔요"(stage) {
     const { world } = stage;
     const at = `${daysAfter(localDate(new Date(), "Asia/Seoul"), 1)}T12:00`;
-    const plan = { friend: "Maisie", person: "Minjun", at, reason: "You just want to say hi." };
+    const plan = { friend: "Emma", person: "Minjun", at, reason: "You just want to say hi." };
     const { call } = await stage.use<Call>("plan_call", plan);
     await sql("update calls set planned_for = now()", stage.database);
     const minjun = await world.pickUp(await until("예약한 전화 걸기", () => world.dialed[0]));
@@ -139,12 +140,12 @@ const SCENES: Record<string, (stage: Stage) => Promise<void>> = {
     stage.check("옛 서버가 제대로 꺼져요", code === 0, code);
     const isDone = status === "finished" && review !== null;
     stage.check("그 전에 하던 통화를 되짚기까지 마쳐요", isDone, { status, review });
-    const next = await ring(stage, MAISIE, MINJUN);
+    const next = await ring(stage, EMMA, MINJUN);
     await next.friendIsDone();
   },
 
   async "받자마자 여보세요라고 해요"(stage) {
-    const { call, dialed } = await stage.callNow("Maisie", "Minjun");
+    const { call, dialed } = await stage.callNow("Emma", "Minjun");
     const minjun = await stage.world.pickUp(dialed);
     await minjun.say("여보세요?");
     await chat(minjun);
@@ -154,19 +155,19 @@ const SCENES: Record<string, (stage: Stage) => Promise<void>> = {
   },
 
   async "걸자마자 끊고 바로 다시 걸어요"(stage) {
-    const first = await ring(stage, MAISIE, MINJUN);
+    const first = await ring(stage, EMMA, MINJUN);
     first.hangUp();
     await first.isHungUp();
     // 아무리 빨라도 다시 거는 데 1초는 걸려요. 앞 통화를 적는 몇십 ms 안에 또 걸면 통화 중이라고 나와요.
     await sleep(1000);
-    await chat(await ring(stage, MAISIE, MINJUN));
+    await chat(await ring(stage, EMMA, MINJUN));
     const [last] = await stage.use<[Call]>("list_calls", { person: "Minjun" });
     const { transcript } = await stage.ended(last.call);
     stage.check("두 번째 전화에서 이야기해요", transcript.includes(WENT), transcript);
   },
 
   async "받고 나서 아무 말도 하지 않아요"(stage) {
-    const { call, dialed } = await stage.callNow("Maisie", "Minjun");
+    const { call, dialed } = await stage.callNow("Emma", "Minjun");
     await (await stage.world.pickUp(dialed)).isHungUp(45_000);
     const { status, transcript } = await stage.ended(call);
     const asked = transcript.match(/You still there/g);
@@ -175,7 +176,7 @@ const SCENES: Record<string, (stage: Stage) => Promise<void>> = {
   },
 
   async "말하는 중에 듣기 연결이 끊겨요"(stage) {
-    const { call, dialed } = await stage.callNow("Maisie", "Minjun");
+    const { call, dialed } = await stage.callNow("Emma", "Minjun");
     const minjun = await stage.world.pickUp(dialed);
     await minjun.friendIsDone();
     const saying = minjun.say(WENT);
@@ -190,7 +191,7 @@ const SCENES: Record<string, (stage: Stage) => Promise<void>> = {
   },
 
   async "친구의 목소리가 읽다가 끊겨요"(stage) {
-    const { call, dialed } = await stage.callNow("Maisie", "Minjun");
+    const { call, dialed } = await stage.callNow("Emma", "Minjun");
     await chat(await stage.world.pickUp(dialed), () => {
       stage.world.voiceBreaksAfterWords = 4;
     });
@@ -200,7 +201,7 @@ const SCENES: Record<string, (stage: Stage) => Promise<void>> = {
   },
 
   async "모델이 두 번 다 답하지 못해요"(stage) {
-    const { call, dialed } = await stage.callNow("Maisie", "Minjun");
+    const { call, dialed } = await stage.callNow("Emma", "Minjun");
     const minjun = await stage.world.pickUp(dialed);
     await minjun.friendIsDone();
     stage.world.brainTroubles.push("refuses", "breaks");
@@ -213,7 +214,7 @@ const SCENES: Record<string, (stage: Stage) => Promise<void>> = {
 
   async "모델이 늦게 답해요"(stage) {
     const { brainModels, brainTroubles } = stage.world;
-    const { call, dialed } = await stage.callNow("Maisie", "Minjun");
+    const { call, dialed } = await stage.callNow("Emma", "Minjun");
     const minjun = await stage.world.pickUp(dialed);
     await chat(minjun, () => brainTroubles.push("is slow"));
     await stage.ended(call);
@@ -225,16 +226,16 @@ const SCENES: Record<string, (stage: Stage) => Promise<void>> = {
 
   async "통화하는 사이에 사업자와 끊겨요"(stage) {
     const { world } = stage;
-    const { call, dialed } = await stage.callNow("Maisie", "Minjun");
-    await chat(await world.pickUp(dialed), () => world.control(MAISIE)?.drop());
+    const { call, dialed } = await stage.callNow("Emma", "Minjun");
+    await chat(await world.pickUp(dialed), () => world.control(EMMA)?.drop());
     const { status } = await stage.ended(call);
     stage.check("하던 통화는 끝까지 해요", status === "finished", status);
-    await until("번호에 다시 붙기", () => world.control(MAISIE));
-    await stage.callNow("Maisie", "Seoyeon");
+    await until("번호에 다시 붙기", () => world.control(EMMA));
+    await stage.callNow("Emma", "Seoyeon");
   },
 
   async "통화가 끝날 때 데이터베이스에 닿지 않아요"(stage) {
-    const { call, dialed } = await stage.callNow("Maisie", "Minjun");
+    const { call, dialed } = await stage.callNow("Emma", "Minjun");
     const { database } = stage;
     await chat(await stage.world.pickUp(dialed), async () => {
       await sql(`alter database ${database} with allow_connections false`);

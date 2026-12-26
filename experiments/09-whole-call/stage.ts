@@ -9,7 +9,7 @@ import { connect } from "../../src/database/database.ts";
 import { setting } from "../../src/setting.ts";
 import { type Dialed, type Script, until, World } from "./world.ts";
 
-export const MAISIE = "010-0000-0001";
+export const EMMA = "010-0000-0001";
 export const VICTOR = "010-0000-0002";
 export const MINJUN = "010-1234-5678";
 export const SEOYEON = "010-1234-5679";
@@ -65,9 +65,9 @@ export class Stage {
     await sql("update groups set calls_from = '00:00', calls_until = '24:00'", this.database);
     await this.use("add_person", { name: "민준", goes_by: "Minjun", phone: MINJUN });
     await this.use("add_person", { name: "서연", goes_by: "Seoyeon", phone: SEOYEON });
-    await this.use("change_friend", { friend: "Maisie", phone: MAISIE });
+    await this.use("change_friend", { friend: "Emma", phone: EMMA });
     await this.use("change_friend", { friend: "Victor", phone: VICTOR });
-    await until("두 번호가 붙기", () => this.world.control(MAISIE) && this.world.control(VICTOR));
+    await until("두 번호가 붙기", () => this.world.control(EMMA) && this.world.control(VICTOR));
   }
 
   async close(): Promise<void> {

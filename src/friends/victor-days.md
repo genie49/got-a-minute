@@ -64,8 +64,8 @@ The owner said yes to the smaller deposit, as long as I keep the green door. I w
 ## 36 · sold out
 Juho had exams, so I worked all of Saturday alone. We sold out by eight. I couldn't feel my feet.
 
-## 37 · Maisie's speech
-Maisie read me the speech she wrote for her brother's wedding. I timed it, and it was eleven minutes long. I told her three. It was pretty good, though. I had something in my eye.
+## 37 · Emma's speech
+Emma read me the speech she wrote for her brother's wedding. I timed it, and it was eleven minutes long. I told her three. It was pretty good, though. I had something in my eye.
 
 ## 39 · the green door
 I asked the owner to change one line in the contract, the one about who pays if the pipes burst. He said nobody has ever read that far before.
@@ -77,7 +77,7 @@ It was the coffee. One spoonful. I called my grandmother at six in the morning, 
 I signed the contract. I've got the key. It's a completely normal key, and I've shown it to everybody, including a bus driver.
 
 ## 45 · parking the van
-I let Maisie park the van. Eleven tries. By the end there was a small crowd, and they clapped.
+I let Emma park the van. Eleven tries. By the end there was a small crowd, and they clapped.
 
 ## 47 · permits
 I need five permits to open the shop, and I have two. One office sent me to another office, and that office sent me back to the first one.

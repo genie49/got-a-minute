@@ -11,7 +11,7 @@ import { addStarterFriends } from "./starters.ts";
 
 const TODAY = "2026-01-05";
 let db: Database;
-let maisie: Friend;
+let emma: Friend;
 let victor: Friend;
 let person: Person;
 
@@ -20,7 +20,7 @@ before(async () => {
   const { group } = await createGroup(db, "친구들");
   const friends = await addStarterFriends(db, group.id, TODAY);
   assert.ok(friends[0] && friends[1]);
-  [maisie, victor] = [friends[0], friends[1]];
+  [emma, victor] = [friends[0], friends[1]];
   person = await addPerson(db, group.id, {
     name: "민준",
     goesBy: "Minjun",
@@ -35,7 +35,7 @@ test("서울의 날짜는 세계 표준시보다 먼저 바뀐다", () => {
 });
 
 test("두 친구는 카드와 8주치 이야기를 가지고 시작한다", async () => {
-  for (const friend of [maisie, victor]) {
+  for (const friend of [emma, victor]) {
     assert.match(friend.card, new RegExp(`^You are ${friend.name}`));
     const news = await newsOf(db, friend.id);
     assert.ok(news.length >= 30);
@@ -48,15 +48,15 @@ test("두 친구는 카드와 8주치 이야기를 가지고 시작한다", asyn
 test("두 친구가 함께 겪은 일은 같은 날로 적혀 있다", async () => {
   const shared = async (friend: Friend, topic: string) =>
     (await newsOf(db, friend.id)).find((news) => news.topic === topic)?.since;
-  assert.equal(await shared(maisie, "parking the van"), await shared(victor, "parking the van"));
-  const speech = (await newsOf(db, maisie.id)).find(({ what }) =>
+  assert.equal(await shared(emma, "parking the van"), await shared(victor, "parking the van"));
+  const speech = (await newsOf(db, emma.id)).find(({ what }) =>
     what.includes("out loud to Victor"),
   );
-  assert.equal(speech?.since, await shared(victor, "Maisie's speech"));
+  assert.equal(speech?.since, await shared(victor, "Emma's speech"));
 });
 
 test("오지 않은 날의 소식은 보이지 않고, 이어지는 이야기는 순서대로 묶인다", async () => {
-  const stories = await storiesFor(db, maisie.id, person.id, daysAfter(TODAY, 8));
+  const stories = await storiesFor(db, emma.id, person.id, daysAfter(TODAY, 8));
   assert.equal(stories[0]?.topic, "driving test");
   assert.equal(stories[0]?.parts.length, 2);
   assert.ok(!stories.some(({ topic }) => topic === "Nils's wedding"));
@@ -69,11 +69,11 @@ test("한 사람에게 말한 소식이 다른 사람에게는 아직 새 소식
     phone: "010-1234-5679",
   });
   const isTold = async (who: Person) => {
-    const [story] = await storiesFor(db, maisie.id, who.id, TODAY);
+    const [story] = await storiesFor(db, emma.id, who.id, TODAY);
     assert.ok(story);
     return latest(story)?.isTold;
   };
-  const [news] = await newsOf(db, maisie.id);
+  const [news] = await newsOf(db, emma.id);
   assert.ok(news);
   await markTold(db, [news.id], person.id, null);
   await markTold(db, [news.id], person.id, null);
@@ -83,10 +83,10 @@ test("한 사람에게 말한 소식이 다른 사람에게는 아직 새 소식
 
 test("같은 날 같은 이야기를 다시 쓰면 고쳐진다", async () => {
   const news = { topic: "the roof", since: "2026-03-20", what: "The rabbit had babies." };
-  await writeNews(db, maisie.id, news);
-  const fixed = await writeNews(db, maisie.id, { ...news, what: "The rabbit is a grandmother." });
+  await writeNews(db, emma.id, news);
+  const fixed = await writeNews(db, emma.id, { ...news, what: "The rabbit is a grandmother." });
   assert.equal(fixed.what, "The rabbit is a grandmother.");
-  const all = (await newsOf(db, maisie.id)).filter(({ since }) => since === news.since);
+  const all = (await newsOf(db, emma.id)).filter(({ since }) => since === news.since);
   assert.equal(all.length, 1);
 });
 

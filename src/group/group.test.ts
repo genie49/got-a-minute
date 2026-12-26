@@ -128,7 +128,7 @@ test("서로 다른 칸을 나란히 고쳐도 둘 다 남아요", async () => {
     goesBy: "Doyun",
     phone: "010-1555-5678",
   });
-  const maisie = await addFriend(db, group.id, { ...friend, name: "Maisie", gender: "woman" });
+  const emma = await addFriend(db, group.id, { ...friend, name: "Emma", gender: "woman" });
   await Promise.all([
     changePerson(db, person, { about: "Likes tea." }),
     changePerson(db, person, { noCalls: { from: "2026-01-05", until: null } }),
@@ -140,16 +140,16 @@ test("서로 다른 칸을 나란히 고쳐도 둘 다 남아요", async () => {
     ["Likes tea.", "2026-01-05", "저녁이 좋아요."],
   );
   await Promise.all([
-    changeFriend(db, maisie, { card: "You are Maisie." }),
-    changeFriend(db, maisie, { phone: "010-0000-0009" }),
+    changeFriend(db, emma, { card: "You are Emma." }),
+    changeFriend(db, emma, { phone: "010-0000-0009" }),
   ]);
-  const { card, phone } = await changeFriend(db, maisie, {});
-  assert.deepEqual([card, phone], ["You are Maisie.", "+821000000009"]);
+  const { card, phone } = await changeFriend(db, emma, {});
+  assert.deepEqual([card, phone], ["You are Emma.", "+821000000009"]);
 });
 
 test("친구는 그룹마다 여자 한 명과 남자 한 명이에요", async () => {
   const { group } = await createGroup(db, "친구 모임");
-  await addFriend(db, group.id, { ...friend, name: "Maisie", gender: "woman" });
+  await addFriend(db, group.id, { ...friend, name: "Emma", gender: "woman" });
   await addFriend(db, group.id, { ...friend, name: "Victor", gender: "man" });
   await assert.rejects(addFriend(db, group.id, { ...friend, name: "Nora", gender: "woman" }));
 });

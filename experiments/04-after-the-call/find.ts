@@ -15,7 +15,7 @@ const results = await Promise.all(
   Array.from({ length: count }, async (_, index) => {
     const call = await write(first + index);
     const review = await reviewLanguage(clerk, {
-      friend: "Maisie",
+      friend: "Emma",
       person: "Minjun",
       said: call.said,
       used: [],

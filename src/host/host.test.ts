@@ -126,7 +126,7 @@ test("사용자를 넣고 관계와 수준을 적으면 한눈에 볼 수 있어
 
   // 이름 하나가 둘을 가리키면 누구 이야기인지 알 수 없어요.
   const third = { name: "지우", phone: "010-1234-0000" };
-  for (const goes_by of ["Victor", "minjun", "MAISIE"]) {
+  for (const goes_by of ["Victor", "minjun", "EMMA"]) {
     await assert.rejects(use("add_person", { ...third, goes_by }), /이미 있는 이름/);
   }
   await assert.rejects(use("change_person", { person: "서연", goes_by: "Minjun" }), /이미 있는/);
@@ -166,7 +166,7 @@ test("사용자를 넣고 관계와 수준을 적으면 한눈에 볼 수 있어
 test("전화를 예약하고, 바꾸고, 취소해요", async () => {
   const { use } = await hostOf((await newGroup()).key);
   await use("add_person", minjun);
-  const plan = { friend: "Maisie", person: "Minjun", reason: "You want to hear about the trip." };
+  const plan = { friend: "Emma", person: "Minjun", reason: "You want to hear about the trip." };
   const night = `${tomorrow().slice(0, 10)}T23:00`;
   await assert.rejects(use("plan_call", { ...plan, at: night }), /10:00부터 21:00까지/);
   for (const at of ["내일 저녁", "2027-02-30T19:30"]) {
@@ -216,7 +216,7 @@ test("쉬는 동안에는 걸지 않고, 지나면 저절로 다시 걸 수 있�
   const { use } = await hostOf((await newGroup()).key);
   await use("add_person", minjun);
   const [day, at] = [tomorrow().slice(0, 10), tomorrow()];
-  const plan = { friend: "Maisie", person: "Minjun", reason: "You miss Minjun." };
+  const plan = { friend: "Emma", person: "Minjun", reason: "You miss Minjun." };
   const rest = (from: string, until: string | null) =>
     use("change_person", { person: "Minjun", no_calls: { from, until } });
   const asked = await use("add_person", { ...seoyeon, no_calls: { until: null } });
@@ -259,9 +259,9 @@ test("번호를 넣으면 전화기가 켜지고, 지금 바로 걸 수 있어�
   await callAnytime(group);
   const { use } = await hostOf(key);
   await use("add_person", minjun);
-  const request = { friend: "maisie", person: "민준", reason: "You miss them." };
+  const request = { friend: "emma", person: "민준", reason: "You miss them." };
   await assert.rejects(use("call_now", request), /번호가 아직 없어요/);
-  await use("change_friend", { friend: "Maisie", phone: "010-0000-0001" });
+  await use("change_friend", { friend: "Emma", phone: "010-0000-0001" });
   await assert.rejects(
     use("change_friend", { friend: "Victor", phone: "010-0000-0001" }),
     /이미 쓰는/,
@@ -272,7 +272,7 @@ test("번호를 넣으면 전화기가 켜지고, 지금 바로 걸 수 있어�
   assert.match(await use("cancel_call", { call }), /끊었어요/);
   const [made] = await callsIn(db, group.id);
   assert.equal(made?.id, call);
-  await assert.rejects(use("change_friend", { friend: "Maisie", phone: "" }), /전화번호로/);
+  await assert.rejects(use("change_friend", { friend: "Emma", phone: "" }), /전화번호로/);
 });
 
 test("통화 중인 사용자를 빼면 통화부터 끊어요", async () => {
@@ -280,8 +280,8 @@ test("통화 중인 사용자를 빼면 통화부터 끊어요", async () => {
   await callAnytime(group);
   const { use } = await hostOf(key);
   await use("add_person", minjun);
-  await use("change_friend", { friend: "Maisie", phone: "010-0000-0002" });
-  await use("call_now", { friend: "Maisie", person: "Minjun", reason: "You miss them." });
+  await use("change_friend", { friend: "Emma", phone: "010-0000-0002" });
+  await use("call_now", { friend: "Emma", person: "Minjun", reason: "You miss them." });
   const dialed = () => phones.flatMap((phone) => phone.dialed).at(-1);
   while (!dialed() || dialed()?.line.hasEnded) await new Promise((next) => setTimeout(next, 10));
   const { line } = dialed() ?? {};
@@ -294,10 +294,10 @@ test("오래전에 통화한 사람도 마지막 통화가 보여요", async () 
   const { use } = await hostOf(key);
   await use("add_person", minjun);
   await use("add_person", seoyeon);
-  const [maisie] = await friendsIn(db, group.id);
+  const [emma] = await friendsIn(db, group.id);
   const [first, second] = await peopleIn(db, group.id);
   const call = await addCall(db, {
-    friendId: maisie?.id ?? "",
+    friendId: emma?.id ?? "",
     personId: first?.id ?? "",
     direction: "to friend",
     status: "ringing",
@@ -313,7 +313,7 @@ test("오래전에 통화한 사람도 마지막 통화가 보여요", async () 
     `insert into calls (friend_id, person_id, direction, status, rang_at)
      select $1, $2, 'to person', 'missed', now() - n * interval '1 hour'
      from generate_series(1, 250) as n`,
-    [maisie?.id, second?.id],
+    [emma?.id, second?.id],
   );
   const { people } = await use("get_overview");
   assert.equal(people[0].last_talked.call, call.id);
@@ -325,10 +325,10 @@ test("받자마자 끊은 전화는 통화한 것으로 치지 않고, 닿지 �
   const { group, key } = await newGroup();
   const { use } = await hostOf(key);
   await use("add_person", minjun);
-  const [maisie] = await friendsIn(db, group.id);
+  const [emma] = await friendsIn(db, group.id);
   const [person] = await peopleIn(db, group.id);
   const call = await addCall(db, {
-    friendId: maisie?.id ?? "",
+    friendId: emma?.id ?? "",
     personId: person?.id ?? "",
     direction: "to person",
     status: "ringing",
@@ -350,11 +350,11 @@ test("통화를 보고 피드백하고, 표현을 떠올려 보게 한 결과를
   const { group, key } = await newGroup();
   const { use } = await hostOf(key);
   await use("add_person", minjun);
-  const [maisie] = await friendsIn(db, group.id);
+  const [emma] = await friendsIn(db, group.id);
   const [person] = await peopleIn(db, group.id);
-  assert.ok(maisie && person);
+  assert.ok(emma && person);
   const call = await addCall(db, {
-    friendId: maisie.id,
+    friendId: emma.id,
     personId: person.id,
     direction: "to friend",
     status: "ringing",
@@ -375,6 +375,7 @@ test("통화를 보고 피드백하고, 표현을 떠올려 보게 한 결과를
       notes: [
         {
           about: "Minjun",
+          quote: "I had a job interview today",
           what: "Minjun had a job interview.",
           day: localDate(now, "Asia/Seoul"),
           lasting: false,
@@ -413,7 +414,7 @@ test("통화를 보고 피드백하고, 표현을 떠올려 보게 한 결과를
   assert.equal(before.last_talked.minutes, 6);
   assert.equal(before.quiz_ready, 2);
   const seen = await use("get_call", { call: call.id });
-  assert.match(seen.transcript, /^Maisie: I ended up/);
+  assert.match(seen.transcript, /^Emma: I ended up/);
   assert.deepEqual(Object.keys(seen.review.stuck[0]), ["quote", "say", "meaning", "example"]);
   assert.equal(seen.review.stuck[0].meaning, "뿌듯했어");
   const [note] = seen.friend_remembered;
@@ -458,7 +459,7 @@ test("친구의 기억과 생활 이야기를 고쳐요", async () => {
   assert.equal((await use("add_memory", { friend, ...exam }))[0].lasting, false);
   assert.equal((await use("list_memories", { friend })).length, 3);
   assert.equal((await use("list_memories", { friend, about: "victor" }))[0].about, "Victor");
-  assert.equal((await use("list_memories", { friend: "Maisie" })).length, 0);
+  assert.equal((await use("list_memories", { friend: "Emma" })).length, 0);
   await use("change_memory", { friend, id: memory.id, outdated: true });
   assert.equal((await use("list_memories", { friend, text: "PEACH" })).length, 0);
   const all = { friend, text: "peach", include_outdated: true };
@@ -483,7 +484,7 @@ test("친구의 기억과 생활 이야기를 고쳐요", async () => {
   assert.deepEqual([piano.told_to, piano.not_yet], [[], undefined]);
   assert.deepEqual([recital.told_to, recital.not_yet], [undefined, true]);
   await use("remove_news", { friend, id: piano.id });
-  await assert.rejects(use("remove_news", { friend: "Maisie", id: piano.id }), /get_friend/);
+  await assert.rejects(use("remove_news", { friend: "Emma", id: piano.id }), /get_friend/);
 });
 
 test("호스트가 넣은 비밀은 적어 준 사람과 통화할 때만 떠올려요", async () => {
@@ -498,7 +499,7 @@ test("호스트가 넣은 비밀은 적어 준 사람과 통화할 때만 떠올
     one.only_for,
   ]);
   assert.deepEqual(shown, [
-    ["Maisie", "Seoyeon (서연)"],
+    ["Emma", "Seoyeon (서연)"],
     ["Victor", "Seoyeon (서연)"],
   ]);
 
@@ -508,21 +509,21 @@ test("호스트가 넣은 비밀은 적어 준 사람과 통화할 때만 떠올
     return memories.map((one: { friend: string; what: string }) => [one.friend, one.what]);
   };
   const desk = [
-    ["Maisie", "Minjun got a new desk."],
+    ["Emma", "Minjun got a new desk."],
     ["Victor", "Minjun got a new desk."],
   ];
   assert.deepEqual(await canTell("Minjun"), desk);
   assert.equal((await canTell("Seoyeon")).length, 4);
 
-  const [maisie] = await friendsIn(db, group.id);
-  assert.ok(maisie);
+  const [emma] = await friendsIn(db, group.id);
+  assert.ok(emma);
   const hearers = async () => {
-    const [memory] = await memoriesOf(db, maisie.id);
+    const [memory] = await memoriesOf(db, emma.id);
     const people = await peopleIn(db, group.id);
     return people.filter(({ id }) => memory && canHear(memory, id)).map(({ goesBy }) => goesBy);
   };
   assert.deepEqual(await hearers(), ["Seoyeon"]);
-  const change = { friend: "Maisie", id: added[0].id };
+  const change = { friend: "Emma", id: added[0].id };
   const mine = await use("change_memory", { ...change, only_for: "Minjun" });
   assert.equal(mine.only_for, "Minjun (민준)");
   assert.deepEqual(await hearers(), ["Minjun"]);
@@ -553,7 +554,7 @@ test("비밀로 바뀐 일은, 바뀌었다는 것까지 다른 사람에게 해
   const { use } = await hostOf((await newGroup()).key);
   await use("add_person", minjun);
   await use("add_person", seoyeon);
-  const friend = "Maisie";
+  const friend = "Emma";
   const [job] = await use("add_memory", { friend, about: "Minjun", what: "Minjun is at a bank." });
   const what = "Minjun is leaving the bank.";
   await use("add_memory", {
@@ -580,7 +581,7 @@ test("부르는 이름이 바뀌면 친구가 읽을 글에서도 바뀌어요",
     what: "Seoyeon, Ji-Min and Min saw Minho at Min-ji's.",
   });
   const at = tomorrow();
-  const plan = { friend: "Maisie", person: "Min", at, reason: "You want to hear Min's news." };
+  const plan = { friend: "Emma", person: "Min", at, reason: "You want to hear Min's news." };
   const { call } = await use("plan_call", plan);
   // 받지 못한 전화는 다시 걸려 왔을 때 왜 걸었는지 떠올려요.
   const { friendId, personId, reason } = await callWithId(db, call);
@@ -635,16 +636,16 @@ test("이름을 바꿀 때 성을 붙여 부르는 다른 사람이나 다른 �
   await use("change_friend", { friend: "Victor", name: "Minjun Park" });
   const seen = (name: string) =>
     `Minjun K saw Kim Minjun, ${name}, Minjun Park and Minjun K. Jr. ${name} Kay left with ${name}.`;
-  await use("add_memory", { friend: "Maisie", about: "Minjun", what: seen("Minjun") });
+  await use("add_memory", { friend: "Emma", about: "Minjun", what: seen("Minjun") });
   await use("change_person", { person: "Minjun", goes_by: " Minjun L " });
   const known = async (one: typeof use) =>
-    (await one("list_memories", { friend: "Maisie" })).map(({ what }: { what: string }) => what);
+    (await one("list_memories", { friend: "Emma" })).map(({ what }: { what: string }) => what);
   assert.deepEqual(await known(use), ["Minjun L has a cat.", seen("Minjun L")]);
   assert.deepEqual(await known(theirs.use), [cat.what]);
 
   // 친구가 읽는 이름이라, 사람처럼 친구도 영어 글자로만 지어요.
   for (const name of ["빅터", "V*", "Vic\\1"]) {
-    await assert.rejects(use("change_friend", { friend: "Maisie", name }), /영어 글자로/);
+    await assert.rejects(use("change_friend", { friend: "Emma", name }), /영어 글자로/);
   }
 });
 
@@ -656,10 +657,10 @@ test("바뀐 사실은 두 친구의 낡은 기억을 한 번에 대신해요", 
   const today = localDate(new Date(), "Asia/Seoul");
   const old = await use("add_memory", { ...hurt, on: today });
   const [{ happening }] = (await use("get_overview")).people;
-  assert.deepEqual(happening, [{ on: today, what: hurt.what, known_by: ["Maisie", "Victor"] }]);
+  assert.deepEqual(happening, [{ on: today, what: hurt.what, known_by: ["Emma", "Victor"] }]);
   const [heard] = old;
-  const [maisie] = await friendsIn(db, group.id);
-  await changeMemory(db, maisie?.id ?? "", heard.id, { isOver: true });
+  const [emma] = await friendsIn(db, group.id);
+  await changeMemory(db, emma?.id ?? "", heard.id, { isOver: true });
   const [{ happening: stillOpen }] = (await use("get_overview")).people;
   assert.deepEqual(stillOpen[0].known_by, ["Victor"]);
   const replaces = old.map(({ id }: { id: string }) => id);
@@ -668,9 +669,9 @@ test("바뀐 사실은 두 친구의 낡은 기억을 한 번에 대신해요", 
   await assert.rejects(use("add_memory", unknown), /그런 기억이 없어요/);
   const known = async (friend: string) =>
     (await use("list_memories", { friend })).map(({ what }: { what: string }) => what);
-  assert.deepEqual(await known("Maisie"), [hurt.what]);
+  assert.deepEqual(await known("Emma"), [hurt.what]);
   await use("add_memory", { ...healed, replaces });
-  assert.deepEqual([await known("Maisie"), await known("Victor")], [[healed.what], [healed.what]]);
+  assert.deepEqual([await known("Emma"), await known("Victor")], [[healed.what], [healed.what]]);
 });
 
 test("넣은 표현은 통화에 나오기 전까지 기다리는 것으로 보여요", async () => {
@@ -740,7 +741,7 @@ test("이미 있는 표현은 또 넣지 않고, 모두의 표현을 한 사람 
 
   // 골라 둔 표현을 그새 뺐으면, 다른 표현을 골라서 걸어요.
   const { call } = await use("plan_call", {
-    friend: "Maisie",
+    friend: "Emma",
     person,
     at: tomorrow(),
     reason: "You miss Minjun.",
@@ -783,25 +784,25 @@ test("다른 그룹의 것은 id를 알아도 보거나 고칠 수 없어요", a
   ];
   await mine.use("add_person", minjun);
   const { call } = await mine.use("plan_call", {
-    friend: "Maisie",
+    friend: "Emma",
     person: "Minjun",
     at: tomorrow(),
     reason: "To say hi.",
   });
   const [memory] = await mine.use("add_memory", {
-    friend: "Maisie",
+    friend: "Emma",
     about: "Minjun",
     what: "Minjun moved.",
   });
   await assert.rejects(theirs.use("get_call", { call }), /그런 통화가 없어요/);
   await assert.rejects(theirs.use("cancel_call", { call }), /그런 통화가 없어요/);
   const { id } = memory;
-  await assert.rejects(theirs.use("change_memory", { friend: "Maisie", id, what: "x" }), /없어요/);
-  await assert.rejects(theirs.use("remove_memory", { friend: "Maisie", id }), /없어요/);
+  await assert.rejects(theirs.use("change_memory", { friend: "Emma", id, what: "x" }), /없어요/);
+  await assert.rejects(theirs.use("remove_memory", { friend: "Emma", id }), /없어요/);
   await assert.rejects(theirs.use("get_learning", { person: "Minjun" }), /그룹에 없는/);
   assert.deepEqual((await theirs.use("get_overview")).people, []);
 
   await mine.use("remove_person", { person: "Minjun" });
   assert.deepEqual(await mine.use("list_calls"), []);
-  assert.deepEqual(await mine.use("list_memories", { friend: "Maisie" }), []);
+  assert.deepEqual(await mine.use("list_memories", { friend: "Emma" }), []);
 });

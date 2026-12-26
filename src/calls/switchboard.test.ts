@@ -18,7 +18,7 @@ import { Switchboard } from "./switchboard.ts";
 
 let db: Database;
 let group: Group;
-let maisie: Friend;
+let emma: Friend;
 let victor: Friend;
 let minjun: Person;
 let phones: Map<string, PretendPhone>;
@@ -55,7 +55,7 @@ before(async () => {
   const withPhones = friends.map((friend, index) =>
     changeFriend(db, friend, { phone: `010-0000-000${index}` }),
   );
-  [maisie, victor] = (await Promise.all(withPhones)) as [Friend, Friend];
+  [emma, victor] = (await Promise.all(withPhones)) as [Friend, Friend];
   minjun = await addPerson(db, group.id, {
     name: "민준",
     goesBy: "Minjun",
@@ -127,9 +127,9 @@ const ended = (call: Call) =>
   });
 
 test("예약한 때가 되면 걸고, 이야기한 것을 남기고 되짚어요", async () => {
-  const call = await plan(maisie, minutesAgo(1), "Ask how the interview went.");
+  const call = await plan(emma, minutesAgo(1), "Ask how the interview went.");
   await board.tick();
-  const { to, line } = await until(() => phoneOf(maisie).dialed[0]);
+  const { to, line } = await until(() => phoneOf(emma).dialed[0]);
   assert.equal(to, minjun.phone);
   line.pickUp();
   await until(() => senses[0]?.asked.length);
@@ -149,15 +149,15 @@ test("예약한 때가 되면 걸고, 이야기한 것을 남기고 되짚어요
 
 test("받지 않은 전화는 부재중으로 남고, 다시 걸려 오면 왜 걸었는지 알아요", async () => {
   const call = await board.callNow(group, {
-    friend: maisie,
+    friend: emma,
     person: minjun,
     reason: "Tell them about the cat.",
   });
-  (await until(() => phoneOf(maisie).dialed[0])).line.hangUp();
+  (await until(() => phoneOf(emma).dialed[0])).line.hangUp();
   assert.equal((await ended(call)).status, "missed");
 
-  phoneOf(maisie).ring("+821012345678");
-  const line = await until(() => phoneOf(maisie).answered[0]);
+  phoneOf(emma).ring("+821012345678");
+  const line = await until(() => phoneOf(emma).answered[0]);
   line.pickUp();
   await later(100);
   line.hangUp();
@@ -168,13 +168,13 @@ test("받지 않은 전화는 부재중으로 남고, 다시 걸려 오면 왜 �
 });
 
 test("모르는 사람의 전화는 받지 않고, 통화 중에 온 전화는 거절해요", async () => {
-  phoneOf(maisie).ring("+821000009999");
-  phoneOf(maisie).ring(null);
-  await until(() => phoneOf(maisie).answers.length === 2);
-  assert.deepEqual(phoneOf(maisie).answers, ["stranger", "stranger"]);
+  phoneOf(emma).ring("+821000009999");
+  phoneOf(emma).ring(null);
+  await until(() => phoneOf(emma).answers.length === 2);
+  assert.deepEqual(phoneOf(emma).answers, ["stranger", "stranger"]);
 
-  phoneOf(maisie).ring(minjun.phone);
-  const line = await until(() => phoneOf(maisie).answered[0]);
+  phoneOf(emma).ring(minjun.phone);
+  const line = await until(() => phoneOf(emma).answered[0]);
   phoneOf(victor).ring(minjun.phone);
   await until(() => phoneOf(victor).answers.length);
   assert.deepEqual(phoneOf(victor).answers, ["busy"]);
@@ -186,11 +186,11 @@ test("모르는 사람의 전화는 받지 않고, 통화 중에 온 전화는 �
 
 test("목소리가 나오지 않으면 전화를 걸지 않아요", async () => {
   voiceIs = "broken";
-  const call = await board.callNow(group, { friend: maisie, person: minjun, reason: "" });
+  const call = await board.callNow(group, { friend: emma, person: minjun, reason: "" });
   const done = await ended(call);
   assert.equal(done.status, "failed");
   assert.match(done.endedBecause ?? "", /목소리/);
-  assert.equal(phoneOf(maisie).dialed.length, 0);
+  assert.equal(phoneOf(emma).dialed.length, 0);
   await board.close();
 });
 
@@ -200,8 +200,8 @@ test("받아 놓고 한마디도 없으면 받지 않은 전화로, 이야기하
   const from = clock();
   t.mock.method(performance, "now", () => from + (clock() - from) * 100);
   for (const [index, words] of [undefined, "Hi, I am on the bus."].entries()) {
-    const call = await board.callNow(group, { friend: maisie, person: minjun, reason: "" });
-    const { line } = await until(() => phoneOf(maisie).dialed[index]);
+    const call = await board.callNow(group, { friend: emma, person: minjun, reason: "" });
+    const { line } = await until(() => phoneOf(emma).dialed[index]);
     line.pickUp();
     if (words) {
       line.makeSound();
@@ -215,8 +215,8 @@ test("받아 놓고 한마디도 없으면 받지 않은 전화로, 이야기하
 });
 
 test("음성사서함으로 넘어가면 말하지 않고 끊어요", async () => {
-  const call = await board.callNow(group, { friend: maisie, person: minjun, reason: "" });
-  const { line } = await until(() => phoneOf(maisie).dialed[0]);
+  const call = await board.callNow(group, { friend: emma, person: minjun, reason: "" });
+  const { line } = await until(() => phoneOf(emma).dialed[0]);
   line.pickUp();
   senses[0]?.hears("연결이 되지 않아 삐 소리 후 소리샘으로 연결됩니다.");
   await board.close();
@@ -228,13 +228,13 @@ test("음성사서함으로 넘어가면 말하지 않고 끊어요", async () =
 test("통화 중이면 예약을 미루고, 너무 늦은 예약은 걸지 않고 취소해요", async () => {
   const late = await plan(victor, minutesAgo(40));
   const soon = await plan(victor, minutesAgo(1));
-  phoneOf(maisie).ring(minjun.phone);
-  const line = await until(() => phoneOf(maisie).answered[0]);
+  phoneOf(emma).ring(minjun.phone);
+  const line = await until(() => phoneOf(emma).answered[0]);
   await board.tick();
   assert.equal((await now(late)).status, "cancelled");
   assert.equal((await now(soon)).status, "planned");
   line.hangUp();
-  const [first] = await callsIn(db, group.id, { friendId: maisie.id });
+  const [first] = await callsIn(db, group.id, { friendId: emma.id });
   assert.ok(first && (await ended(first)));
   await board.tick();
   (await until(() => phoneOf(victor).dialed[0])).line.hangUp();
@@ -268,14 +268,14 @@ test("늦어서 취소하려던 참에 호스트가 뒤로 미룬 전화는 그�
 });
 
 test("호스트가 통화를 끊을 수 있고, 갑자기 꺼진 서버의 통화는 대신 끝내요", async () => {
-  const call = await board.callNow(group, { friend: maisie, person: minjun, reason: "" });
-  await until(() => phoneOf(maisie).dialed[0]);
+  const call = await board.callNow(group, { friend: emma, person: minjun, reason: "" });
+  await until(() => phoneOf(emma).dialed[0]);
   assert.ok(board.hangUp(call.id));
   assert.equal((await ended(call)).status, "cancelled");
   assert.ok(!board.hangUp(call.id));
 
   const lost = await addCall(db, {
-    friendId: maisie.id,
+    friendId: emma.id,
     personId: minjun.id,
     direction: "to person",
     status: "ringing",
@@ -291,8 +291,8 @@ test("호스트가 통화를 끊을 수 있고, 갑자기 꺼진 서버의 통�
 });
 
 test("서버를 끌 때는 하고 있는 통화가 끝나기를 기다려요", async () => {
-  await board.callNow(group, { friend: maisie, person: minjun, reason: "" });
-  const { line } = await until(() => phoneOf(maisie).dialed[0]);
+  await board.callNow(group, { friend: emma, person: minjun, reason: "" });
+  const { line } = await until(() => phoneOf(emma).dialed[0]);
   line.pickUp();
   let isClosed = false;
   const closing = board.close().then(() => {
@@ -300,16 +300,16 @@ test("서버를 끌 때는 하고 있는 통화가 끝나기를 기다려요", a
   });
   await later(200);
   assert.ok(!isClosed);
-  assert.ok(!phoneOf(maisie).isOn);
+  assert.ok(!phoneOf(emma).isOn);
   line.hangUp();
   await closing;
 });
 
 test("서버를 끌 때는 울리던 전화를 끊어 달라는 부탁이 닿기를 기다려요", async () => {
   const reached = Promise.withResolvers<void>();
-  phoneOf(maisie).hangingUp = reached.promise;
-  await board.callNow(group, { friend: maisie, person: minjun, reason: "" });
-  await until(() => phoneOf(maisie).dialed[0]);
+  phoneOf(emma).hangingUp = reached.promise;
+  await board.callNow(group, { friend: emma, person: minjun, reason: "" });
+  await until(() => phoneOf(emma).dialed[0]);
   let isClosed = false;
   const closing = board.close().then(() => {
     isClosed = true;
@@ -353,8 +353,8 @@ test("기록을 남기다 한 번 실패해도 통화를 이어 가고, 끝나�
   const writes = [/provider_call_id = /, /picked_up_at = /, /transcript = /];
   for (const [index, write] of writes.entries()) {
     failsOnce = write;
-    const call = await board.callNow(group, { friend: maisie, person: minjun, reason: "" });
-    const { line } = await until(() => phoneOf(maisie).dialed[index]);
+    const call = await board.callNow(group, { friend: emma, person: minjun, reason: "" });
+    const { line } = await until(() => phoneOf(emma).dialed[index]);
     line.pickUp();
     await later(50);
     assert.ok(!line.hasEnded);
@@ -367,8 +367,8 @@ test("기록을 남기다 한 번 실패해도 통화를 이어 가고, 끝나�
 });
 
 test("이어지지 못한 전화를 상대가 안 받은 것으로 남기지 않아요", async () => {
-  const call = await board.callNow(group, { friend: maisie, person: minjun, reason: "" });
-  const { line } = await until(() => phoneOf(maisie).dialed[0]);
+  const call = await board.callNow(group, { friend: emma, person: minjun, reason: "" });
+  const { line } = await until(() => phoneOf(emma).dialed[0]);
   line.hasFailed = true;
   line.hangUp();
   const done = await ended(call);
@@ -378,12 +378,12 @@ test("이어지지 못한 전화를 상대가 안 받은 것으로 남기지 않
 
 test("울리기 전에 취소한 전화는 하루 횟수에 넣지 않아요", async () => {
   const onceADay = { ...group, callsPerDay: 1 };
-  const call = await board.callNow(group, { friend: maisie, person: minjun, reason: "" });
+  const call = await board.callNow(group, { friend: emma, person: minjun, reason: "" });
   await until(() => board.hangUp(call.id));
   await board.close();
   const done = await now(call);
   assert.deepEqual([done.status, done.endedBecause], ["cancelled", "host hung up"]);
-  assert.equal(phoneOf(maisie).dialed.length, 0);
+  assert.equal(phoneOf(emma).dialed.length, 0);
   assert.equal(await whyNotCall(db, onceADay, minjun), undefined);
   await changeCall(db, call.id, { providerCallId: "CA1" });
   assert.ok(await whyNotCall(db, onceADay, minjun));
@@ -393,38 +393,38 @@ test("목소리가 늦어도 걸려 온 전화는 통화 중이라고 하지 않
   voiceIs = "slow";
   mock.timers.enable({ apis: ["setTimeout"] });
   t.after(() => mock.timers.reset());
-  phoneOf(maisie).ring(minjun.phone);
+  phoneOf(emma).ring(minjun.phone);
   while (!senses[0]) await soon();
   await soon();
-  assert.deepEqual(phoneOf(maisie).answers, []);
+  assert.deepEqual(phoneOf(emma).answers, []);
   mock.timers.tick(7000);
-  while (!phoneOf(maisie).answered[0]) await soon();
-  phoneOf(maisie).answered[0]?.hangUp();
+  while (!phoneOf(emma).answered[0]) await soon();
+  phoneOf(emma).answered[0]?.hangUp();
   await board.close();
 });
 
 test("친구가 받기 전에 끊고 바로 다시 걸어도 통화 중이라고 하지 않아요", async () => {
   voiceIs = "slow";
-  const { giveUp } = phoneOf(maisie).ring(minjun.phone);
+  const { giveUp } = phoneOf(emma).ring(minjun.phone);
   await until(() => senses[0]);
   giveUp();
   const [first] = await callsIn(db, group.id);
   assert.ok(first && (await ended(first)).status === "missed");
   voiceIs = "fine";
-  phoneOf(maisie).ring(minjun.phone);
-  (await until(() => phoneOf(maisie).answered[0])).hangUp();
-  assert.deepEqual(phoneOf(maisie).answers, ["accepted"]);
+  phoneOf(emma).ring(minjun.phone);
+  (await until(() => phoneOf(emma).answered[0])).hangUp();
+  assert.deepEqual(phoneOf(emma).answers, ["accepted"]);
   await board.close();
 });
 
 test("전화 연결이 끊겨 있으면 예약을 그대로 뒀다가, 이어지면 걸어요", async () => {
-  const call = await plan(maisie, minutesAgo(1));
-  phoneOf(maisie).isConnected = false;
+  const call = await plan(emma, minutesAgo(1));
+  phoneOf(emma).isConnected = false;
   await board.tick();
   assert.equal((await now(call)).status, "planned");
-  phoneOf(maisie).isConnected = true;
+  phoneOf(emma).isConnected = true;
   await board.tick();
-  (await until(() => phoneOf(maisie).dialed[0])).line.hangUp();
+  (await until(() => phoneOf(emma).dialed[0])).line.hangUp();
   await board.close();
 });
 
@@ -444,22 +444,22 @@ test("한 그룹에 문제가 있어도 다른 그룹의 예약은 걸어요", a
     plannedFor: minutesAgo(5),
   });
   await db.query("update groups set timezone = 'Mars/Base' where id = $1", [broken.id]);
-  await plan(maisie, minutesAgo(1));
+  await plan(emma, minutesAgo(1));
   await board.tick();
-  (await until(() => phoneOf(maisie).dialed[0])).line.hangUp();
+  (await until(() => phoneOf(emma).dialed[0])).line.hangUp();
   await board.close();
 });
 
 test("서버를 끄면 울리던 전화는 끊고, 아직 걸지 않은 예약은 다음 서버가 걸게 둬요", async () => {
-  const ringing = await board.callNow(group, { friend: maisie, person: minjun, reason: "" });
-  const { line } = await until(() => phoneOf(maisie).dialed[0]);
+  const ringing = await board.callNow(group, { friend: emma, person: minjun, reason: "" });
+  const { line } = await until(() => phoneOf(emma).dialed[0]);
   await board.close();
   assert.ok(line.hasEnded);
   const cut = await now(ringing);
   assert.deepEqual([cut.status, cut.endedBecause], ["failed", "server stopped"]);
 
   voiceIs = "slow";
-  const planned = await plan(maisie, minutesAgo(1));
+  const planned = await plan(emma, minutesAgo(1));
   board = new Switchboard({
     db,
     clerk,
@@ -480,7 +480,7 @@ test("서버를 끄면 울리던 전화는 끊고, 아직 걸지 않은 예약�
 
 test("되짚다 실패한 통화는 점점 뜸하게 다시 되짚어요", async () => {
   const call = await addCall(db, {
-    friendId: maisie.id,
+    friendId: emma.id,
     personId: minjun.id,
     direction: "to person",
     status: "finished",

@@ -70,7 +70,7 @@ export interface Planted {
   slips: { shows: RegExp }[];
 }
 
-const [FRIEND, PERSON] = ["Maisie", "Minjun"];
+const [FRIEND, PERSON] = ["Emma", "Minjun"];
 
 /** 영어를 아주 잘하는 사람의 통화예요. 여기서 찾아낸 막힌 말과 못 알아들은 말은 모두 헛짚은 것이에요. */
 export async function fluentCall(id: number): Promise<Planted> {

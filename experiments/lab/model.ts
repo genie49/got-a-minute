@@ -12,7 +12,7 @@ import {
 import type { Clerk } from "../../src/review/clerk.ts";
 
 /** 사용자가 실험에 허락한 한도예요. */
-const BUDGET_USD = 10;
+const BUDGET_USD = 11;
 const LAB = new URL("../../data/lab/", import.meta.url);
 const CACHE = new URL("cache/", LAB);
 const SPEND = new URL("spend.jsonl", LAB);

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Said } from "../conversation/turn.ts";
+import { withoutNods } from "../learning/nods.ts";
 import { transcriptOf } from "../memory/notes.ts";
 import type { Clerk } from "./clerk.ts";
 
@@ -141,10 +142,11 @@ Any list can be empty.`;
 
 /**
  * 막힌 말은 그 사람만의 연습 표현이 되는데, 모델은 틀렸지만 끝까지 한 말도 자꾸 막힌 말로 쳐요. 한국어가
- * 섞였거나 하다 만 말만 받아요.
+ * 섞였거나 하다 만 말만 받아요. "음"이나 "네"만 한국어로 했으면 막힌 것이 아니에요.
  */
 function isBroken(quote: string): boolean {
-  return /\p{Script=Hangul}|(?:\.\.|…|[-–—])\W*$/u.test(quote);
+  const said = withoutNods(quote);
+  return /\p{Script=Hangul}|\p{L}.*(?:\.\.|…|[-–—])\W*$/u.test(said);
 }
 
 /** 되묻는 말이면 으레 들어 있어서, 무엇을 되물었는지 알려 주지 않는 낱말이에요. */
