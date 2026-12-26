@@ -86,6 +86,18 @@ test("연결이 끊기면 받아쓰던 말을 마무리하고, 그동안 한 말
   assert.deepEqual(sentTo(sockets[1]), ["2400ms", "60ms"]);
 });
 
+test("다시 연결하다 거절당해도 포기하지 않고 이어서 들어요", (t) => {
+  const { sockets, listening, start } = listen(t);
+  start(sockets[0]);
+  sockets[0]?.close();
+  mock.timers.tick(200);
+  sockets[1]?.refuse();
+  listening.hear(sound(60));
+  mock.timers.tick(200);
+  start(sockets[2]);
+  assert.deepEqual(sentTo(sockets[2]), ["2400ms", "60ms"]);
+});
+
 test("거듭 끊기면 이유를 알리고 그만둬요", (t) => {
   const { sockets, lost } = listen(t);
   for (let i = 0; i < 10; i += 1) {

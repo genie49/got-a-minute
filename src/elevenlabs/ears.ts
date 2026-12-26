@@ -89,7 +89,10 @@ class Transcript implements Listening {
       if (message.error) reason = message.error;
       else this.read(message);
     };
-    socket.onclose = () => {
+    let isLost = false;
+    const onLost = () => {
+      if (isLost) return;
+      isLost = true;
       this.isOpen = false;
       if (this.isClosed) return;
       // 받아쓰던 말은 여기까지예요. 다시 연결하면 새 구간부터 받아써요.
@@ -105,6 +108,9 @@ class Transcript implements Listening {
         if (!this.isClosed) this.socket = this.connect();
       }, RECONNECT_MS);
     };
+    socket.onclose = onLost;
+    // Node는 한 번도 열리지 못한 연결에 close 없이 error만 알려요.
+    socket.onerror = onLost;
     return socket;
   }
 

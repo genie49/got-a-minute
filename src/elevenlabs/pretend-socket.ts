@@ -15,10 +15,13 @@ export class PretendSocket {
     this.sent.push(JSON.parse(message));
   }
 
+  /** Node는 아직 열고 있는 연결을 닫으면 close는 알리지 않고, 닫는 도중에 error를 알려요. */
   close(): void {
     if (this.readyState === 3) return;
+    const wasOpen = this.readyState === PretendSocket.OPEN;
+    if (!wasOpen) this.onerror?.();
     this.readyState = 3;
-    this.onclose?.();
+    if (wasOpen) this.onclose?.();
   }
 
   /** 서버가 연결을 받아요. */
@@ -27,10 +30,9 @@ export class PretendSocket {
     this.onopen?.();
   }
 
-  /** 서버가 연결을 받지 않아요. */
+  /** 서버가 연결을 받지 않아요. Node는 한 번도 열리지 못한 연결에 close 없이 error만 알려요. */
   refuse(): void {
     this.onerror?.();
-    this.close();
   }
 
   /** 서버가 이 글을 보내요. */
