@@ -1,6 +1,8 @@
 import { converse, type Ending, type Moment } from "../conversation/conversation.ts";
-import type { Brain, Ears, Line, Voice } from "../conversation/parts.ts";
+import type { Brain, Ears, Line, Message, Voice } from "../conversation/parts.ts";
+import { paced } from "../conversation/stretch.ts";
 import type { Said } from "../conversation/turn.ts";
+import { paceAfter } from "./pace.ts";
 import type { CallLine } from "./phone.ts";
 import { type Phrase, prompted } from "./prompter.ts";
 
@@ -21,6 +23,8 @@ export interface TalkOptions {
   phrases: Phrase[];
   /** 친구가 한 번에 이만큼 말했으면 상대에게 자리를 내줘요. */
   enoughWords: number;
+  /** 친구가 말하는 빠르기. 100이 원래 빠르기예요. */
+  talkSpeed: number;
   /** 이만큼 이야기하면 친구가 가 봐야 한다고 해요. */
   minutes: number;
   onPickUp: () => void;
@@ -36,6 +40,8 @@ export interface Talked {
   because: Ending | StopReason | "could not connect" | "voicemail" | "out of time";
   /** 사용자가 말을 마치고 친구가 말을 시작할 때까지 걸린 시간들 */
   gapsMs: number[];
+  /** 통화하면서 부탁받은 대로 바꾼 빠르기 */
+  talkSpeed: number;
 }
 
 const WHEN_LOST = "Sorry, you cut out for a second there. What was that?";
@@ -57,6 +63,7 @@ const FIRST_SOUND_MS = 30_000;
 export async function talk(line: CallLine, senses: Senses, options: TalkOptions): Promise<Talked> {
   const { caller, phrases, enoughWords, minutes, signal, now = () => performance.now() } = options;
   const gapsMs: number[] = [];
+  let { talkSpeed } = options;
   let pickedUpAt: number | undefined;
   /** 먼저 일어난 일이 통화가 끝난 까닭이에요. */
   let because: Talked["because"] | undefined;
@@ -86,14 +93,19 @@ export async function talk(line: CallLine, senses: Senses, options: TalkOptions)
         const isFirst = pickedUpAt !== undefined && now() - pickedUpAt < VOICEMAIL_WITHIN_MS;
         if (caller === "friend" && isFirst) stop("voicemail");
       }),
-      brain: prompted(senses.brain, {
-        friend: options.friend,
-        phrases,
-        enoughWords,
-        minutesLeft: () =>
-          pickedUpAt === undefined ? minutes : minutes - (now() - pickedUpAt) / MINUTE,
-      }),
-      voice: senses.voice,
+      brain: noticingPace(
+        prompted(senses.brain, {
+          friend: options.friend,
+          phrases,
+          enoughWords,
+          minutesLeft: () =>
+            pickedUpAt === undefined ? minutes : minutes - (now() - pickedUpAt) / MINUTE,
+        }),
+        (messages) => {
+          talkSpeed = paceAfter(options.talkSpeed, messages);
+        },
+      ),
+      voice: paced(senses.voice, () => talkSpeed),
     },
     { friend: options.briefing, caller, whenLost: WHEN_LOST, onMoment, now },
   );
@@ -101,7 +113,7 @@ export async function talk(line: CallLine, senses: Senses, options: TalkOptions)
   if (pickedUpAt === undefined && because === "user hung up") {
     because = line.hasFailed ? "could not connect" : "no answer";
   }
-  return { said, because: because ?? "lost", gapsMs };
+  return { said, because: because ?? "lost", gapsMs, talkSpeed };
 }
 
 /**
@@ -146,6 +158,15 @@ function noticingPickUp(line: Line, onPickUp: () => void): Line {
     play: (audio) => line.play(audio),
     clear: () => line.clear(),
     hangUp: () => line.hangUp(),
+  };
+}
+
+function noticingPace(brain: Brain, onAnswer: (messages: Message[]) => void): Brain {
+  return {
+    answer(messages, signal) {
+      onAnswer(messages);
+      return brain.answer(messages, signal);
+    },
   };
 }
 

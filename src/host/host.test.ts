@@ -120,6 +120,9 @@ test("사용자를 넣고 관계와 수준을 적으면 한눈에 볼 수 있어
     host_notes: "3월에 OPIc IH",
   });
   await use("add_person", seoyeon);
+  const slower = await use("change_person", { person: "Seoyeon", talk_speed: 65 });
+  assert.equal(slower.talk_speed, 65);
+  await assert.rejects(use("change_person", { person: "Seoyeon", talk_speed: 30 }));
   await assert.rejects(use("add_person", { ...seoyeon, phone: "010-1234-0000" }), /change_person/);
   await assert.rejects(use("add_person", { ...minjun, goes_by: "민준" }), /영어 글자/);
   await assert.rejects(use("add_person", { ...seoyeon, goes_by: "Seo", phone: "12" }), /전화번호/);
@@ -145,7 +148,8 @@ test("사용자를 넣고 관계와 수준을 적으면 한눈에 볼 수 있어
   // 같은 날 다시 적으면 잘못 적은 등급을 대신해요.
   await use("record_level", { person: "Seoyeon", from: "test", grade: "AL" });
   const fixed = await use("record_level", { person: "Seoyeon", from: "test", grade: "NH" });
-  const { level: alone } = await use("get_learning", { person: "Seoyeon" });
+  const { level: alone, talk_speed } = await use("get_learning", { person: "Seoyeon" });
+  assert.equal(talk_speed, 65);
   assert.deepEqual([fixed.level.now, alone.history.length], ["NH", 1]);
   // 앞으로 볼 시험을 적어 두면, 그 뒤의 통화보다 나중에 잰 등급으로 셈해요.
   const goal = { person: "Seoyeon", from: "test", grade: "AL", on: tomorrow().slice(0, 10) };

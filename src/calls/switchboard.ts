@@ -2,7 +2,7 @@ import { setTimeout as later } from "node:timers/promises";
 import type { Database } from "../database/database.ts";
 import { type Friend, friendsWithPhones } from "../group/friends.ts";
 import type { Group } from "../group/groups.ts";
-import { type Person, personWithPhone } from "../group/people.ts";
+import { changePerson, type Person, personWithPhone } from "../group/people.ts";
 import { weave } from "../learning/woven.ts";
 import { Refusal } from "../refusal.ts";
 import type { Clerk } from "../review/clerk.ts";
@@ -268,13 +268,14 @@ export class Switchboard {
       if (!isReady && !isCallingUs) throw new Error("친구의 목소리가 나오지 않아요.");
       dialed = await connect(prepared);
       note({ providerCallId: dialed.id });
-      const { said, because, gapsMs } = await talk(dialed.line, senses, {
+      const { said, because, gapsMs, talkSpeed } = await talk(dialed.line, senses, {
         friend: prepared.friend.name,
         briefing: prepared.briefing,
         phrases: prepared.phrases,
         enoughWords: prepared.enoughWords,
         caller: isCallingUs ? "user" : "friend",
         minutes: prepared.group.callMinutes,
+        talkSpeed: prepared.person.talkSpeed,
         onPickUp: () => {
           ongoing.pickedUpAt = new Date();
           note({ status: "talking", pickedUpAt: ongoing.pickedUpAt });
@@ -282,6 +283,12 @@ export class Switchboard {
         signal,
       });
       const endedAt = new Date();
+      if (talkSpeed !== prepared.person.talkSpeed) {
+        // 빠르기를 못 남겼다고 통화 기록까지 잃으면 안 돼요.
+        await changePerson(db, prepared.person, { talkSpeed }).catch((error) =>
+          console.error("바꾼 빠르기를 남기지 못했어요:", error),
+        );
+      }
       const status = statusAfter(because, ongoing.pickedUpAt !== undefined, said);
       const pace = gapsMs.length > 0 ? ` 말을 마치고 답까지 보통 ${middle(gapsMs)}ms.` : "";
       console.log(`통화 ${call.id}: ${status}, ${because}.${pace}`);

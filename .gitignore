@@ -10,3 +10,6 @@ node_modules
 # 에이전트가 이 컴퓨터에만 두는 설정과 작업 폴더예요.
 .claude/settings.local.json
 .claude/worktrees/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

@@ -102,6 +102,7 @@ function personNamed(name: string) {
     about: "",
     birthday: null,
     hostNotes: "",
+    talkSpeed: 100,
     noCalls: null,
   };
 }

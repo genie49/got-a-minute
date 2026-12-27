@@ -73,7 +73,7 @@ claude mcp add --transport http got-a-minute http://localhost:3000/mcp \
 | `record_practice` `record_level` | 표현을 떠올려 본 결과, 시험 등급이나 본인 짐작을 남겨요 |
 | **그룹과 사용자** | |
 | `get_group` `change_group` | 전화할 수 있는 시간대, 횟수, 시간 한도를 보고 바꿔요 |
-| `add_person` `change_person` `remove_person` | 사용자를 넣고 고치고 빼요. 전화를 쉬게도 해요 |
+| `add_person` `change_person` `remove_person` | 사용자를 넣고 고치고 빼요. 전화를 쉬게 하거나 친구가 말하는 빠르기도 바꿔요 |
 | `set_relationship` | 사용자끼리 어떤 사이인지 적어요 |
 | **친구** | |
 | `get_friend` `change_friend` | 캐릭터 카드, 목소리, 번호를 보고 바꿔요 |

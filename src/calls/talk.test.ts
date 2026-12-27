@@ -12,6 +12,7 @@ const options: TalkOptions = {
   enoughWords: 13,
   caller: "friend",
   minutes: 3,
+  talkSpeed: 100,
   onPickUp: () => {},
   signal: new AbortController().signal,
   now: () => Date.now(),

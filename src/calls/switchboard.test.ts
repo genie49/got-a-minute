@@ -7,7 +7,7 @@ import { pretendDatabase } from "../database/pretend.ts";
 import { addStarterFriends } from "../friends/starters.ts";
 import { changeFriend, type Friend } from "../group/friends.ts";
 import { changeGroup, createGroup, type Group } from "../group/groups.ts";
-import { addPerson, type Person } from "../group/people.ts";
+import { addPerson, changePerson, type Person, personWithId } from "../group/people.ts";
 import { syncCatalogue } from "../learning/expressions.ts";
 import { Refusal } from "../refusal.ts";
 import { PretendClerk } from "../review/pretend.ts";
@@ -145,6 +145,24 @@ test("예약한 때가 되면 걸고, 이야기한 것을 남기고 되짚어요
   assert.match(done.briefing ?? "", /Ask how the interview went\./);
   assert.ok(done.review);
   assert.ok(senses[0]?.isClosed);
+});
+
+test("천천히 말해 달라고 하면 그 통화부터 느려지고, 다음 통화에도 남아요", async () => {
+  const call = await plan(emma, minutesAgo(1));
+  await board.tick();
+  const { line } = await until(() => phoneOf(emma).dialed[0]);
+  line.pickUp();
+  await until(() => senses[0]?.asked.length);
+  await later(1400);
+  line.makeSound();
+  senses[0]?.hears("Can you slow down, please?");
+  const asked = await until(() => senses[0]?.asked.find((heard) => heard.includes("slow down")));
+  assert.match(asked, /talking slower now/);
+  line.hangUp();
+  await board.close();
+  assert.equal((await now(call)).status, "finished");
+  assert.equal((await personWithId(db, minjun.id)).talkSpeed, 65);
+  await changePerson(db, minjun, { talkSpeed: 75 });
 });
 
 test("받지 않은 전화는 부재중으로 남고, 다시 걸려 오면 왜 걸었는지 알아요", async () => {

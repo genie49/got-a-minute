@@ -19,14 +19,14 @@ const FAR_AWAY = 0.2;
 const GETTING_USED = 0.4;
 
 /** μ-law 한 바이트가 나타내는 소리의 크기예요. */
-const LEVELS = Float64Array.from({ length: 256 }, (_, byte) => {
+export const LOUDNESS = Float64Array.from({ length: 256 }, (_, byte) => {
   const bits = ~byte & 0xff;
   return ((((bits & 0x0f) << 3) + 0x84) << ((bits & 0x70) >> 4)) - 0x84;
 });
 
 export function loudnessOf(audio: PhoneAudio): number {
   let sum = 0;
-  for (const byte of audio) sum += LEVELS[byte] ?? 0;
+  for (const byte of audio) sum += LOUDNESS[byte] ?? 0;
   return sum / audio.length;
 }
 

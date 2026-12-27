@@ -13,16 +13,22 @@ export interface Person {
   birthday: string | null;
   /** 이루고 싶은 것, 한가한 때처럼 호스트만 보고 친구에게는 알려 주지 않는 것 */
   hostNotes: string;
+  /** 친구가 이 사람에게 말하는 빠르기. 100이 목소리의 원래 빠르기예요. */
+  talkSpeed: number;
   /** 친구가 먼저 걸지 않는 기간. 언제까지인지 정하지 않았으면 until이 null이에요. */
   noCalls: { from: string; until: string | null } | null;
 }
 
+/** 1분에 130낱말쯤이에요. 원래 빠르기인 175낱말은 처음에 알아듣기 벅차요. */
+const STARTING_TALK_SPEED = 75;
+
 export type NewPerson = Pick<Person, "name" | "goesBy" | "phone"> &
-  Partial<Pick<Person, "about" | "birthday" | "hostNotes" | "noCalls">>;
+  Partial<Pick<Person, "about" | "birthday" | "hostNotes" | "talkSpeed" | "noCalls">>;
 export type PersonChanges = Partial<Omit<Person, "id" | "groupId">>;
 
 const COLUMNS = `id, group_id as "groupId", name, goes_by as "goesBy", phone, about,
   to_char(birthday, 'YYYY-MM-DD') as birthday, host_notes as "hostNotes",
+  talk_speed as "talkSpeed",
   case when no_calls_from is not null then json_build_object(
     'from', to_char(no_calls_from, 'YYYY-MM-DD'), 'until', to_char(no_calls_until, 'YYYY-MM-DD')
   ) end as "noCalls"`;
@@ -31,8 +37,8 @@ export async function addPerson(db: Database, groupId: string, person: NewPerson
   return only(
     await db.query<Person>(
       `insert into people (group_id, name, goes_by, phone, about, birthday, host_notes,
-         no_calls_from, no_calls_until)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning ${COLUMNS}`,
+         no_calls_from, no_calls_until, talk_speed)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) returning ${COLUMNS}`,
       [
         groupId,
         person.name,
@@ -43,6 +49,7 @@ export async function addPerson(db: Database, groupId: string, person: NewPerson
         person.hostNotes ?? "",
         person.noCalls?.from ?? null,
         person.noCalls?.until ?? null,
+        person.talkSpeed ?? STARTING_TALK_SPEED,
       ],
     ),
   );
@@ -84,6 +91,7 @@ export async function changePerson(
     about: changes.about,
     birthday: changes.birthday,
     host_notes: changes.hostNotes,
+    talk_speed: changes.talkSpeed,
     no_calls_from: noCalls === null ? null : noCalls?.from,
     no_calls_until: noCalls === null ? null : noCalls?.until,
   };

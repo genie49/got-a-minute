@@ -128,6 +128,7 @@ const person = {
   about: "",
   birthday: null,
   hostNotes: "",
+  talkSpeed: 100,
   noCalls: null,
 };
 const group = {

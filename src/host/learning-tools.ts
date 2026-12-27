@@ -26,6 +26,7 @@ export const learningTools: Tool[] = [
     name: "get_learning",
     description: `사용자 한 명이 얼마나 늘었는지 봐요.
 - level: 통화에서 한 말로 짐작한 말하기 수준. OPIc 등급 이름을 빌렸지만 실제 등급을 보장하지 않아요. could_be까지 함께 알려 주세요.
+- talk_speed: 친구가 이 사람에게 말하는 빠르기. 100이 원래 빠르기예요. 잘 알아들으면 change_person으로 5씩 올려요.
 - recent_calls: 통화마다 길이(minutes), 영어로 한 낱말 수(words), 말한 몫(share), 가장 길게 이어 한 말(longest), 한국어를 섞은 차례(korean_turns). 그날 이야기에 따라 크게 오르내리니 한 통끼리 견주지 말고 여러 통을 묶어서 봐요.
 - quiz: 글로 떠올려 보게 할 표현. 통화한 날 저녁이나 다음 날 "이럴 때 영어로 뭐라고 했지?"처럼 뜻만 주고 물은 뒤, 답을 보여 주고 record_practice로 남겨요. 통화에서 들은 표현을 직접 쓰게 만드는 데 가장 도움이 돼요.
 - expressions: 단계별 표현. waiting은 넣어 두었지만 아직 통화에 나오지 않은 것, heard는 듣기만 한 것, helped는 친구를 따라 써 본 것, used는 스스로 쓴 것, settled는 여러 날 써서 몸에 밴 것이에요. own이 true면 이 사람에게만 섞는 말이에요. 통화에서 막혔거나 못 알아들은 말, 그리고 호스트가 이 사람 앞으로 넣은 말이에요.`,
@@ -59,6 +60,7 @@ export const learningTools: Tool[] = [
       return {
         person: labelOf(who),
         host_notes: who.hostNotes,
+        talk_speed: who.talkSpeed,
         level: {
           ...levelLabel(history),
           based_on: history.length > 0 ? `${history.length}가지 실마리` : LEVEL_UNKNOWN,

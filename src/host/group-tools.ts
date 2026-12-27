@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { minutesUsed } from "../calls/allowance.ts";
 import { callsIn } from "../calls/calls.ts";
+import { FASTEST, SLOWEST } from "../calls/pace.ts";
 import { isDuplicate } from "../database/database.ts";
 import { friendsIn } from "../group/friends.ts";
 import { changeGroup, type Group, isTimezone } from "../group/groups.ts";
@@ -35,6 +36,13 @@ const hostNotes = z
   .string()
   .describe(
     "호스트만 보는 메모. 이루고 싶은 것, 한가한 때, 피드백을 어떻게 받고 싶은지처럼 다음 대화에서도 알아야 할 것을 적어요. get_overview에 늘 나와요. 예: 3월에 OPIc IH. 평일은 7시 넘어야 한가함.",
+  );
+const talkSpeed = z
+  .int()
+  .min(SLOWEST)
+  .max(FASTEST)
+  .describe(
+    "친구가 이 사람에게 말하는 빠르기. 100이 원래 빠르기로 1분에 175낱말쯤이고, 처음 값인 75는 130낱말쯤이에요. 못 알아듣겠다고 하면 낮추고, 잘 알아들으면 5씩 올려요. 통화 중에 본인이 slow down이나 천천히라고 해도 10씩 느려지고 그대로 남아요.",
   );
 const noCalls = z
   .object({
@@ -129,6 +137,7 @@ export const groupTools: Tool[] = [
       about: about.optional(),
       birthday: birthday.optional(),
       host_notes: hostNotes.optional(),
+      talk_speed: talkSpeed.optional(),
       no_calls: noCalls
         .describe(
           "친구가 먼저 걸지 않는 기간. 본인이 전화를 받겠다고 했는지 아직 모르면 until을 null로 적어서 막아 두고, 알게 되면 change_person으로 풀어요.",
@@ -136,9 +145,14 @@ export const groupTools: Tool[] = [
         .optional(),
     }),
     effect: "writes",
-    async run({ goes_by, host_notes, no_calls, ...rest }, desk) {
+    async run({ goes_by, host_notes, talk_speed, no_calls, ...rest }, desk) {
       const { db, group } = desk;
-      const names = { goesBy: goes_by, hostNotes: host_notes, noCalls: restOf(no_calls, group) };
+      const names = {
+        goesBy: goes_by,
+        hostNotes: host_notes,
+        talkSpeed: talk_speed,
+        noCalls: restOf(no_calls, group),
+      };
       await refuseSharedName(desk, { goesBy: goes_by, name: rest.name });
       const adding = addPerson(db, group.id, { ...rest, ...names });
       return profileOf(await adding.catch(refuseDuplicate));
@@ -156,12 +170,18 @@ export const groupTools: Tool[] = [
       about: about.optional(),
       birthday: birthday.optional(),
       host_notes: hostNotes.optional(),
+      talk_speed: talkSpeed.optional(),
       no_calls: noCalls.optional(),
     }),
     effect: "writes",
-    async run({ person, goes_by, host_notes, no_calls, ...rest }, desk) {
+    async run({ person, goes_by, host_notes, talk_speed, no_calls, ...rest }, desk) {
       const { db, group } = desk;
-      const names = { goesBy: goes_by, hostNotes: host_notes, noCalls: restOf(no_calls, group) };
+      const names = {
+        goesBy: goes_by,
+        hostNotes: host_notes,
+        talkSpeed: talk_speed,
+        noCalls: restOf(no_calls, group),
+      };
       const { id, goesBy: before } = await personNamed(desk, person);
       await refuseSharedName(desk, { id, goesBy: goes_by, name: rest.name });
       const changing = db.transaction(async (db) => {
@@ -240,6 +260,7 @@ function profileOf(one: Person) {
     about: one.about,
     birthday: one.birthday,
     host_notes: one.hostNotes,
+    talk_speed: one.talkSpeed,
     no_calls: one.noCalls,
   };
 }

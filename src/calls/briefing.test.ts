@@ -33,6 +33,7 @@ const personNamed = (goesBy: string) => ({
   about: "",
   birthday: null,
   hostNotes: "OPIc IH",
+  talkSpeed: 100,
   noCalls: null,
 });
 const [minjun, seoyeon] = [personNamed("Minjun"), personNamed("Seoyeon")];

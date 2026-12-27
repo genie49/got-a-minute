@@ -1,6 +1,7 @@
 import type { Brain, Message } from "../conversation/parts.ts";
 import { isListening, withoutHangUp } from "../conversation/signs.ts";
 import { type Expression, findIn } from "../learning/expressions.ts";
+import { asksSlower } from "./pace.ts";
 
 // 브리핑에 적어 둔 규칙은 통화가 길어지면 잘 지켜지지 않아요. 셀 수 있는 것은 코드가 세고, 말하기 직전에
 // 한 줄로 알려 줘요. 무엇이 얼마나 달라지는지는 docs/experiments/0005-friend-talk.md에 있어요.
@@ -20,6 +21,9 @@ export interface Cues {
 /** 모델은 그냥 두면 말끝마다 물어서 수다가 면접이 돼요. */
 const ASKED =
   "[You asked something last time, so don't ask anything now. React, or say something of your own, and leave it there.]";
+/** 소리는 코드가 늦춰요. 친구는 못 알아들은 말을 다시 해 주면 돼요. */
+const SLOWED =
+  '[You\'re talking slower now, so don\'t make a thing of it. Say "sure" or "sorry", then say your last thing again in easier, shorter words.]';
 /** 이만큼 남으면 친구가 슬슬 끊을 준비를 해요. */
 const WRAP_UP_MINUTES = 1.5;
 /** 표현을 하나 썼으면 이만큼 말할 동안은 더 권하지 않아요. */
@@ -38,8 +42,10 @@ export function prompted(brain: Brain, cues: Cues): Brain {
       const notes = [timeNote(minutesLeft())];
       // 상대가 막혔거나 못 알아들었다는 표시가 있으면 그 말을 돕는 것이 먼저예요.
       if (!notes[0] && isSpeech(messages)) {
+        const isTooFast = asksSlower(messages.at(-1)?.content ?? "");
         const hasAsked = mine(messages).at(-1)?.includes("?") ?? false;
-        notes.push(hasAsked ? ASKED : undefined, phraseNote(messages, phrases));
+        if (isTooFast) notes.push(SLOWED);
+        else notes.push(hasAsked ? ASKED : undefined, phraseNote(messages, phrases));
       }
       const pieces = brain.answer(withNotes(messages, notes), signal);
       return leavingRoom(withoutAsides(inEnglish(withoutName(pieces, friend))), enoughWords);
