@@ -10,8 +10,11 @@ export interface Database {
 /** 연결이 소리 없이 끊기면 대답이 영영 오지 않아요. 이만큼 기다렸으면 실패한 것으로 봐요. */
 const PATIENCE = { connectionTimeoutMillis: 10_000, query_timeout: 30_000 };
 
+/** Supabase는 연결을 15개까지 받아요. 배포할 때 겹치는 서버 두 대와 관리 명령이 함께 붙어도 넘지 않아야 해요. */
+const MOST_CONNECTIONS = 5;
+
 export function connect(config: PoolConfig): Database {
-  const pool = new Pool({ ...PATIENCE, ...config });
+  const pool = new Pool({ ...PATIENCE, max: MOST_CONNECTIONS, ...config });
   // 끊긴 연결은 버리고 다음에 새로 연결하면 돼요. 끊겼다는 소식을 듣는 곳이 없으면 프로세스가 죽어요. 쉬는
   // 연결은 pool이, 빌려 간 연결은 빌린 쪽이 들어야 해요.
   const noteLost = (error: Error) => console.error("데이터베이스 연결이 끊겼어요:", error.message);

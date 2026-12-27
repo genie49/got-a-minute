@@ -4,6 +4,7 @@ import { type AddressInfo, createServer, type Socket } from "node:net";
 import { mock, type TestContext, test } from "node:test";
 import type { ClientBase, PoolConfig } from "pg";
 import { connect } from "./database.ts";
+import { pretendDatabase } from "./pretend.ts";
 
 /** 일을 시키면 연결이 끊기는 PostgreSQL이에요. */
 class LostClient extends EventEmitter {
@@ -89,4 +90,15 @@ test("여러 일을 묶어서 하다 연결이 끊겨도 서버는 죽지 않고
     db.transaction((db) => db.query("select 1")),
     /^Error: select 1/,
   );
+});
+
+test("데이터베이스에 다른 길로 들어온 사람은 아무 줄도 보지 못해요", async (t) => {
+  const db = await pretendDatabase();
+  t.after(() => db.close());
+  await db.query("insert into groups (name, key_hash) values ('우리끼리', 'example')");
+  await db.query("create role stranger; grant select on all tables in schema public to stranger");
+  assert.equal((await db.query("select id from groups")).length, 1);
+  await db.query("set role stranger");
+  assert.deepEqual(await db.query("select id from groups"), []);
+  assert.deepEqual(await db.query("select name from migrations"), []);
 });

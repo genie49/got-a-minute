@@ -86,19 +86,29 @@ claude mcp add --transport http got-a-minute http://localhost:3000/mcp \
 
 그룹을 만들고 키를 바꾸는 일만 도구가 아니라 서버에서 `pnpm admin`으로 해요.
 
-## Railway에 올리기
+## Railway와 Supabase에 올리기
 
-PostgreSQL을 어디에 둘지는 [아직 정하지 않았어요](docs/decisions/0009-postgres-on-railway.md). 어디에 있든 접속 주소만 `DATABASE_URL`에 넣으면 돼요.
+서버는 Railway에, PostgreSQL은 [Supabase 무료 요금제](docs/decisions/0018-supabase-free.md)에 둬요.
+
+**Supabase**에서 싱가포르(`ap-southeast-1`)에 프로젝트를 만들고 Data API를 꺼요. Connect 창의 **Session pooler** 주소를 베껴서 뒤에 인증서 설정을 붙이면 `DATABASE_URL`이 돼요. 비밀번호에 기호가 있으면 URL에 맞게 바꿔 적어요.
+
+```
+postgresql://postgres.<프로젝트>:<비밀번호>@<풀러 주소>:5432/postgres?sslmode=verify-full&sslrootcert=src/database/supabase-ca.crt
+```
+
+**Railway**에는 이렇게 설정해요.
 
 | 설정 | 값 | 까닭 |
 | --- | --- | --- |
+| Region | Southeast Asia (Singapore) | 데이터베이스와 가까워야 해요 |
 | Start Command | `node src/main.ts` | 배포할 때 오는 종료 신호를 서버가 바로 받아야 해요 |
 | Healthcheck Path | `/health` | 데이터베이스까지 닿는지 확인해요 |
 | Replicas | 1 | 번호 하나에 서버 하나만 붙을 수 있어요 |
+| Serverless | 끔 | 잠들면 걸려 오는 전화를 받지 못해요 |
 | `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` | `720` | 새로 배포해도 하던 통화를 끝까지 해요. 통화 시간을 늘리면 이 값도 늘려요 |
 | `DATABASE_URL`과 API 키 | [.env.example](.env.example) 참고 | `PORT`는 Railway가 넣어 줘요 |
 
-표는 서버가 켜질 때 스스로 만들어요. 그룹은 내 컴퓨터에서 `DATABASE_URL`만 배포한 데이터베이스로 바꿔 `pnpm admin new-group`으로 만들고, 호스트는 `https://<배포한 주소>/mcp`에 붙여요.
+표는 서버가 켜질 때 스스로 만들어요. 그룹은 내 컴퓨터에서 `DATABASE_URL`만 배포한 데이터베이스로 바꿔 `pnpm admin new-group`으로 만들고, 호스트는 `https://<배포한 주소>/mcp`에 붙여요. 배포한 뒤에는 내 컴퓨터에서 같은 번호로 서버를 켜지 않아요. 번호를 서로 뺏어요.
 
 ## 폴더
 
