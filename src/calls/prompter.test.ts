@@ -54,6 +54,33 @@ test("상대가 막혔다는 표시가 있으면 다른 귀띔을 보태지 않�
   assert.equal((await answer([me("What do you want?"), them(stuck)])).asked, stuck);
 });
 
+test("못 알아들었다고 하면, 탓하지 말고 쉽게 다시 말하라고만 알려 준다", async () => {
+  const asked = async (said: string) =>
+    (await answer([me("Did you eat?"), them(said)], "Sorry.")).asked;
+  for (const said of [
+    "In the bakery? Uh... No, I don't understand what you're saying.",
+    "Sorry, I didn't catch that.",
+    "I can't hear you.",
+    "Can you say that again?",
+    "Hmm?",
+    "Sorry, what?",
+    "뭐라고? 못 알아들었어.",
+    "무슨 말인지 모르겠어.",
+  ]) {
+    assert.match(await asked(said), /^\[They didn't get you[^\n]+\n[^[]+$/, said);
+  }
+  for (const said of [
+    "I don't understand him.",
+    "I didn't get the job.",
+    "What a day.",
+    "What did you eat?",
+    "그걸 뭐라고 하지",
+    "Sorry.",
+  ]) {
+    assert.doesNotMatch(await asked(said), /They didn't get you/, said);
+  }
+});
+
 test("시간이 다 되어 가면 그것만 알려 준다", async () => {
   const messages = [me("How was it?"), them("Good.")];
   const { asked } = await answer(messages, "Okay.", { minutesLeft: () => 1 });

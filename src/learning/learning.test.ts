@@ -95,6 +95,11 @@ test("비슷하게 들려도 다른 뜻으로 한 말은 그 표현을 쓴 것�
       "Are you up for a movie?",
       ["I woke up for the meeting.", "We met up for a drink."],
     ],
+    [
+      "That makes sense",
+      "Oh, that makes total sense.",
+      ["You're not making sense.", "It doesn't make any sense.", "That makes no sense."],
+    ],
   ];
   for (const [say, used, others] of said) {
     const expression = all.find((one) => one.say === say);

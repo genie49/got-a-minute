@@ -24,6 +24,13 @@ const ASKED =
 /** 소리는 코드가 늦춰요. 친구는 못 알아들은 말을 다시 해 주면 돼요. */
 const SLOWED =
   '[You\'re talking slower now, so don\'t make a thing of it. Say "sure" or "sorry", then say your last thing again in easier, shorter words.]';
+/** 그냥 두면 "그런 말 안 했어" 하고 따지거나, 엉뚱한 말을 듣고 상대 탓을 하거나, 입을 다물어요. */
+const LOST =
+  "[They didn't get you, and that's on you, never on them. Say your last thing again in easier, shorter words, with a quick sorry only if you haven't said one lately. Don't go over who said what.]";
+/** 다른 사람이나 다른 일을 모르겠다는 말("I don't understand him")은 넘어가요. */
+const DID_NOT_GET =
+  /\b(?:(?:do|did|could)(?:n['’]t| not)|can(?:['’]t|not)) (?:really |quite )?(?:(?:understand|hear)(?: (?:you|that|it))?|(?:get|catch) (?:you|that)|(?:understand|get|hear|catch) what (?:you|did you)\b[^.?!,]*)\s*(?=[.?!,]|$)|\bsay (?:that|it) again\b|못 ?(?:알아|들었)|이해(?:가|를)? ?(?:못|안)|무슨 (?:말|소리)(?:이야|이에요|인지|야)/i;
+const WHAT = /^\W*(?:(?:hu+h|hm+|what|sorry|pardon|excuse me|뭐|뭐라고|네|응)\W*)+\?\W*$/i;
 /** 이만큼 남으면 친구가 슬슬 끊을 준비를 해요. */
 const WRAP_UP_MINUTES = 1.5;
 /** 표현을 하나 썼으면 이만큼 말할 동안은 더 권하지 않아요. */
@@ -42,9 +49,10 @@ export function prompted(brain: Brain, cues: Cues): Brain {
       const notes = [timeNote(minutesLeft())];
       // 상대가 막혔거나 못 알아들었다는 표시가 있으면 그 말을 돕는 것이 먼저예요.
       if (!notes[0] && isSpeech(messages)) {
-        const isTooFast = asksSlower(messages.at(-1)?.content ?? "");
+        const heard = messages.at(-1)?.content ?? "";
         const hasAsked = mine(messages).at(-1)?.includes("?") ?? false;
-        if (isTooFast) notes.push(SLOWED);
+        if (asksSlower(heard)) notes.push(SLOWED);
+        else if (isLost(heard)) notes.push(LOST);
         else notes.push(hasAsked ? ASKED : undefined, phraseNote(messages, phrases));
       }
       const pieces = brain.answer(withNotes(messages, notes), signal);
@@ -62,6 +70,10 @@ function withNotes(messages: Message[], notes: (string | undefined)[]): Message[
 
 function isSpeech(messages: Message[]): boolean {
   return !messages.at(-1)?.content.trimEnd().endsWith("]");
+}
+
+function isLost(heard: string): boolean {
+  return DID_NOT_GET.test(heard) || WHAT.test(heard);
 }
 
 function timeNote(minutesLeft: number): string | undefined {

@@ -76,7 +76,7 @@ I feel like …	I (feel|felt) like (I|you|he|she|it|we|they|my|your|his|her|our|
 to be honest	to be honest	솔직히 말하면	속마음을 꺼낼 때	opinions	2	opic	To be honest, I didn't even finish the movie.
 I'm not a big fan of …	not (really )?an? (big |huge )?fan	…는 별로 안 좋아해	싫다는 말을 부드럽게 할 때	opinions	2	opic	I'm not a big fan of surprise parties.
 It depends on …	(it|that) (kind of |really )?depends	…에 따라 달라	한마디로 답하기 어려울 때	opinions	2	opic,toeic	It depends on who's cooking.
-That makes sense	(makes?|made|making) (total |perfect |more |a lot of |any |no )?sense	말이 되네	상대 말에 수긍할 때	opinions	2	opic,toeic	Oh, that makes sense, you were up all night.
+That makes sense	(?<!(not|never|n['’]t) (\w+ )?)(makes?|made|making) (total |perfect |more |a lot of )?sense	말이 되네	상대 말에 수긍할 때	opinions	2	opic,toeic	Oh, that makes sense, you were up all night.
 I'd rather …	(I['’]d|would) (much )?rather	차라리 …할래	둘 중 더 나은 쪽을 고를 때	opinions	2	opic	I'd rather walk than wait for that bus.
 the thing is, …	(?<!of )(the|my) thing is	그게 있잖아	걸리는 점을 꺼낼 때	opinions	3	opic	I want to go, but the thing is, I have no money.
 if you ask me	if you ask me(?! to)	내 생각엔	자기 의견을 슬쩍 얹을 때	opinions	3	opic	If you ask me, she already made up her mind.

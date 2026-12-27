@@ -118,6 +118,22 @@
 
 설명은 듣지 않고 본보기가 들었어요. 대신 첫마디가 거의 똑같아졌는데, 한 사람과 한 번만 하는 말이라 그대로 뒀어요. 통화마다 100마디뿐이라 작은 차이는 우연일 수 있어요.
 
+### 못 알아들었다고 하면 따지거나 입을 다물었어요
+
+두 번째 실제 통화에서, 상대가 못 알아듣겠다고 하자 Emma가 "you're not making sense"라고 했어요. 그때 모델이 받은 입력을 보니, 코드가 "slow down"은 알아채지만 "I don't understand"는 알아채지 못했어요. 그래서 쉽게 다시 말하라는 귀띔은 없고, "That makes sense" 같은 표현을 써 보라는 귀띔이 붙어 있었어요.
+
+2026-12-27에 지어낸 대화로 친구마다 15번씩, 상황마다 30번을 고치기 전후로 비교했어요. 앞에서 받아쓰기가 망가진 말이 오간 뒤에 "In the bakery? No, I don't understand what you're saying."이라고 한 상황이에요.
+
+| | 상대를 탓함 | 말없이 기다림 | 자주 나온 말 |
+| --- | --- | --- | --- |
+| 고치기 전 | 1/30 | 4/30 | "I didn't say bakery."처럼 따지거나, 뜬금없이 "That makes sense." |
+| 못 알아들었다는 말을 알아채고 귀띔함 (지금) | 0/30 | 2/30 | "Sorry. I asked who Vanessa is." |
+
+- 귀띔에 "sorry"나 "my bad"라고 하라는 본보기를 적었더니 거의 모든 답이 "My bad."로 시작했어요. 요즘 사과하지 않았을 때만 짧게 하라고 바꾸니, 두 번째로 못 알아들었을 때는 대부분 사과 없이 쉬운 말만 해요.
+- "I don't understand him."처럼 다른 사람 이야기를 할 때는 귀띔이 붙지 않아요. 답이 달라지지 않은 것도 30번 확인했어요.
+- 탓하는 말은 고치기 전에도 드물게 나와서, 숫자만으로는 줄었다고 말하기 어려워요. 따지는 말이 줄어든 것은 답을 직접 읽고 봤어요.
+- "you're not making sense"를 "That makes sense"를 쓴 것으로 세던 규칙도 고쳤어요.
+
 ### 그 밖에
 
 - 둘 사이에 없던 일을 지어낸 말은 처음에 16통에서 세 번, "여기 적힌 것이 네가 아는 전부야"라고 적은 뒤에는 한 번이었어요. 모델에게 찾게 했더니 잘 못 찾아서 직접 읽고 셌어요.
@@ -151,6 +167,7 @@ node --env-file=.env experiments/05-friend-talk/still-listens.ts
 node --env-file=.env experiments/05-friend-talk/openers.ts
 node --env-file=.env experiments/05-friend-talk/misheard.ts              # 0.03달러
 node --env-file=.env experiments/05-friend-talk/first-call.ts --all      # 0.1달러
+node --env-file=.env experiments/05-friend-talk/lost.ts --all            # 0.1달러
 ```
 
 "지금 그대로"는 실험을 시작할 때의 글이고, "짧게 끊기"가 지금 실제로 쓰는 것이에요.
