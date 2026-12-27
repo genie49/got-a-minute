@@ -68,7 +68,7 @@ export const friendTools: Tool[] = [
         .string()
         .min(1)
         .describe(
-          "친구가 누구인지 알려 주는 영어 글. 전부 새 글로 바뀌니 get_friend로 지금 글을 먼저 봐요. 친구에게 말하듯 You are …로 써요. learner, lesson, practice 같은 말을 넣으면 친구가 선생님처럼 굴어요.",
+          "친구가 누구인지 알려 주는 영어 글. 전부 새 글로 바뀌니 get_friend로 지금 글을 먼저 봐요. 친구에게 말하듯 You are …로 써요. learner, lesson, practice 같은 말을 넣으면 친구가 선생님처럼 굴어요. 원래 아는 사용자가 있으면 goes_by와 어떤 사이인지 적어요. 카드에 없는 사용자와는 첫 통화에서 처음 만난 사이로 인사해요.",
         )
         .optional(),
     }),

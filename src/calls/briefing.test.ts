@@ -226,6 +226,20 @@ test("처음 통화할 때는 번호를 준 친구에게 아무것도 듣지 못
   assert.doesNotMatch(brief(facts({ history, otherFriend, memories })), nothing);
 });
 
+test("카드에 나오는 사람과는 처음 통화해도 원래 아는 사이라고 알려 준다", () => {
+  const history = { lastTalkedAt: null, timesTalked: 0, missed: null };
+  const otherFriend = { ...friend, id: "victor", name: "Victor" };
+  const cardSaying = (card: string) => ({ ...friend, card });
+  const classmate = cardSaying("You are Emma. You went to college with Minjun.");
+  const known = facts({ history, otherFriend, friend: classmate });
+  const calling = brief(known);
+  assert.match(calling, /already know each other, .+, so say who's calling\./);
+  assert.doesNotMatch(calling, /gave you the number|get to know each other/);
+  assert.match(brief({ ...known, caller: "user" }), /never talked on the phone before\./);
+  const other = cardSaying("You are Emma. You went to college with Minjung and Kim-Minjun.");
+  assert.match(brief({ ...known, friend: other }), /Victor gave you the number/);
+});
+
 test("받지 못한 전화를 보고 다시 걸어오면 왜 걸었는지 떠올리게 한다", () => {
   const missed = {
     at: new Date("2026-01-09T09:50:00Z"),

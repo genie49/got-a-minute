@@ -101,6 +101,10 @@ function thisCall(facts: Facts): string {
 }
 
 function firstTalk(facts: Facts): string {
+  if (alreadyKnow(facts)) {
+    const known = "You two already know each other, but you've never talked on the phone before";
+    return facts.caller === "friend" ? `${known}, so say who's calling.` : `${known}.`;
+  }
   const first =
     "This is the first time you two are talking, so say who you are and get to know each other a little.";
   const friend = facts.otherFriend?.name ?? "A friend you both know";
@@ -108,6 +112,13 @@ function firstTalk(facts: Facts): string {
   if (knowsSomething) return `${first} ${friend} gave you the number.`;
   // 아무것도 듣지 못했다는 본보기가 없으면, 번호를 준 친구에게 이것저것 들은 척해요.
   return `${first} ${friend} gave you the number and left out the rest: "${friend} gave me your number, but didn't tell me a thing about you."`;
+}
+
+/** 카드에 이 사람이 나오면, 통화한 적이 없어도 원래 아는 사이예요. */
+function alreadyKnow({ friend, person }: Facts): boolean {
+  // 이름에는 영어 글자, 빈칸, .'-만 들어가요.
+  const name = person.goesBy.replaceAll(".", "\\.");
+  return new RegExp(`(?<![\\p{L}-])${name}(?![\\p{L}-])`, "u").test(friend.card);
 }
 
 /** 이번에 꺼낼 만한, 아직 하지 않은 이야기예요. */
