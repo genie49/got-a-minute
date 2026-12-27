@@ -1,6 +1,8 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import { fileURLToPath } from "node:url";
 import { toNodeHandler } from "@modelcontextprotocol/node";
 import { type AuthInfo, createMcpHandler, McpServer } from "@modelcontextprotocol/server";
+import { loadSkills } from "@modelcontextprotocol/server/ext/skills/node";
 import type { Database } from "../database/database.ts";
 import { type Group, groupWithKey } from "../group/groups.ts";
 import { callTools } from "./call-tools.ts";
@@ -21,6 +23,11 @@ export const TOOLS: Tool[] = [
   ...memoryTools,
 ];
 
+/** 도구 설명만 봐서는 알 수 없는, 영어를 늘려 가는 방법이에요. 규칙에 어긋난 스킬이 있으면 서버가 켜지지 않아요. */
+const SKILLS = await loadSkills(fileURLToPath(new URL("skills", import.meta.url)), {
+  strict: true,
+});
+
 /** 도구 하나가 받는 글은 길어야 친구 몇 주 치의 이야기라서, 이보다 큰 요청은 읽지 않아요. */
 const MOST_BYTES = 1024 * 1024;
 
@@ -30,7 +37,7 @@ export function createHostServer(desk: Omit<Desk, "group">): Server {
     ({ authInfo }) => {
       const server = new McpServer(
         { name: "got-a-minute", version: "1.0.0" },
-        { instructions: INSTRUCTIONS },
+        { instructions: INSTRUCTIONS, extensions: [SKILLS] },
       );
       const group = authInfo?.extra?.group as Group;
       for (const tool of TOOLS) offer(server, tool, { ...desk, group });

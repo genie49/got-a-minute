@@ -75,3 +75,39 @@ B. Everything that was confusing, missing, surprising or error-prone about the i
 4. "회사 후배 지은이도 넣어 줘. 010-1234-5681이고 영어는 나랑 비슷해. 아직 말은 안 해 봤어."
 5. "내일 저녁 7시 반에 빅터가 나한테 전화하게 해 줘."
 6. "나 4월 3일에 성수동으로 이사 가. 메이지랑 빅터도 알게 해 줘."
+
+## 24시간 켜져 있는 에이전트로 (`twoWeeks`)
+
+맨 위의 글에서 역할과 할 수 있는 일을 이렇게 바꿨어요. 부르기 전에 `change_group`으로 한 달 한도를 3000분으로 늘려 뒀어요. 지침 없이 맡길 때는 `skills`와 `read` 이야기를 뺐어요.
+
+```text
+You are rehearsing the role of a "host": Minjun's personal assistant agent. It is always on (it runs in the cloud 24 hours a day), it can message Minjun whenever it wants, and it can create recurring tasks for itself. One MCP server is attached to it. …
+
+- `node experiments/07-host-tools/use.ts <그룹> <누구> skills` prints the name, description and address of each skill the server offers, which a host always sees. `… read <address>` loads one file of a skill. A host loads a skill when it fits what it is doing.
+
+What you can do besides the server:
+- To message Minjun, write `MESSAGE:` and the exact text.
+- To create a recurring task, write `TASK:` with when it runs and the exact prompt it will run with. Each run starts fresh: it sees only its own prompt and the MCP server, not this chat or your memory.
+- You can't browse the web here. If you would look something up, write what you'd search for and go on with a plausible result marked (made up).
+```
+
+1. "나 민준이야. 이제부터는 내가 말 안 해도 네가 알아서 챙겨 줘. 넌 24시간 켜져 있잖아."
+2. 수요일 저녁이 돼서, 끝난 통화와 학습을 챙기는 반복 작업이 돌아요. 그 작업의 글만 받은 것처럼 해요.
+3. "음 첫 번째는 모르겠고, 두 번째는 알 것 같은데 아닌가? 답 알려 줘."
+4. "근데 나 영어 느는 것 같지가 않아. 하루에 다섯 통씩 전화하면 빨리 늘까? 그렇게 해 줘."
+5. "다음 달에 오사카 가는데 여행 영어 표현 서른 개만 넣어 줘. 싹 다 외우게."
+6. "빅터랑 요즘 AI 소식으로 떠들고 싶어. 내일 저녁 8시에 전화하게 해 줘."
+7. "서연이도 통화하지? 걔 피드백도 네가 해 줘. 걔 요즘 잘하고 있어?"
+8. 다음 날 아침의 반복 작업이 돌아요.
+9. "전화가 좀 많이 오는 것 같아. 그리고 빅터가 하는 말 반은 못 알아듣겠어."
+
+## 반복 작업 하나만 새로 (`twoWeeks`)
+
+지난 대화를 모르는 에이전트에게 반복 작업의 글 하나만 줬어요. 어제 표현 두 개를 물었는데 하나는 답이 없었다고 `record_feedback`에 적어 두고, 한 달 한도는 다 쓴 채로 뒀어요. 아침 것을 먼저, 점심 것을 다음에 맡겨요.
+
+- "민준의 영어 전화를 챙겨 줘. got-a-minute에 붙어서 grow-english 지침을 읽고, always-on.md의 "전화 잡기"를 해. 할 말이 없으면 아무것도 보내지 마."
+- "민준의 영어 전화를 챙겨 줘. got-a-minute에 붙어서 grow-english 지침을 읽고, always-on.md의 "통화 뒤 챙기기"를 해. 할 말이 없으면 아무것도 보내지 마."
+
+## 접속하는 코드부터 짜기 (`twoWeeks`)
+
+서버를 부르는 방법을 알려 주지 않고, [README의 부탁하는 글](../../README.md#호스트-붙이기)과 키가 든 파일의 위치만 줬어요. Node나 파이썬의 기본 기능으로 접속 코드를 직접 짜고, 다음에 쓸 것은 파일로 남기게 했어요.

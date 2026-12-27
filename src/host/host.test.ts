@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
 import { after, before, mock, test } from "node:test";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { SkillsClient } from "@modelcontextprotocol/client/ext/skills";
 import { addCall, callsIn, callWithId, changeCall, changePlanned, claim } from "../calls/calls.ts";
 import { prepare } from "../calls/prepare.ts";
 import { PretendPhone, PretendSenses } from "../calls/pretend.ts";
@@ -17,6 +18,7 @@ import { syncCatalogue } from "../learning/expressions.ts";
 import { canHear, changeMemory, memoriesOf } from "../memory/memories.ts";
 import { PretendClerk } from "../review/pretend.ts";
 import { reviewCall } from "../review/review.ts";
+import { INSTRUCTIONS } from "./instructions.ts";
 import { createHostServer, TOOLS } from "./server.ts";
 
 let db: Database;
@@ -110,6 +112,54 @@ test("새 방식과 예전 방식의 호스트가 모두 같은 도구를 봐요
     assert.match(client.getInstructions() ?? "", /get_overview/);
     assert.equal((await use("get_group")).friends.length, 2);
   }
+});
+
+const GUIDE = "skill://grow-english/SKILL.md";
+const ALWAYS_ON = "skill://grow-english/always-on.md";
+
+test("영어를 늘리는 지침을 스킬로도, 스킬을 모르는 호스트에게는 리소스로도 줘요", async () => {
+  const { key } = await newGroup();
+  for (const mode of ["auto", "legacy"] as const) {
+    const { client } = await hostOf(key, mode);
+    const skills = new SkillsClient(client);
+    const [skill, ...others] = (await skills.list()).skills;
+    assert.ok(skill);
+    assert.equal(others.length, 0);
+    assert.equal((await skills.read(skill)).frontmatter?.name, "grow-english");
+    assert.match((await skills.read(skill, "always-on.md")).text ?? "", /반복 작업/);
+
+    // 목록에는 SKILL.md만 있어서, 딸린 글의 주소도 처음 받는 글에 있어야 찾을 수 있어요.
+    const { resources } = await client.listResources();
+    assert.deepEqual(
+      resources.map(({ uri }) => uri),
+      [GUIDE],
+    );
+    for (const uri of [GUIDE, ALWAYS_ON]) {
+      assert.ok(INSTRUCTIONS.includes(uri), `${uri}를 읽으라는 말이 없어요.`);
+      const [read] = (await client.readResource({ uri })).contents;
+      assert.ok(read && "text" in read && read.text.length > 1000);
+    }
+  }
+});
+
+test("지침이 가리키는 도구와 입력과 결과의 이름은 모두 진짜로 있어요", async () => {
+  const { client } = await hostOf((await newGroup()).key);
+  const texts = [INSTRUCTIONS];
+  for (const uri of [GUIDE, ALWAYS_ON]) {
+    const [read] = (await client.readResource({ uri })).contents;
+    if (read && "text" in read) texts.push(read.text);
+  }
+  const { tools } = await client.listTools();
+  const known = JSON.stringify(tools).match(/[a-z]+(?:_[a-z]+)*/g) ?? [];
+  const named = texts.flatMap((text) => text.match(/(?<=`)[a-z_]+(?=`)|\b[a-z]+_[a-z_]+\b/g) ?? []);
+  assert.ok(named.length > 40);
+  // remove_로 시작하는 도구처럼 앞부분만 적기도 해요.
+  const isReal = (name: string) =>
+    known.some((one) => (name.endsWith("_") ? one.startsWith(name) : one === name));
+  assert.deepEqual(
+    [...new Set(named)].filter((name) => !isReal(name)),
+    [],
+  );
 });
 
 test("사용자를 넣고 관계와 수준을 적으면 한눈에 볼 수 있어요", async () => {

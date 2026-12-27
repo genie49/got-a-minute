@@ -44,7 +44,11 @@ pnpm admin new-group 우리끼리   # 그룹과 두 친구를 만들고 API 키�
 pnpm start
 ```
 
-보여 준 API 키로 호스트를 붙여요. Claude Code라면 이렇게 해요.
+## 호스트 붙이기
+
+서버는 도구와 함께 [영어를 늘려 가는 지침](src/host/skills/grow-english/SKILL.md)도 [MCP 스킬로](docs/decisions/0023-guide-as-mcp-skill.md) 건네줘요. 전화를 얼마나 자주 할지, 통화 뒤에 무엇을 묻고 알려 줄지, "느는 것 같지 않아"라는 말에 어떻게 답할지가 들어 있어요.
+
+**Claude Code**에는 보여 준 API 키로 이렇게 붙여요. 2.1.331부터는 지침이 `/got-a-minute:grow-english` 스킬로 보여요.
 
 ```sh
 claude mcp add --transport http got-a-minute http://localhost:3000/mcp \
@@ -55,7 +59,24 @@ claude mcp add --transport http got-a-minute http://localhost:3000/mcp \
 
 > Emma 번호는 …이고 Victor 번호는 …이야. 나는 서연이고 내 번호는 010-1234-5678이야. 평일은 7시 넘어서 한가하고, 3월에 오픽 IH를 따고 싶어. 오늘 저녁에 전화 한 통 걸어 줘.
 
-호스트는 말을 걸어야 움직여요. 친구가 알아서 전화하게 하려면 호스트의 예약 기능에 "아침마다 친구들 상황을 보고 오늘 전화할지 정해 줘"라고 맡겨요. 한번 예약한 전화는 호스트가 꺼져 있어도 서버가 걸어요.
+**Muse처럼 24시간 켜져 있는 에이전트**에 붙이면, 말을 걸지 않아도 전화를 잡고 통화 뒤를 챙겨요. [어떤 일을 되풀이해서 할지](src/host/skills/grow-english/always-on.md)도 지침에 있어요. 서버를 [인터넷에 올린](#railway와-supabase에-올리기) 다음 채팅에 이렇게 부탁해요.
+
+```
+커스텀 커넥터를 하나 만들어 줘.
+- 이름: got-a-minute
+- 방식: Streamable HTTP로 붙는 원격 MCP 서버
+- 주소: https://<배포한 주소>/mcp
+- 인증: Authorization: Bearer 토큰. 토큰은 보안 입력창에 넣을게. 채팅에는 적지 않을 거야.
+
+꼭 지켜 줘.
+- 연결은 get_overview만 불러서 확인해. call_now와 plan_call은 진짜 사람에게 전화를 걸고, remove_로 시작하는 도구는 되돌릴 수 없이 지워. 다른 도구를 시험 삼아 부르지 마.
+- 서버가 연결할 때 주는 instructions를 읽고, resources/read로 skill://grow-english/SKILL.md와 skill://grow-english/always-on.md를 읽어. 앞으로 이 커넥터를 쓸 때마다 이 글을 먼저 읽도록 적어 둬.
+- 다 되면 always-on.md에 적힌 대로 나에게 물어볼 것을 묻고 반복 작업을 만들어. 무엇을 언제 하는지 알려 줘.
+```
+
+- 키 하나로 그룹 모두의 통화를 볼 수 있어요. 채팅에 붙여 넣지 말고 보안 입력창에만 넣어요.
+- 에이전트가 지침을 읽지 못한다고 하면 위의 두 글을 레포에서 복사해서 보내 줘요.
+- 한번 예약한 전화는 호스트가 꺼져 있어도 서버가 걸어요.
 
 ## 호스트가 쓰는 도구
 
@@ -114,7 +135,7 @@ postgresql://postgres.<프로젝트>:<비밀번호>@<풀러 주소>:5432/postgre
 
 | 폴더 | 맡은 일 |
 | --- | --- |
-| `src/host` | 호스트가 붙는 MCP 서버와 도구 |
+| `src/host` | 호스트가 붙는 MCP 서버와 도구, 호스트에게 건네는 지침 |
 | `src/calls` | 전화를 걸고 받기, 통화 전 준비, 통화 진행 |
 | `src/conversation` | 통화에서 언제 말하고 언제 멈출지 |
 | `src/friends` | 캐릭터 카드와 날마다 이어지는 생활 이야기 |
@@ -136,7 +157,7 @@ postgresql://postgres.<프로젝트>:<비밀번호>@<풀러 주소>:5432/postgre
 | [막힌 말을 모델이 제대로 찾을까](docs/experiments/0004-after-the-call.md) | 찾아요. 다만 정말 통화에 있던 말인지는 코드로 확인해야 해요 |
 | [어떻게 해야 친구가 면접관처럼 굴지 않을까](docs/experiments/0005-friend-talk.md) | 말하기 직전에 한 줄로 알려 주니 묻는 일이 사람만큼 줄었어요 |
 | [두 주를 이어서 통화하면 무엇이 무너질까](docs/experiments/0006-two-weeks.md) | 작은 잘못이 다음 통화로 번져서, 남기기 전에 코드로 한 번 더 확인하게 했어요 |
-| [처음 보는 에이전트가 도구만으로 총괄할 수 있을까](docs/experiments/0007-host-tools.md) | 할 수 있어요. 헷갈린 도구와 설명을 고쳤어요 |
+| [처음 보는 에이전트가 도구만으로 총괄할 수 있을까](docs/experiments/0007-host-tools.md) | 할 수 있어요. 영어를 늘리는 지침까지 주니 떠올려 보기를 먼저 시키고, 말하지 않아도 날마다 챙겼어요 |
 | [통화한 글에서 표현을 제대로 찾을까](docs/experiments/0008-finding-expressions.md) | 처음에는 넷에 하나를 잘못 찾았어요. 규칙을 고치니 스물에 하나로 줄었어요 |
 | [전화를 걸지 않고 통화 전체를 확인할 수 있을까](docs/experiments/0009-whole-call.md) | 할 수 있어요. 끊기고 늦어지는 장면까지 열둘을 45초에 지나가고, 일부러 낸 고장도 잡아내요 |
 

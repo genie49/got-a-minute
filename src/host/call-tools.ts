@@ -181,7 +181,7 @@ export const callTools: Tool[] = [
   tool({
     name: "get_call",
     description:
-      "통화 하나를 자세히 봐요. 오간 말과 되짚어 본 것이 나와요. 되짚기는 통화가 끝나고 1분쯤 걸려요. friend_remembered에서 only_for가 붙은 일은 그 사람에게만 이야기해요. 피드백할 때는 사용자가 실제로 한 말을 인용해서 한두 가지만 짧게 이야기하고, record_feedback으로 남겨요.",
+      "통화 하나를 자세히 봐요. 오간 말과 되짚어 본 것이 나와요. review의 stuck은 하고 싶었는데 막힌 말, missed는 못 알아들은 말, better는 더 자연스럽게 말하는 법이에요. 되짚기는 통화가 끝나고 1분쯤 걸려요. friend_remembered에서 only_for가 붙은 일은 그 사람에게만 이야기해요. 피드백할 때는 사용자가 실제로 한 말을 인용해서 한두 가지만 짧게 이야기하고, record_feedback으로 남겨요.",
     input: z.object({
       call: callId,
       include_briefing: z
@@ -217,7 +217,7 @@ export const callTools: Tool[] = [
   tool({
     name: "record_feedback",
     description:
-      "이 통화를 두고 사용자에게 해 준 피드백을 남겨요. 남기면 get_overview의 waiting_for_feedback에서 빠져서 같은 이야기를 두 번 하지 않아요. 할 말이 없어서 넘어간 통화도 그렇게 적어요.",
+      "이 통화를 두고 사용자에게 해 준 피드백을 남겨요. 남기면 get_overview의 waiting_for_feedback에서 빠져서 같은 이야기를 두 번 하지 않아요. 물어만 보고 답을 기다릴 때도 무엇을 물었는지 남겨요. 다시 남기면 새 글로 바뀌어요. 할 말이 없어서 넘어간 통화도 그렇게 적어요.",
     input: z.object({
       call: callId,
       feedback: z.string().min(1).describe("해 준 이야기를 한두 문장으로. 호스트만 봐요."),
