@@ -38,7 +38,7 @@
 
 그 밖에 되돌릴 수 있는 것(모듈 나누기, 이름, 테스트, 리팩토링)은 묻지 않고 정해요. 그중 사용자가 알아 둘 판단만 완료 보고에 적어요.
 
-커밋, push, 배포는 [사용자가 미리 허락해서](docs/decisions/0022-commit-and-deploy-freely.md) 필요하면 묻지 않고 해요. `main`에 push하면 Railway가 CI를 기다리지 않고 바로 배포해요. 그래서 push하기 전에 `pnpm verify`를 통과시키고, `get_overview`로 울리거나 통화 중인 전화가 없는지 봐요. push한 뒤에는 CI와 배포가 잘 끝났는지 확인해요.
+커밋, push, 배포는 [사용자가 미리 허락해서](docs/decisions/0022-commit-and-deploy-freely.md) 필요하면 묻지 않고 해요. `main`에 push하면 Railway가 CI를 기다리지 않고 바로 배포해요. 그래서 push하기 전에 `pnpm verify`를 통과시키고, `list_calls`에서 `status`가 `ringing`이나 `talking`인 전화가 없는지 봐요. `get_overview`에는 나오지 않아요. push한 뒤에는 CI와 배포가 잘 끝났는지 확인해요.
 
 ## 만드는 원칙
 
