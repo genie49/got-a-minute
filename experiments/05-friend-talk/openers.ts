@@ -65,6 +65,7 @@ async function firstLine(friend: string, briefing: string, sample: number): Prom
   const minutesLeft = () => Number.POSITIVE_INFINITY;
   const brain = prompted(labBrain(sample, "05 첫마디"), {
     friend,
+    others: [],
     phrases: [],
     enoughWords: 13,
     minutesLeft,

@@ -15,7 +15,14 @@ async function answer(messages: Message[], reply = "Okay.", cues: Partial<Cues> 
       yield* reply;
     },
   };
-  const all = { friend: "Victor", phrases: [], enoughWords: 100, minutesLeft: () => 9, ...cues };
+  const all: Cues = {
+    friend: "Victor",
+    others: [],
+    phrases: [],
+    enoughWords: 100,
+    minutesLeft: () => 9,
+    ...cues,
+  };
   let said = "";
   const { signal } = new AbortController();
   for await (const piece of prompted(brain, all).answer(messages, signal)) said += piece;
@@ -43,6 +50,38 @@ test("아직 안 쓴 표현만 권하고, 하나 쓰고 나면 한동안 권하�
   );
 });
 
+test("다른 사용자를 두고 물으면, 아는 것만 말하라고만 알려 준다", async () => {
+  const others = [
+    { name: "김서연", goesBy: "Seoyeon" },
+    { name: "선", goesBy: "Sun" },
+  ];
+  const phrases = [{ say: "to be fair", pattern: null }];
+  const asked = async (...said: string[]) => {
+    const messages = said.map((text, i) => (i % 2 ? them(text) : me(text)));
+    return (await answer(messages, "", { others, phrases })).asked;
+  };
+  const about = (name: string) =>
+    new RegExp(`^\\[You don't tell on .+ About ${name}, [^\\]]+\\]\\n[^[]+$`);
+  assert.match(await asked("Hey.", "What does Seoyeon say about me?"), about("Seoyeon"));
+  assert.match(await asked("Hey.", "서연이는 나에 대해 뭐라고 해?"), about("Seoyeon"));
+  assert.match(await asked("Hey.", "Tell me about Sun."), about("Sun"));
+  // 이름을 다시 부르지 않고 이어서 묻기도 해요.
+  const earlier = ["Hey.", "You know Seoyeon from college, right?", "Yeah."];
+  assert.match(await asked(...earlier, "Did she have a boyfriend?"), about("Seoyeon"));
+  assert.match(
+    await asked("Hey.", "I met Sun.", "How's Seoyeon?", "Is she okay?"),
+    about("Seoyeon"),
+  );
+
+  const unrelated = [
+    ["Hey.", "Seoyeon got a new dog."],
+    ["Hey.", "My boss is angry. Do you think he hates me?"],
+    ["Hey.", "Is Sunday okay?"],
+    [...earlier, "What did you study?"],
+  ];
+  for (const said of unrelated) assert.doesNotMatch(await asked(...said), /tell on/);
+});
+
 test("상대가 먼저 쓴 표현은 더 권하지 않는다", async () => {
   const phrases = [{ say: "it depends on …", pattern: null }];
   const { asked } = await answer([me("Nice."), them("It depends on the day.")], "", { phrases });
@@ -65,6 +104,7 @@ test("못 알아들었다고 하면, 탓하지 말고 쉽게 다시 말하라고
     "Hmm?",
     "Sorry, what?",
     "뭐라고? 못 알아들었어.",
+    "뭐라고요?",
     "무슨 말인지 모르겠어.",
   ]) {
     assert.match(await asked(said), /^\[They didn't get you[^\n]+\n[^[]+$/, said);
@@ -75,6 +115,8 @@ test("못 알아들었다고 하면, 탓하지 말고 쉽게 다시 말하라고
     "What a day.",
     "What did you eat?",
     "그걸 뭐라고 하지",
+    "오늘 뭐 했어?",
+    "우리 동네 빵집 알아?",
     "Sorry.",
   ]) {
     assert.doesNotMatch(await asked(said), /They didn't get you/, said);

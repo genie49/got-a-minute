@@ -51,7 +51,13 @@ await scene.close();
 const system: Message = { role: "system", content: `${briefing}\n\n${callRules(true)}` };
 
 async function waits(line: string, sample: number, isPrompted: boolean): Promise<boolean> {
-  const cues = { friend: "Emma", phrases: expressions, enoughWords: 13, minutesLeft: () => 9 };
+  const cues = {
+    friend: "Emma",
+    others: [],
+    phrases: expressions,
+    enoughWords: 13,
+    minutesLeft: () => 9,
+  };
   const bare = labBrain(sample, "05 기다리기");
   const brain = isPrompted ? prompted(bare, cues) : bare;
   const messages: Message[] = [system, ...EARLIER, { role: "user", content: line }];

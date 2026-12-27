@@ -25,7 +25,13 @@ const answers = ASKS.flatMap((ask) =>
         { role: "user", content: ask },
       ];
       const brain = labBrain(sample, "05 천천히");
-      const cues = { friend: "Emma", phrases: [], enoughWords: 9, minutesLeft: () => 9 };
+      const cues = {
+        friend: "Emma",
+        others: [],
+        phrases: [],
+        enoughWords: 9,
+        minutesLeft: () => 9,
+      };
       const asked = way === "귀띔" ? prompted(brain, cues) : brain;
       let text = "";
       for await (const piece of asked.answer(messages, new AbortController().signal)) text += piece;

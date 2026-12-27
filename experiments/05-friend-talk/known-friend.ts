@@ -49,7 +49,13 @@ for (const friend of await addStarterFriends(db, group.id, "2026-03-01")) {
   const old = briefing.replace(/^You two already know .+$/m, asStrangers(otherFriend?.name ?? ""));
   if (old === briefing) throw new Error("원래 아는 사이라고 알려 주는 줄이 없어요.");
   const firstLine = async (given: string, sample: number) => {
-    const cues = { friend: friend.name, phrases: [], enoughWords, minutesLeft: () => 9 };
+    const cues = {
+      friend: friend.name,
+      others: [],
+      phrases: [],
+      enoughWords,
+      minutesLeft: () => 9,
+    };
     const messages = [
       { role: "system" as const, content: `${given}\n\n${callRules(true)}` },
       { role: "user" as const, content: `${PICKED_UP}\n여보세요?` },

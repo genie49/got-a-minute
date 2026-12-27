@@ -49,6 +49,7 @@ You say one or two short sentences and then leave room. A longer story comes out
 
 const SILENT: Cues = {
   friend: "",
+  others: [],
   phrases: [],
   enoughWords: Number.POSITIVE_INFINITY,
   minutesLeft: () => Number.POSITIVE_INFINITY,

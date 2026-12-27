@@ -48,6 +48,7 @@ for (const friend of friends) {
   const talkOnce = async (sample: number) => {
     const brain = prompted(labBrain(sample, "05 첫 통화"), {
       friend: friend.name,
+      others: [],
       phrases,
       enoughWords,
       minutesLeft: () => 9,

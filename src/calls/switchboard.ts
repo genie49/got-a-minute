@@ -271,6 +271,7 @@ export class Switchboard {
       const { said, because, gapsMs, talkSpeed } = await talk(dialed.line, senses, {
         friend: prepared.friend.name,
         briefing: prepared.briefing,
+        others: prepared.others.map(({ person }) => person),
         phrases: prepared.phrases,
         enoughWords: prepared.enoughWords,
         caller: isCallingUs ? "user" : "friend",

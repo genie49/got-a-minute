@@ -1,5 +1,6 @@
 import type { Brain, Message } from "../conversation/parts.ts";
 import { isListening, withoutHangUp } from "../conversation/signs.ts";
+import type { Person } from "../group/people.ts";
 import { type Expression, findIn } from "../learning/expressions.ts";
 import { asksSlower } from "./pace.ts";
 
@@ -11,6 +12,8 @@ export type Phrase = Pick<Expression, "say" | "pattern">;
 export interface Cues {
   /** 친구 이름 */
   friend: string;
+  /** 둘 다 아는 다른 사용자들 */
+  others: Pick<Person, "name" | "goesBy">[];
   /** 이번 통화에 섞고 싶은 표현 */
   phrases: Phrase[];
   /** 한 번에 이만큼 말했으면 문장이 끝나는 곳에서 멈춰요. */
@@ -27,10 +30,18 @@ const SLOWED =
 /** 그냥 두면 "그런 말 안 했어" 하고 따지거나, 엉뚱한 말을 듣고 상대 탓을 하거나, 입을 다물어요. */
 const LOST =
   "[They didn't get you, and that's on you, never on them. Say your last thing again in easier, shorter words, with a quick sorry only if you haven't said one lately. Don't go over who said what.]";
+/** 그냥 두면 들은 적 없는 일을 지어내서 대답해요. 셋이 진짜로 아는 사이라 오해가 생길 수 있어요. */
+const onlyWhatYouHeard = (name: string) =>
+  `[You don't tell on your friends. About ${name}, say only what's written above. If nothing there answers them, say they'd have to ask ${name}, and tell one on yourself if you like.]`;
+const ASKING = /\?|\btell me\b|(?:해|알려) ?줘/i;
+/** 이름 없이 이어서 물을 때 쓰는 말이에요. 이만큼 앞의 말까지 보고 누구인지 알아내요. */
+const THIRD_PERSON = /\b(?:he|she|they|him|her|them|his|hers|their)\b|걔|그 ?(?:사람|친구|애)/i;
+const RECENT_LINES = 6;
 /** 다른 사람이나 다른 일을 모르겠다는 말("I don't understand him")은 넘어가요. */
 const DID_NOT_GET =
   /\b(?:(?:do|did|could)(?:n['’]t| not)|can(?:['’]t|not)) (?:really |quite )?(?:(?:understand|hear)(?: (?:you|that|it))?|(?:get|catch) (?:you|that)|(?:understand|get|hear|catch) what (?:you|did you)\b[^.?!,]*)\s*(?=[.?!,]|$)|\bsay (?:that|it) again\b|못 ?(?:알아|들었)|이해(?:가|를)? ?(?:못|안)|무슨 (?:말|소리)(?:이야|이에요|인지|야)/i;
-const WHAT = /^\W*(?:(?:hu+h|hm+|what|sorry|pardon|excuse me|뭐|뭐라고|네|응)\W*)+\?\W*$/i;
+const WHAT =
+  /^[^\p{L}]*(?:(?:hu+h|hm+|what|sorry|pardon|excuse me|뭐(?:라[고구])?요?|네|응|어)[^\p{L}]*)+\?[^\p{L}]*$/iu;
 /** 이만큼 남으면 친구가 슬슬 끊을 준비를 해요. */
 const WRAP_UP_MINUTES = 1.5;
 /** 표현을 하나 썼으면 이만큼 말할 동안은 더 권하지 않아요. */
@@ -43,7 +54,7 @@ const SENTENCE_END =
 
 /** 친구가 말하기 직전에 알려 줄 것을 덧붙이고, 나온 말에서 소리 내지 말아야 할 것과 넘치는 말을 덜어 내요. */
 export function prompted(brain: Brain, cues: Cues): Brain {
-  const { friend, phrases, enoughWords, minutesLeft } = cues;
+  const { friend, others, phrases, enoughWords, minutesLeft } = cues;
   return {
     answer(messages, signal) {
       const notes = [timeNote(minutesLeft())];
@@ -51,8 +62,10 @@ export function prompted(brain: Brain, cues: Cues): Brain {
       if (!notes[0] && isSpeech(messages)) {
         const heard = messages.at(-1)?.content ?? "";
         const hasAsked = mine(messages).at(-1)?.includes("?") ?? false;
+        const asked = askedAbout(messages, others);
         if (asksSlower(heard)) notes.push(SLOWED);
         else if (isLost(heard)) notes.push(LOST);
+        else if (asked) notes.push(onlyWhatYouHeard(asked.goesBy));
         else notes.push(hasAsked ? ASKED : undefined, phraseNote(messages, phrases));
       }
       const pieces = brain.answer(withNotes(messages, notes), signal);
@@ -76,6 +89,26 @@ function isLost(heard: string): boolean {
   return DID_NOT_GET.test(heard) || WHAT.test(heard);
 }
 
+/** 둘 다 아는 다른 사용자를 두고 물었으면 그 사람이에요. */
+function askedAbout(messages: Message[], others: Cues["others"]) {
+  const lines = spokenIn(messages);
+  const heard = lines.at(-1) ?? "";
+  if (!ASKING.test(heard)) return undefined;
+  for (const line of lines.slice(THIRD_PERSON.test(heard) ? -RECENT_LINES : -1).toReversed()) {
+    const named = others.find((other) => isNamed(other, line));
+    if (named) return named;
+  }
+  return undefined;
+}
+
+/** 친구가 부르는 영어 이름이나, 성을 뺀 한국 이름이 들렸는지 봐요. */
+function isNamed({ name, goesBy }: Cues["others"][number], line: string): boolean {
+  const given = /^\p{Script=Hangul}{3,}$/u.test(name) ? name.slice(-2) : name;
+  // 영어 이름 뒤에는 "Minjun이"처럼 한국어 조사가 붙기도 해요.
+  const spoken = new RegExp(`(?<![a-z])${goesBy.replaceAll(".", "\\.")}(?![a-z])`, "i");
+  return spoken.test(line) || line.includes(given);
+}
+
 function timeNote(minutesLeft: number): string | undefined {
   if (minutesLeft > WRAP_UP_MINUTES) return undefined;
   if (minutesLeft > 0) {
@@ -86,13 +119,17 @@ function timeNote(minutesLeft: number): string | undefined {
 
 /** 표현은 브리핑에만 적어 두면 거의 쓰지 않아요. */
 function phraseNote(messages: Message[], phrases: Phrase[]): string | undefined {
-  const lines = messages.filter(({ role }) => role !== "system").map(({ content }) => content);
+  const lines = spokenIn(messages);
   const own = mine(messages);
   const left = phrases.filter((phrase) => !lines.some((line) => findIn(phrase, line)));
   const isRecent = own.slice(-PHRASE_GAP).some((line) => phrases.some((one) => findIn(one, line)));
   if (left.length === 0 || isRecent) return undefined;
   const list = left.map(({ say }) => `"${say}"`).join(", ");
   return `[If one of these is just how you'd put it right now, say it that way: ${list}. Otherwise forget them.]`;
+}
+
+function spokenIn(messages: Message[]): string[] {
+  return messages.filter(({ role }) => role !== "system").map(({ content }) => content);
 }
 
 function mine(messages: Message[]): string[] {

@@ -89,7 +89,7 @@ async function reply(
     { role: "user", content: PICKED_UP },
     ...said.map((content, i): Message => ({ role: i % 2 ? "user" : "assistant", content })),
   ];
-  const cues = { friend, phrases, enoughWords: 6, minutesLeft: () => 9 };
+  const cues = { friend, others: [], phrases, enoughWords: 6, minutesLeft: () => 9 };
   const brain = prompted(labBrain(sample, "05 못 알아들었을 때"), cues);
   let text = "";
   for await (const piece of brain.answer(messages, new AbortController().signal)) text += piece;

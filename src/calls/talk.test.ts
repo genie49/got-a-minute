@@ -8,6 +8,7 @@ const settled = () => new Promise((resolve) => setImmediate(resolve));
 const options: TalkOptions = {
   friend: "Emma",
   briefing: "You are a friend.",
+  others: [],
   phrases: [],
   enoughWords: 13,
   caller: "friend",

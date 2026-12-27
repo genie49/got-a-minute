@@ -105,7 +105,13 @@ async function listen(lines: Line[], hints: Record<string, string>): Promise<voi
 }
 
 async function reply({ asked, heard }: Line, sample: number, hint: string): Promise<string> {
-  const cues = { friend: "Emma", phrases: expressions, enoughWords: 13, minutesLeft: () => 9 };
+  const cues = {
+    friend: "Emma",
+    others: [],
+    phrases: expressions,
+    enoughWords: 13,
+    minutesLeft: () => 9,
+  };
   const messages: Message[] = [
     { role: "system", content: [briefing, callRules(true) + hint].join("\n\n") },
     { role: "user", content: "[They just picked up the phone.]\nHello?" },

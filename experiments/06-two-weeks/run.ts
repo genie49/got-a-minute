@@ -95,7 +95,7 @@ async function callOn(life: Life, { day, friend, today, reason }: Day): Promise<
     status: "finished",
     reason,
   });
-  const { briefing, phrases, enoughWords } = await prepare(db, call, at);
+  const { briefing, others, phrases, enoughWords } = await prepare(db, call, at);
   const earlier = calls
     .filter((one) => one.person === life.name)
     .map((one) => `- ${one.friend}: ${one.review.summary}`);
@@ -120,6 +120,7 @@ async function callOn(life: Life, { day, friend, today, reason }: Day): Promise<
     minding: (brain) =>
       prompted(brain, {
         friend,
+        others: others.map(({ person }) => person),
         phrases,
         enoughWords,
         minutesLeft: () => Number.POSITIVE_INFINITY,

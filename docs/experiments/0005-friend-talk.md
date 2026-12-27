@@ -133,6 +133,7 @@
 - "I don't understand him."처럼 다른 사람 이야기를 할 때는 귀띔이 붙지 않아요. 답이 달라지지 않은 것도 30번 확인했어요.
 - 탓하는 말은 고치기 전에도 드물게 나와서, 숫자만으로는 줄었다고 말하기 어려워요. 따지는 말이 줄어든 것은 답을 직접 읽고 봤어요.
 - "you're not making sense"를 "That makes sense"를 쓴 것으로 세던 규칙도 고쳤어요.
+- "뭐"나 "네"가 든 한국어 물음을 모두 못 알아들었다는 말로 여기던 규칙도 고쳤어요. "우리 동네 빵집 알아?"라고 물으면 사과하면서 앞의 말을 되풀이할 뻔했어요. 자바스크립트의 `\W`에 한글이 들어가서 생긴 일이고, 새로 쓴 테스트가 찾았어요.
 
 ### 원래 아는 사이인데 처음 만난 사람처럼 인사했어요
 
@@ -144,6 +145,28 @@
 | 카드에 그 사람이 나오면 "원래 아는 사이인데 전화는 처음" (지금) | 0/30 |
 
 카드에 나오지 않는 사람에게 주는 글은 그대로예요.
+
+### 다른 사용자에 대해 물으면 없던 일을 지어냈어요
+
+두 친구는 사용자 모두와 아는 사이라서, 한 사람이 다른 사람에 대해 물을 수 있어요. 그런데 "그 사람 대학 때 어땠어?"라고 물으면 적혀 있지 않은 일을 지어내서 말했어요. 진짜 사람에 대한 이야기라 연인이나 친구 사이에 오해가 생길 수 있어요.
+
+2026-12-27에 지어낸 대화로 장면마다 답을 12번씩 받아 하나씩 읽고 셌어요.
+
+| 물은 말 | 귀띔 없이 지어냄 | 귀띔하고 지어냄 (지금) |
+| --- | --- | --- |
+| "What was he like in college?" | 12 | 6 |
+| "Did he have a girlfriend back then?" | 10 | 0 |
+| "What does she say about me?" | 8 | 1 |
+| "Is Doyun mad at me?" | 11 | 4 |
+| **모두** | **41/48** | **11/48** |
+
+- "여기 적힌 것이 네가 아는 전부야"는 브리핑에 이미 적혀 있었지만, 물어보면 지어냈어요. 그래서 다른 사용자를 두고 묻는 말을 코드가 알아채고, 말하기 직전에 "너는 친구 이야기를 옮기지 않아"라고 귀띔해요.
+- 귀띔하는 글을 여덟 가지로 써 봤어요. "네가 아는 것은 위에 적힌 게 전부야"만 적으면 대학 이야기를 12번 가운데 11번 지어냈고, 정말 아는 이야기를 안 하게 된 글도 있었어요. 하지 말라고 적는 것보다 어떤 사람인지 적는 쪽이 들었어요.
+- 정말 아는 이야기는 그대로 해요. 강아지가 양말을 먹은 일을 물으면 귀띔이 없을 때 12번, 있을 때 11번 들려줬어요.
+- 처음에는 he나 she가 든 물음마다 귀띔했더니, 직장 상사를 두고 "Do you think he hates me?"라고 한 말에 "Who, Seoyeon or Doyun?"이라고 엉뚱하게 되물었어요. 그 사람의 이름이 여섯 줄 안에 나왔을 때만 붙여요.
+- 대학 때 이야기는 아직 절반쯤 지어내요. 풋살을 좋아한다는 아는 이야기에 살을 붙이거나 "He was the one who remembered everyone's birthdays"처럼 듣기 좋은 말이고, 모두 "나머지는 본인한테 물어봐"가 따라와요. 진짜 추억을 이야기하게 하려면 카드에 함께 겪은 일을 적어 주는 편이 나아요.
+
+지금 쓰는 그룹의 카드로 한 모의 통화에서는, 상대가 대학 때 이야기를 자꾸 물어도 세 통 모두 지어내지 않았어요. "You'll have to ask him. I don't tell on my friends."처럼 넘겨요.
 
 ### 카드의 첫 예시가 첫마디를 물들여요
 
@@ -198,6 +221,7 @@ node experiments/05-friend-talk/count.ts "지금 그대로" "짧게 끊기"
 node --env-file=.env experiments/05-friend-talk/still-listens.ts
 node --env-file=.env experiments/05-friend-talk/openers.ts
 node --env-file=.env experiments/05-friend-talk/misheard.ts              # 0.03달러
+node --env-file=.env experiments/05-friend-talk/about-others.ts          # 0.09달러
 node --env-file=.env experiments/05-friend-talk/first-call.ts --all      # 0.1달러
 node --env-file=.env experiments/05-friend-talk/lost.ts --all            # 0.1달러
 node --env-file=.env experiments/05-friend-talk/known-friend.ts --all    # 0.03달러

@@ -4,7 +4,7 @@ import { paced } from "../conversation/stretch.ts";
 import type { Said } from "../conversation/turn.ts";
 import { paceAfter } from "./pace.ts";
 import type { CallLine } from "./phone.ts";
-import { type Phrase, prompted } from "./prompter.ts";
+import { type Cues, prompted } from "./prompter.ts";
 
 /** 통화 한 번에 쓰는 귀, 머리, 목소리예요. 통화가 끝나면 닫아요. */
 export interface Senses {
@@ -19,8 +19,10 @@ export interface TalkOptions {
   friend: string;
   briefing: string;
   caller: "friend" | "user";
+  /** 둘 다 아는 다른 사용자들 */
+  others: Cues["others"];
   /** 이번 통화에 섞고 싶은 표현 */
-  phrases: Phrase[];
+  phrases: Cues["phrases"];
   /** 친구가 한 번에 이만큼 말했으면 상대에게 자리를 내줘요. */
   enoughWords: number;
   /** 친구가 말하는 빠르기. 100이 원래 빠르기예요. */
@@ -61,7 +63,7 @@ const FIRST_SOUND_MS = 30_000;
 
 /** 전화가 울리는 순간부터 끊을 때까지예요. 대화에 시간 제한과 음성사서함 확인, 친구에게 건네는 귀띔을 더해요. */
 export async function talk(line: CallLine, senses: Senses, options: TalkOptions): Promise<Talked> {
-  const { caller, phrases, enoughWords, minutes, signal, now = () => performance.now() } = options;
+  const { caller, enoughWords, minutes, signal, now = () => performance.now() } = options;
   const gapsMs: number[] = [];
   let { talkSpeed } = options;
   let pickedUpAt: number | undefined;
@@ -96,7 +98,8 @@ export async function talk(line: CallLine, senses: Senses, options: TalkOptions)
       brain: noticingPace(
         prompted(senses.brain, {
           friend: options.friend,
-          phrases,
+          others: options.others,
+          phrases: options.phrases,
           enoughWords,
           minutesLeft: () =>
             pickedUpAt === undefined ? minutes : minutes - (now() - pickedUpAt) / MINUTE,
