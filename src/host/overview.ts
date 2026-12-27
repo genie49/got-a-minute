@@ -27,7 +27,8 @@ export const overviewTool: Tool = tool({
   description: `지금 상황을 한눈에 봐요. 누구에게 언제 왜 전화할지, 무엇을 피드백할지 정하기 전에 먼저 불러요.
 - calls: 친구가 전화할 수 있는 시간대, 한 사람에게 하루에 거는 횟수, 이번 달에 건 시간이에요. minutes_this_month의 used가 limit에 닿으면 더 걸 수 없고, 사용자가 건 전화는 언제든 받아요.
 - last_talked: 마지막으로 이야기한 통화. 그때 무엇을 피드백하고 물었는지는 get_call의 feedback에 있어요.
-- not_reached_this_week: 받지 않았거나, 받자마자 끊었거나, 한도나 쉬는 기간에 걸려서 걸지 못한 전화. 까닭은 ended_because에 있어요.
+- talked_this_week: 지난 7일 동안 이야기한 횟수.
+- not_reached_this_week: 지난 7일 동안 받지 않았거나, 받자마자 끊었거나, 한도나 쉬는 기간에 걸려서 걸지 못한 전화. 까닭은 ended_because에 있어요.
 - happening: 친구가 기억하는 일 가운데 지난 ${JUST_HAPPENED_DAYS}일과 앞으로 ${COMING_UP_DAYS}일 안의 일. "면접 어떻게 됐어?"처럼 전화할 이유가 돼요. known_by에 있는 친구만 알아요. only_for가 붙은 일은 그 사람에게만 이야기하고, 그 사람과 통화할 때만 꺼내요.
 - fresh_news: 친구에게 새로 생긴 일. not_told에 있는 사람에게 전화해서 들려줄 수 있어요.
 - waiting_for_feedback: 통화가 끝났는데 아직 피드백하지 않은 통화. get_call로 보고 이야기해 준 뒤 record_feedback으로 남겨요.
