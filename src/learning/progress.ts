@@ -16,6 +16,13 @@ export interface Progress {
   lastAskedAt: Date | null;
   timesHeard: number;
   timesUsed: number;
+  /** 통화에서 막혔거나 못 알아들은 적이 있어요. */
+  wasStuck: boolean;
+}
+
+/** 호스트가 넣어 달라고 한 말이에요. 통화에서 막혀 저절로 생긴 말과, 그룹이 없는 기본 목록은 아니에요. */
+export function isAsked({ expression, wasStuck }: Progress): boolean {
+  return expression.groupId !== null && !wasStuck;
 }
 
 export interface Evidence {
@@ -87,6 +94,7 @@ export async function progressOf(
        count(*) filter (where what in ('heard', 'missed', 'helped'))::int as "timesHeard",
        count(*) filter (where what = 'used')::int as "timesUsed", max(at) as "lastMetAt",
        max(at) filter (where what in ('recalled', 'forgot', 'knew')) as "lastAskedAt",
+       bool_or(what in ('stuck', 'missed')) as "wasStuck",
        case
          when bool_or(what = 'knew') then 'settled'
          when count(distinct (at at time zone groups.timezone)::date)
@@ -110,6 +118,7 @@ export async function progressOf(
       timesUsed: 0,
       lastMetAt: null,
       lastAskedAt: null,
+      wasStuck: false,
     }),
   }));
 }

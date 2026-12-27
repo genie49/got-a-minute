@@ -1,5 +1,5 @@
 import { localDate } from "../group/local-time.ts";
-import type { Progress } from "./progress.ts";
+import { isAsked, type Progress } from "./progress.ts";
 
 const MOST = 3;
 /** 통화에서 만난 지 이만큼 지나면 이미 많이 잊어서, 다시 통화에서 만나는 편이 나아요. */
@@ -27,6 +27,16 @@ export function toAsk(progress: Progress[], timezone: string, now = new Date()):
     .filter((one) => isDue(one) && !fresh.includes(one))
     .toSorted((a, b) => (a.schedule?.due.getTime() ?? 0) - (b.schedule?.due.getTime() ?? 0));
   return [...fresh, ...due].slice(0, MOST);
+}
+
+/**
+ * 호스트가 넣었는데 아직 스스로 말하지 못한 표현이에요. 아직 안 물은 것부터, 물은 지 오래된 순서예요. 통화에서는
+ * 몇 개밖에 못 만나서, 때를 정해 두고 다 익히려면 앞에서부터 날마다 몇 개씩 글로 물어야 해요.
+ */
+export function notYetSaid(progress: Progress[]): Progress[] {
+  return progress
+    .filter((one) => isAsked(one) && !one.schedule)
+    .toSorted((a, b) => (a.lastAskedAt?.getTime() ?? 0) - (b.lastAskedAt?.getTime() ?? 0));
 }
 
 const isOwn = ({ expression }: Progress) => expression.personId !== null;

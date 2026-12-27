@@ -10,7 +10,7 @@ import {
 import { GRADE_NAMES, gradeOf, gradeValue } from "../learning/level.ts";
 import { type LevelPoint, levelHistory, noteLevel } from "../learning/level-clues.ts";
 import { type Progress, progressOf, record, type Stage } from "../learning/progress.ts";
-import { toAsk } from "../learning/quiz.ts";
+import { notYetSaid, toAsk } from "../learning/quiz.ts";
 import { Refusal } from "../refusal.ts";
 import { minutesBetween } from "./call-tools.ts";
 import { expression, expressionNamed, labelOf, person, personNamed } from "./named.ts";
@@ -29,7 +29,7 @@ export const learningTools: Tool[] = [
 - talk_speed: 친구가 이 사람에게 말하는 빠르기. 100이 원래 빠르기예요. 잘 알아들으면 change_person으로 5씩 올려요.
 - recent_calls: 통화마다 길이(minutes), 영어로 한 낱말 수(words), 말한 몫(share), 가장 길게 이어 한 말(longest), 한국어를 섞은 차례(korean_turns). 그날 이야기에 따라 크게 오르내리니 한 통끼리 견주지 말고 여러 통을 묶어서 봐요.
 - quiz: 글로 떠올려 보게 할 표현. 통화한 날 저녁이나 다음 날 "이럴 때 영어로 뭐라고 했지?"처럼 뜻만 주고 물은 뒤, 답을 보여 주고 record_practice로 남겨요. 통화에서 들은 표현을 직접 쓰게 만드는 데 가장 도움이 돼요.
-- expressions: 단계별 표현. waiting은 넣어 두었지만 아직 통화에 나오지 않은 것, heard는 듣기만 한 것, helped는 친구를 따라 써 본 것, used는 스스로 쓴 것, settled는 여러 날 써서 몸에 밴 것이에요. own이 true면 이 사람에게만 섞는 말이에요. 통화에서 막혔거나 못 알아들은 말, 그리고 호스트가 이 사람 앞으로 넣은 말이에요.`,
+- expressions: 단계별 표현. waiting은 add_expressions로 넣었는데 아직 스스로 말하지 못한 것이고, 물어본 지 오래된 것이 앞에 와요. heard는 듣기만 한 것, helped는 친구를 따라 써 본 것, used는 스스로 쓴 것, settled는 여러 날 써서 몸에 밴 것이에요. own이 true면 이 사람에게만 섞는 말이에요. 통화에서 막혔거나 못 알아들은 말, 그리고 호스트가 이 사람 앞으로 넣은 말이에요.`,
     input: z.object({ person }),
     effect: "reads",
     async run({ person }, desk) {
@@ -90,9 +90,7 @@ export const learningTools: Tool[] = [
           met_on: metOn(one, day),
         })),
         expressions: {
-          waiting: inStage("new")
-            .filter(({ expression: { personId, groupId } }) => personId || groupId)
-            .map(({ expression }) => expression.say),
+          waiting: notYetSaid(progress).map(({ expression }) => expression.say),
           heard: listed("heard"),
           helped: listed("helped"),
           used: listed("used"),
@@ -104,7 +102,7 @@ export const learningTools: Tool[] = [
   tool({
     name: "add_expressions",
     description:
-      "통화에 섞을 표현을 넣어요. person을 적으면 그 사람에게만, 비우면 그룹 모두에게 섞여요. 채팅하다 막힌 말이나 시험에서 쓰고 싶은 표현을 넣으면 친구가 통화에서 자연스럽게 써요. 기본 목록이나 그룹 모두의 표현에 벌써 있으면 already_there로 알려 주고 그대로 둬요.",
+      "통화에 섞을 표현을 넣어요. person을 적으면 그 사람에게만, 비우면 그룹 모두에게 섞여요. 채팅하다 막힌 말이나 시험에서 쓰고 싶은 표현을 넣으면 친구가 통화에서 자연스럽게 써요. 많이 넣어도 통화에서는 네 개까지만 함께 되풀이하고, 하나를 스스로 쓰게 되면 다음 것이 들어와요. 기본 목록이나 그룹 모두의 표현에 벌써 있으면 already_there로 알려 주고 그대로 둬요. 그 표현이 곧 나오게 하려면 plan_call의 expressions에 적어요.",
     input: z.object({
       person: person.optional(),
       expressions: z

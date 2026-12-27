@@ -4,6 +4,7 @@ import { fsrs, Rating } from "ts-fsrs";
 import { catalogue, type Expression } from "../../src/learning/expressions.ts";
 import { pick } from "../../src/learning/pick.ts";
 import type { Progress, Stage } from "../../src/learning/progress.ts";
+import { notYetSaid } from "../../src/learning/quiz.ts";
 import { after, type What } from "../../src/learning/schedule.ts";
 
 const DAY = 86_400_000;
@@ -11,6 +12,9 @@ const START = Date.parse("2026-01-01T12:00:00Z");
 const LEARNERS = Number(process.argv[2] ?? 120);
 const PRACTICE_DAYS = 56;
 const REST_DAYS = 14;
+/** 두 주 동안 통화한 뒤에 "한 달 뒤에 쓸 표현을 넣어 줘"라고 해요. */
+const ASKED_DAY = 14;
+const DAYS_TO_USE = 30;
 /** 통화마다 마련해 두는 표현 수. 친구는 이 가운데 두세 개를 써요(실험 0005). */
 const OFFERED = 8;
 
@@ -30,6 +34,14 @@ interface Assumptions {
   hearingForSaying: number;
   /** 통화한 뒤 반나절쯤 지나 호스트가 채팅으로 물어보는 표현 수 */
   practised: number;
+  /** 통화마다 새로 막히는 말 수. 두 주 실험(0006)에서는 두 개에서 다섯 개였어요. */
+  stuck: number;
+  /** 때를 정해 두고 한꺼번에 넣어 달라고 한 표현 수 */
+  asked: number;
+  /** 넣은 표현 가운데 호스트가 날마다 채팅으로 물어보는 수 */
+  drilled: number;
+  /** 새것보다, 물었는데 못 떠올린 것을 먼저 다시 물어요. */
+  forgottenFirst: boolean;
 }
 
 const USUAL: Assumptions = {
@@ -40,6 +52,10 @@ const USUAL: Assumptions = {
   echoed: 0.2,
   hearingForSaying: 0.5,
   practised: 0,
+  stuck: 0,
+  asked: 0,
+  drilled: 0,
+  forgottenFirst: false,
 };
 
 /** 한 표현의 기억 하나예요. */
@@ -127,11 +143,11 @@ const suits = ({ expression }: Known) => expression.level <= 3;
 const fresh = (known: Known[]) => known.filter((one) => one.metAt.length === 0 && suits(one));
 const chosen = (some: Known[]) => some.map(({ expression }) => expression);
 const ours =
-  (rotation: number, gapDays: number): Policy =>
+  (rotation: number, gapDays: number, mostAsked?: number): Policy =>
   (known, at, random) =>
     pick(
       known.map(({ progress }) => progress),
-      { level: 2, most: OFFERED, rotation, gapDays, now: new Date(at), random },
+      { level: 2, most: OFFERED, rotation, mostAsked, gapDays, now: new Date(at), random },
     );
 
 const simple: Record<string, Policy> = {
@@ -157,28 +173,38 @@ interface Result {
   say: number;
   hear: number;
   met: number;
+  /** 넣어 달라고 한 표현 가운데, 쓰기로 한 날까지 통화에 나온 수와 그날 말할 수 있는 수 */
+  asked: { met: number; say: number };
 }
 
 function live(world: World, policy: Policy, assume: Assumptions, seed: number): Result {
   const random = seeded(seed);
   const remember = world(random);
-  const known: Known[] = expressions.map((expression) => ({
-    expression,
-    hearing: remember(),
-    saying: remember(),
-    progress: {
-      expression,
-      stage: "new",
-      schedule: null,
-      lastMetAt: null,
-      lastAskedAt: null,
-      timesHeard: 0,
-      timesUsed: 0,
-    },
-    metAt: [],
-  }));
-  const byId = new Map(known.map((one) => [one.expression.id, one]));
+  const known: Known[] = [];
+  const byId = new Map<string, Known>();
+  const start = (expression: Expression): Known => {
+    const one = unmet(expression, remember);
+    known.push(one);
+    byId.set(expression.id, one);
+    return one;
+  };
+  for (const expression of expressions) start(expression);
+  let asked: Known[] = [];
+  const result = { met: 0, say: 0 };
   for (let day = 0; day < PRACTICE_DAYS; day += 1) {
+    if (day === ASKED_DAY) {
+      asked = Array.from({ length: assume.asked }, (_, i) => start(ownWords(`asked ${i}`)));
+    }
+    if (day === ASKED_DAY + DAYS_TO_USE) {
+      result.met = asked.filter(({ metAt }) => metAt.length > 0).length;
+      result.say = total(asked, ({ saying }) => saying.chance(START + day * DAY));
+    }
+    const morning = START + (day - 0.2) * DAY;
+    if (day < ASKED_DAY + DAYS_TO_USE) {
+      for (const one of toDrill(asked, morning, assume).slice(0, assume.drilled)) {
+        practise(one, morning, random);
+      }
+    }
     if (random() > assume.callChance) continue;
     const at = START + day * DAY + (random() - 0.5) * 0.3 * DAY;
     const met: Known[] = [];
@@ -190,13 +216,52 @@ function live(world: World, policy: Policy, assume: Assumptions, seed: number): 
       met.push(one);
     }
     for (const one of met.slice(0, assume.practised)) practise(one, at + 0.5 * DAY, random);
+    for (let i = 0; i < assume.stuck; i += 1) {
+      const one = start(ownWords(`stuck ${day} ${i}`));
+      // 막혔을 때 친구가 영어로 돌려준 말을 한 번 들은 셈이에요.
+      one.metAt.push(at);
+      one.hearing.meet(at, 1);
+      one.saying.meet(at, assume.hearingForSaying);
+      Object.assign(one.progress, { stage: "heard", lastMetAt: new Date(at), wasStuck: true });
+    }
   }
   const later = START + (PRACTICE_DAYS + REST_DAYS) * DAY;
   return {
     say: total(known, ({ saying }) => saying.chance(later)),
     hear: total(known, ({ hearing }) => hearing.chance(later)),
     met: known.filter(({ metAt }) => metAt.length > 0).length,
+    asked: result,
   };
+}
+
+function unmet(expression: Expression, remember: () => Memory): Known {
+  return {
+    expression,
+    hearing: remember(),
+    saying: remember(),
+    progress: {
+      expression,
+      stage: "new",
+      schedule: null,
+      lastMetAt: null,
+      lastAskedAt: null,
+      timesHeard: 0,
+      timesUsed: 0,
+      wasStuck: false,
+    },
+    metAt: [],
+  };
+}
+
+/** 아직 스스로 말하지 못한 것부터 묻고, 잊을 때가 된 것을 이어서 물어요. */
+function toDrill(asked: Known[], at: number, { forgottenFirst }: Assumptions): Known[] {
+  const progressOf = new Map(asked.map((one) => [one.progress, one]));
+  const unsaid = notYetSaid([...progressOf.keys()]).flatMap((one) => progressOf.get(one) ?? []);
+  if (forgottenFirst) {
+    unsaid.sort((a, b) => Number(!a.progress.lastAskedAt) - Number(!b.progress.lastAskedAt));
+  }
+  const due = asked.filter(({ progress }) => progress.schedule && +progress.schedule.due <= at);
+  return [...unsaid, ...due];
 }
 
 /** 통화에서 표현 하나를 만나요. 일정을 짜는 쪽은 돌려준 것만 볼 수 있어요. */
@@ -224,6 +289,7 @@ function practise({ hearing, saying, progress }: Known, at: number, random: () =
   saying.meet(at, 1);
   hearing.meet(at, 1);
   progress.schedule = after(what, progress.schedule, new Date(at));
+  progress.lastAskedAt = new Date(at);
 }
 
 function learn(progress: Progress, what: What, at: Date): void {
@@ -236,19 +302,28 @@ function learn(progress: Progress, what: What, at: Date): void {
   if (stages.indexOf(reached) > stages.indexOf(progress.stage)) progress.stage = reached;
 }
 
-const expressions: Expression[] = (await catalogue()).map((one, index) => ({
-  id: String(index),
+const blank = {
   groupId: null,
   personId: null,
   pattern: null,
+  meaning: "",
   useWhen: "",
   kind: "",
   level: 2,
   tests: [],
   example: "",
   isRetired: false,
+};
+const expressions: Expression[] = (await catalogue()).map((one, index) => ({
+  ...blank,
+  id: String(index),
   ...one,
 }));
+
+/** 기본 목록에 없던, 본인만의 표현이에요. */
+function ownWords(say: string): Expression {
+  return { ...blank, id: say, say, groupId: "group", personId: "person", kind: "own words" };
+}
 
 function run(policies: Record<string, Policy>, assume = USUAL): void {
   const names = Object.keys(worlds);
@@ -319,6 +394,32 @@ const variations: [string, Partial<Assumptions>][] = [
 for (const [name, change] of variations) {
   console.log(`\n${name}`);
   run(main, { ...USUAL, ...change });
+}
+
+console.log(
+  `\n통화마다 막힌 말이 3개씩 생기는 사람이 표현을 넣어 달라고 했을 때. ${DAYS_TO_USE}일 동안 통화에 나온 수와 그날 말할 수 있는 수`,
+);
+const names = Object.keys(worlds).join(" | ");
+console.log(`| 넣은 수와 방법 | 한 번에 되풀이하는 수 | 통화에 나온 수 | ${names} |`);
+console.log(`| --- | --- | --- |${" --- |".repeat(Object.keys(worlds).length)}`);
+for (const [name, change] of [
+  ["4개, 통화만", { asked: 4 }],
+  ["30개, 통화만", { asked: 30 }],
+  ["30개, 하루 4개씩 채팅으로도", { asked: 30, drilled: 4 }],
+  ["채팅에서 못 떠올린 것부터 다시", { asked: 30, drilled: 4, forgottenFirst: true }],
+] as const) {
+  for (const mostAsked of [2, 4, 9, 30]) {
+    const all = Object.values(worlds).map((world) =>
+      Array.from(
+        { length: LEARNERS },
+        (_, i) =>
+          live(world, ours(9, 1.5, mostAsked), { ...USUAL, stuck: 3, ...change }, i + 1).asked,
+      ),
+    );
+    const met = mean(all.flat().map((one) => one.met)).toFixed(1);
+    const say = all.map((results) => mean(results.map((one) => one.say)).toFixed(1));
+    console.log(`| ${name} | ${mostAsked}개 | ${met} | ${say.join(" | ")} |`);
+  }
 }
 
 function pickSome(names: string[]): Record<string, Policy> {

@@ -342,11 +342,63 @@ test("그룹 모두에게 넣은 표현도 본인이 막혔던 말처럼 수준�
   const says = ["one for all", "another for all"];
   for (const say of says) await addExpression(db, group.id, { say, meaning: "뜻", level: 4 });
   const progress = await progressOf(db, newcomer);
-  const picked = pick(progress, { level: 1, random: () => 0.999 });
-  assert.deepEqual(
-    says.filter((say) => picked.some((one) => one.say === say)),
-    says,
+  for (let seed = 0; seed < 40; seed += 1) {
+    const picked = pick(progress, { level: 1, random: () => seed / 40 });
+    assert.deepEqual(
+      says.filter((say) => picked.some((one) => one.say === say)),
+      says,
+    );
+  }
+});
+
+test("넣어 달라고 한 표현은 자리가 차 있어도 다음 통화부터 네 개씩 되풀이하고, 스스로 쓰게 되면 다음 것을 들인다", async () => {
+  const { group } = await createGroup(db, "여행 모임");
+  const traveler = await addPerson(db, group.id, {
+    name: "예나",
+    goesBy: "Yena",
+    phone: "010-1234-5673",
+  });
+  const meet = (expressionId: string, what: What, day: number) =>
+    record(db, { personId: traveler.id, expressionId, what }, daysAfter(START, day));
+  for (const { id } of (await expressionsFor(db, traveler)).slice(0, 9)) await meet(id, "heard", 0);
+  for (let i = 0; i < 6; i += 1) {
+    await addExpression(db, group.id, { personId: traveler.id, say: `trip ${i}`, meaning: "뜻" });
+  }
+  let turn = 0;
+  const random = () => {
+    turn = (turn + 0.37) % 1;
+    return turn;
+  };
+  const met = new Map<string, number>();
+  const call = async (day: number) => {
+    const picked = pick(await progressOf(db, traveler), {
+      level: 2,
+      now: daysAfter(START, day),
+      random,
+    });
+    for (const { id, say } of picked) {
+      await meet(id, "heard", day);
+      if (say.startsWith("trip")) met.set(id, (met.get(id) ?? 0) + 1);
+    }
+    // 통화마다 새로 막히는 말이 생겨도 밀려나지 않아야 해요.
+    for (let i = 0; i < 3; i += 1) {
+      const own = { personId: traveler.id, say: `stuck ${day} ${i}`, meaning: "막힌 말" };
+      await meet((await addExpression(db, group.id, own)).id, "stuck", day);
+    }
+  };
+  await call(2);
+  assert.equal(met.size, 4);
+  for (const day of [4, 6, 8, 10, 12, 14]) await call(day);
+  assert.equal(met.size, 4);
+  assert.ok(
+    [...met.values()].every((times) => times >= 2),
+    `${[...met.values()]}`,
   );
+  const [first] = met.keys();
+  assert.ok(first);
+  await meet(first, "used", 15);
+  await call(16);
+  assert.equal(met.size, 5);
 });
 
 test("새 표현은 지금 수준에 맞는 것만 고른다", async () => {

@@ -678,15 +678,23 @@ test("바뀐 사실은 두 친구의 낡은 기억을 한 번에 대신해요", 
   assert.deepEqual([await known("Emma"), await known("Victor")], [[healed.what], [healed.what]]);
 });
 
-test("넣은 표현은 통화에 나오기 전까지 기다리는 것으로 보여요", async () => {
+test("넣은 표현은 스스로 말하게 될 때까지, 물어본 지 오래된 것부터 기다리는 것으로 보여요", async () => {
   const { use } = await hostOf((await newGroup()).key);
   await use("add_person", minjun);
-  const say = "I got my second wind.";
-  const expressions = [{ say, meaning: "다시 기운이 났어", example: say }];
+  const says = ["I got my second wind.", "Is there a cover charge?"];
+  const expressions = says.map((say) => ({ say, meaning: "뜻", example: say }));
   assert.deepEqual(await use("add_expressions", { person: "Minjun", expressions }), {
-    added: [say],
+    added: says,
   });
-  assert.deepEqual((await use("get_learning", { person: "Minjun" })).expressions.waiting, [say]);
+  const waiting = async () =>
+    (await use("get_learning", { person: "Minjun" })).expressions.waiting as string[];
+  const answer = (say: string, result: string) =>
+    use("record_practice", { person: "Minjun", results: [{ say, result }] });
+  assert.deepEqual(await waiting(), says);
+  await answer("I got my second wind.", "forgot");
+  assert.deepEqual(await waiting(), says.toReversed());
+  await answer("Is there a cover charge?", "recalled");
+  assert.deepEqual(await waiting(), ["I got my second wind."]);
 });
 
 test("이미 있는 표현은 또 넣지 않고, 모두의 표현을 한 사람 때문에 빼지 않아요", async () => {
