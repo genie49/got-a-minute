@@ -69,9 +69,9 @@ claude mcp add --transport http got-a-minute http://localhost:3000/mcp \
 - 인증: Authorization: Bearer 토큰. 토큰은 보안 입력창에 넣을게. 채팅에는 적지 않을 거야.
 
 꼭 지켜 줘.
-- 연결은 get_overview만 불러서 확인해. call_now와 plan_call은 진짜 사람에게 전화를 걸고, remove_로 시작하는 도구는 되돌릴 수 없이 지워. 다른 도구를 시험 삼아 부르지 마.
+- 연결은 get_overview만 불러서 확인해. call_now와 plan_call은 진짜 사람에게 전화를 걸고, remove_로 시작하는 도구는 되돌릴 수 없이 지워. 연결을 시험하려고 다른 도구를 부르지 마.
 - 서버가 연결할 때 주는 instructions를 읽고, resources/read로 skill://grow-english/SKILL.md와 skill://grow-english/always-on.md를 읽어. 앞으로 이 커넥터를 쓸 때마다 이 글을 먼저 읽도록 적어 둬.
-- 다 되면 always-on.md에 적힌 대로 나에게 물어볼 것을 묻고 반복 작업을 만들어. 무엇을 언제 하는지 알려 줘.
+- 다 되면 always-on.md에 적힌 대로 나에게 물어볼 것을 묻고 반복 작업을 만들어. 그때부터는 내가 시키지 않아도 네가 알아서 plan_call로 전화를 잡아. remove_로 시작하는 도구와 change_group, change_friend만 나한테 먼저 물어보고, 나머지는 묻지 말고 해. call_now는 내가 지금 걸어 달라고 할 때만 써. 무엇을 언제 하는지 알려 줘.
 ```
 
 - 키 하나로 그룹 모두의 통화를 볼 수 있어요. 채팅에 붙여 넣지 말고 보안 입력창에만 넣어요.
