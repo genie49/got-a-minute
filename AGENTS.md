@@ -5,7 +5,7 @@
 - 친구가 걸어오기도 하고 사용자가 먼저 걸기도 해요. 수업이 아니라 친구와 떠드는 느낌이 핵심이에요.
 - 언제 왜 전화할지, 통화 뒤에 무엇을 피드백할지, 일정을 어떻게 짤지는 친구가 아니라 [호스트가 MCP로 총괄해요](docs/decisions/0008-host-runs-learning.md).
 - [그룹 하나에 API 키 하나](docs/decisions/0007-groups-and-people.md)가 있고, 그 안에 친구 두 명과 서로 친한 사용자 여러 명이 있어요. 친구마다 기억을 따로 둬요.
-- 친구는 그룹마다 여자 한 명과 남자 한 명, 두 명이에요. [Emma와 Victor](docs/decisions/0017-emma.md)이고, 친구마다 전화번호 하나와 전담 에이전트 하나를 둬요.
+- 친구는 그룹마다 여자 한 명과 남자 한 명, 두 명이에요. [Emma와 Victor](docs/decisions/0017-emma.md)이고, 친구마다 전화번호 하나와 전담 에이전트 하나를 둬요. 지금 쓰는 그룹의 카드와 생활 이야기는 [서버에만 있어요](docs/decisions/0021-friends-who-know-us.md). `src/friends`는 새 그룹이 처음 받는 카드예요.
 - 사용자는 영어로 말하다가 [한국어를 섞기도 해요](docs/decisions/0005-mixed-speech.md). 친구는 알아듣고, 영어로만 대답하면서 막힌 표현을 자연스럽게 영어로 돌려줘요.
 - 전화는 [한국AI통신](docs/decisions/0002-phone-provider.md), 듣기와 말하기는 [ElevenLabs](docs/decisions/0003-voice-provider.md), 답을 만드는 LLM은 [OpenRouter로 부르는 Nemotron과 예비 GLM](docs/decisions/0006-language-model.md)으로 정했어요. LLM은 중국에 있는 서버로 부르지 않아요. 서버는 [Railway에 배포하고](docs/decisions/0009-postgres-on-railway.md), 데이터는 [Supabase 무료 요금제의 PostgreSQL에 저장해요](docs/decisions/0018-supabase-free.md). 정하지 않은 것을 정해진 것처럼 코드나 문서에 쓰지 않아요.
 - 통화에서 언제 말하고 언제 멈출지는 `src/conversation`이 정해요. 기다리는 시간을 바꾸기 전에 [그렇게 정한 이유](docs/decisions/0011-conversation-flow.md)를 먼저 읽어요.
