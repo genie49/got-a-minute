@@ -79,7 +79,7 @@ class FriendPhone implements Phone {
     return this.control !== undefined;
   }
 
-  async dial(to: string): Promise<Dialed> {
+  async dial(to: string, { isRecorded }: { isRecorded: boolean }): Promise<Dialed> {
     // 상대가 받았다는 소식은 이 연결로 와요. 붙기 전에 걸면 놓쳐요.
     await this.whenReady();
     this.dialing += 1;
@@ -88,6 +88,8 @@ class FriendPhone implements Phone {
         To: domestic(to),
         From: this.number,
         Timeout: RING_SECONDS,
+        // 빼고 보내면 콘솔에서 번호마다 정한 대로 녹음해요.
+        Record: isRecorded,
       });
       const { callId, error } = (await response.json()) as { callId?: string; error?: string };
       if (!callId) throw new Error(`전화를 걸지 못했어요. ${response.status} ${error ?? ""}`);

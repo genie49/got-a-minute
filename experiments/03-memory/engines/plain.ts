@@ -104,5 +104,6 @@ function personNamed(name: string) {
     hostNotes: "",
     talkSpeed: 100,
     noCalls: null,
+    isRecorded: false,
   };
 }

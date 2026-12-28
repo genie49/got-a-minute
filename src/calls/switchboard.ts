@@ -194,7 +194,7 @@ export class Switchboard {
     return this.carryOut(call, ({ friend, person }) => {
       const phone = this.phones.get(friend.phone ?? "");
       if (!phone) throw new Error("그새 친구의 번호가 없어졌어요.");
-      return phone.dial(person.phone);
+      return phone.dial(person.phone, { isRecorded: person.isRecorded });
     });
   }
 

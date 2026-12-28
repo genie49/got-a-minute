@@ -5,6 +5,7 @@ import type { Ringing } from "../calls/phone.ts";
 import { createPhones } from "./phone.ts";
 
 const MINHO = "+821012345678";
+const UNRECORDED = { isRecorded: false };
 
 /** 사업자 서버인 척하는 연결이에요. */
 class Socket {
@@ -89,12 +90,12 @@ test("상대가 받으면 소리를 주고받고, 끊으면 알려 줘요", asyn
   assert.equal(last().url, "ws://kat.example/v1/accounts/AC1/agent/listen?number=01000000001");
   const control = last();
   control.accept();
-  const { id, line } = await phone.dial(MINHO);
+  const { id, line } = await phone.dial(MINHO, UNRECORDED);
   assert.equal(id, "CA1");
   assert.deepEqual(requests, [
     {
       url: "http://kat.example/v1/accounts/AC1/calls",
-      body: { To: "01012345678", From: "01000000001", Timeout: 30 },
+      body: { To: "01012345678", From: "01000000001", Timeout: 30, Record: false },
     },
   ]);
 
@@ -120,6 +121,17 @@ test("상대가 받으면 소리를 주고받고, 끊으면 알려 줘요", asyn
   assert.deepEqual(happened, ["받음", "소리 160", "끊김"]);
 });
 
+test("녹음할 통화인지를 걸 때마다 사업자에게 알려요", async (t) => {
+  const { phone, requests, last } = turnOn(t);
+  last().accept();
+  await phone.dial(MINHO, { isRecorded: true });
+  await phone.dial(MINHO, UNRECORDED);
+  assert.deepEqual(
+    requests.map(({ body }) => (body as { Record?: boolean }).Record),
+    [true, false],
+  );
+});
+
 test("상대가 받지 않은 것과 이어지지 못한 것을 나눠서 알려 줘요", async (t) => {
   const { phone, last } = turnOn(t);
   const control = last();
@@ -130,7 +142,7 @@ test("상대가 받지 않은 것과 이어지지 못한 것을 나눠서 알려
     [{ event: "call.failed" }, true],
   ] as const) {
     mock.timers.enable({ apis: ["setTimeout"] });
-    const { line } = await phone.dial(MINHO);
+    const { line } = await phone.dial(MINHO, UNRECORDED);
     let hungUp = 0;
     line.onHangUp(() => {
       hungUp += 1;
@@ -147,7 +159,7 @@ test("걸었다는 답보다 끊겼다는 소식이 먼저 와도 놓치지 않�
   const { phone, last } = turnOn(t);
   last().accept();
   last().gets({ event: "call.failed", callId: "CA1" });
-  const { line } = await phone.dial(MINHO);
+  const { line } = await phone.dial(MINHO, UNRECORDED);
   let hungUp = false;
   line.onHangUp(() => {
     hungUp = true;
@@ -159,7 +171,7 @@ test("걸었다는 답보다 끊겼다는 소식이 먼저 와도 놓치지 않�
 test("울리는 동안 끊으면 사업자에게 취소해 달라고 해요", async (t) => {
   const { phone, cancelled, last } = turnOn(t);
   last().accept();
-  const { line } = await phone.dial(MINHO);
+  const { line } = await phone.dial(MINHO, UNRECORDED);
   line.hangUp();
   assert.deepEqual(cancelled(), [CA1]);
 });
@@ -168,7 +180,7 @@ test("상대가 받자마자 우리가 끊으면 한 번만 취소해 달라고 
   const { phone, cancelled, last } = turnOn(t);
   const control = last();
   control.accept();
-  const { line } = await phone.dial(MINHO);
+  const { line } = await phone.dial(MINHO, UNRECORDED);
   control.gets({ event: "call.outbound_ready", callId: "CA1", mediaUrl: "wss://media.example" });
   line.hangUp();
   assert.deepEqual(cancelled(), [CA1]);
@@ -179,7 +191,7 @@ test("상대가 받자마자 끊으면 잇던 소리 연결만 닫아요", async
   const { phone, cancelled, last } = turnOn(t);
   const control = last();
   control.accept();
-  const { line } = await phone.dial(MINHO);
+  const { line } = await phone.dial(MINHO, UNRECORDED);
   let hungUp = 0;
   line.onHangUp(() => {
     hungUp += 1;
@@ -198,7 +210,7 @@ test("상대가 받았는데 소리를 이을 수 없으면 말 없는 전화를
   const { phone, cancelled, last } = turnOn(t);
   const control = last();
   control.accept();
-  const { line } = await phone.dial(MINHO);
+  const { line } = await phone.dial(MINHO, UNRECORDED);
   let hungUp = false;
   line.onHangUp(() => {
     hungUp = true;
@@ -213,7 +225,7 @@ test("상대가 받았는데 소리를 이을 수 없으면 말 없는 전화를
 test("다른 서버가 번호를 가져가면 울리던 전화를 끊어요", async (t) => {
   const { phone, cancelled, last } = turnOn(t);
   last().accept();
-  const { line } = await phone.dial(MINHO);
+  const { line } = await phone.dial(MINHO, UNRECORDED);
   last().close(4409);
   assert.deepEqual(cancelled(), [CA1]);
   assert.ok(line.hasFailed);
@@ -222,7 +234,7 @@ test("다른 서버가 번호를 가져가면 울리던 전화를 끊어요", as
 test("전화기를 끄면 울리던 전화를 끊어요", async (t) => {
   const { phone, cancelled, last } = turnOn(t);
   last().accept();
-  const { line } = await phone.dial(MINHO);
+  const { line } = await phone.dial(MINHO, UNRECORDED);
   phone.close();
   assert.deepEqual(cancelled(), [CA1]);
   assert.ok(line.hasFailed);
@@ -231,7 +243,7 @@ test("전화기를 끄면 울리던 전화를 끊어요", async (t) => {
 test("전화를 거는 사이에 전화기를 꺼도 끊어요", async (t) => {
   const { phone, cancelled, last } = turnOn(t);
   last().accept();
-  const dialing = phone.dial(MINHO);
+  const dialing = phone.dial(MINHO, UNRECORDED);
   phone.close();
   assert.ok((await dialing).line.hasFailed);
   assert.deepEqual(cancelled(), [CA1]);
@@ -242,7 +254,7 @@ test("끊어 달라는 부탁이 실패하면 다시 하고, 닿을 때까지 �
   last().accept();
   const reached = Promise.withResolvers<Response>();
   cancelAnswers.push(Promise.resolve(new Response("", { status: 502 })), reached.promise);
-  (await phone.dial(MINHO)).line.hangUp();
+  (await phone.dial(MINHO, UNRECORDED)).line.hangUp();
   let isSettled = false;
   const settling = phone.settled().then(() => {
     isSettled = true;
@@ -261,7 +273,7 @@ test("끝내 끊지 못한 전화를 상대가 받으면 그때 다시 끊어요
   t.after(() => mock.timers.reset());
   const { phone, sockets, cancelled, cancelAnswers, last } = turnOn(t);
   last().accept();
-  const { line } = await phone.dial(MINHO);
+  const { line } = await phone.dial(MINHO, UNRECORDED);
   for (const _ of [1, 2, 3]) cancelAnswers.push(Promise.resolve(new Response("", { status: 502 })));
   line.hangUp();
   for (const _ of [1, 2, 3]) {
@@ -286,7 +298,7 @@ test("연결된 통화를 끊으면 소리 연결만 닫아요", async (t) => {
   const { phone, requests, last } = turnOn(t);
   const control = last();
   control.accept();
-  const { line } = await phone.dial(MINHO);
+  const { line } = await phone.dial(MINHO, UNRECORDED);
   control.gets({ event: "call.outbound_ready", callId: "CA1", mediaUrl: "wss://media.example" });
   last().accept();
   line.hangUp();
@@ -365,7 +377,7 @@ test("다시 붙다가 거절당해도 계속 다시 붙고, 기다리던 전화
   assert.ok(phone.isConnected);
   last().close(1006);
   assert.ok(!phone.isConnected);
-  const dialing = phone.dial(MINHO);
+  const dialing = phone.dial(MINHO, UNRECORDED);
   mock.timers.tick(1000);
   last().refuse();
   mock.timers.tick(2000);

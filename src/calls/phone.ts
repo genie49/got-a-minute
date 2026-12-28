@@ -27,7 +27,7 @@ export interface Ringing {
 export interface Phone {
   /** 지금 걸면 상대가 받았는지 알 수 있어요. */
   readonly isConnected: boolean;
-  dial(to: string): Promise<Dialed>;
+  dial(to: string, options: { isRecorded: boolean }): Promise<Dialed>;
   /** 전화기를 꺼요. 아직 울리는 전화는 끊고, 하고 있던 통화는 끊지 않아요. */
   close(): void;
   /** 전화를 끊어 달라고 한 부탁이 모두 사업자에게 닿을 때까지 기다려요. */

@@ -49,7 +49,7 @@ export class PretendLine implements CallLine {
 
 /** 건 전화와, 걸려 온 전화에 어떻게 답했는지 기억하는 전화기예요. */
 export class PretendPhone implements Phone {
-  readonly dialed: { to: string; line: PretendLine }[] = [];
+  readonly dialed: { to: string; isRecorded: boolean; line: PretendLine }[] = [];
   readonly answers: ("accepted" | "stranger" | "busy")[] = [];
   readonly answered: PretendLine[] = [];
   isOn = true;
@@ -62,9 +62,9 @@ export class PretendPhone implements Phone {
     this.onRing = onRing;
   }
 
-  async dial(to: string): Promise<Dialed> {
+  async dial(to: string, { isRecorded }: { isRecorded: boolean }): Promise<Dialed> {
     const line = new PretendLine();
-    this.dialed.push({ to, line });
+    this.dialed.push({ to, isRecorded, line });
     return { id: `out-${crypto.randomUUID()}`, line };
   }
 

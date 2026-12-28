@@ -17,6 +17,8 @@ export interface Person {
   talkSpeed: number;
   /** 친구가 먼저 걸지 않는 기간. 언제까지인지 정하지 않았으면 until이 null이에요. */
   noCalls: { from: string; until: string | null } | null;
+  /** 친구가 건 통화를 녹음해도 된다고 본인이 말했는지. 호스트가 짐작해서 켜지 않게 pnpm admin으로만 바꿔요. */
+  isRecorded: boolean;
 }
 
 /** 1분에 130낱말쯤이에요. 원래 빠르기인 175낱말은 처음에 알아듣기 벅차요. */
@@ -28,7 +30,7 @@ export type PersonChanges = Partial<Omit<Person, "id" | "groupId">>;
 
 const COLUMNS = `id, group_id as "groupId", name, goes_by as "goesBy", phone, about,
   to_char(birthday, 'YYYY-MM-DD') as birthday, host_notes as "hostNotes",
-  talk_speed as "talkSpeed",
+  talk_speed as "talkSpeed", is_recorded as "isRecorded",
   case when no_calls_from is not null then json_build_object(
     'from', to_char(no_calls_from, 'YYYY-MM-DD'), 'until', to_char(no_calls_until, 'YYYY-MM-DD')
   ) end as "noCalls"`;
@@ -92,6 +94,7 @@ export async function changePerson(
     birthday: changes.birthday,
     host_notes: changes.hostNotes,
     talk_speed: changes.talkSpeed,
+    is_recorded: changes.isRecorded,
     no_calls_from: noCalls === null ? null : noCalls?.from,
     no_calls_until: noCalls === null ? null : noCalls?.until,
   };

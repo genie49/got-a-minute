@@ -130,6 +130,7 @@ const person = {
   hostNotes: "",
   talkSpeed: 100,
   noCalls: null,
+  isRecorded: false,
 };
 const group = {
   id: "",

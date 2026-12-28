@@ -147,6 +147,19 @@ test("예약한 때가 되면 걸고, 이야기한 것을 남기고 되짚어요
   assert.ok(senses[0]?.isClosed);
 });
 
+test("녹음해도 된다고 한 사람의 전화만 녹음해 달라고 해요", async () => {
+  for (const [index, isRecorded] of [false, true].entries()) {
+    if (isRecorded) await changePerson(db, minjun, { isRecorded });
+    const call = await board.callNow(group, { friend: emma, person: minjun, reason: "" });
+    const dialed = await until(() => phoneOf(emma).dialed[index]);
+    assert.equal(dialed.isRecorded, isRecorded);
+    dialed.line.hangUp();
+    await ended(call);
+  }
+  await changePerson(db, minjun, { isRecorded: false });
+  await board.close();
+});
+
 test("천천히 말해 달라고 하면 그 통화부터 느려지고, 다음 통화에도 남아요", async () => {
   const call = await plan(emma, minutesAgo(1));
   await board.tick();

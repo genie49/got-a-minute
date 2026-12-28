@@ -35,6 +35,7 @@ const personNamed = (goesBy: string) => ({
   hostNotes: "OPIc IH",
   talkSpeed: 100,
   noCalls: null,
+  isRecorded: false,
 });
 const [minjun, seoyeon] = [personNamed("Minjun"), personNamed("Seoyeon")];
 const memory = (about: string | null, what: string, more: Partial<Memory> = {}): Memory => ({
