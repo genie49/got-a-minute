@@ -15,6 +15,8 @@ import { changeGroup, createGroup, type Group } from "../group/groups.ts";
 import { daysAfter, localDate } from "../group/local-time.ts";
 import { peopleIn } from "../group/people.ts";
 import { syncCatalogue } from "../learning/expressions.ts";
+import { type Clue, follow } from "../learning/level.ts";
+import { addClue, noteLevel } from "../learning/level-clues.ts";
 import { canHear, changeMemory, memoriesOf } from "../memory/memories.ts";
 import { PretendClerk } from "../review/pretend.ts";
 import { reviewCall } from "../review/review.ts";
@@ -837,6 +839,44 @@ test("생김새만 비슷한 표현을 한꺼번에 넣어도 하나가 다른 �
   });
   const { waiting } = (await use("get_learning", { person: "Minjun" })).expressions;
   assert.deepEqual(waiting.toSorted(), says.toSorted());
+});
+
+test("통화에 붙은 긴 이름을 알면 누구나 숫자만 볼 수 있어요", async () => {
+  const { group, key } = await newGroup();
+  await (await hostOf(key)).use("add_person", minjun);
+  const [emma] = await friendsIn(db, group.id);
+  const [person] = await peopleIn(db, group.id);
+  assert.ok(emma && person);
+  const call = await addCall(db, {
+    friendId: emma.id,
+    personId: person.id,
+    direction: "to person",
+    status: "ringing",
+  });
+  const endedAt = new Date();
+  await changeCall(db, call.id, {
+    status: "finished",
+    providerCallId: "CA-example",
+    pickedUpAt: new Date(endedAt.getTime() - 60_000),
+    endedAt,
+    transcript: [
+      { who: "friend", text: "How was your day?" },
+      { who: "user", text: "It was good, but 너무 피곤해." },
+    ],
+  });
+  const numbers = (id = "CA-example") => fetch(new URL(`/numbers/${id}`, url));
+  assert.equal((await numbers("CA-other")).status, 404);
+  assert.equal((await numbers()).status, 404);
+
+  await reviewCall(db, new PretendClerk(), call.id);
+  // 본인이 적은 등급은 통화에서 드러난 수준이 아니라서, 남에게 보여 주는 숫자에는 넣지 않아요.
+  await noteLevel(db, person.id, { from: "guess", value: 5, at: new Date(0) });
+  const seen = { friend: "Emma", words: 4 };
+  assert.deepEqual(await (await numbers()).json(), { ...seen, level: null });
+
+  const clue: Clue = { from: "call", value: 3, words: 200, at: endedAt };
+  await addClue(db, person.id, clue, call.id);
+  assert.deepEqual(await (await numbers()).json(), { ...seen, level: follow([clue])[0] });
 });
 
 test("다른 그룹의 것은 id를 알아도 보거나 고칠 수 없어요", async () => {

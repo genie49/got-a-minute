@@ -46,6 +46,23 @@ export async function levelHistory(db: Database, personId: string): Promise<Leve
   });
 }
 
+/**
+ * 그때까지 통화에서 한 말로만 짐작한 수준이에요. 본인이나 호스트가 적어 준 등급은 넣지 않아서, 남에게 보여 줘도
+ * 스스로 높여 적었다는 의심을 받지 않아요.
+ */
+export async function levelFromCalls(
+  db: Database,
+  personId: string,
+  until: Date,
+): Promise<Level | null> {
+  const clues = await db.query<Clue>(
+    `select "from", value, words, at from level_clues
+     where person_id = $1 and "from" = 'call' and at <= $2 order by at, id`,
+    [personId, until],
+  );
+  return follow(clues).at(-1) ?? null;
+}
+
 export async function levelNow(db: Database, personId: string): Promise<Level> {
   return (await levelHistory(db, personId)).at(-1)?.level ?? UNKNOWN_LEVEL;
 }

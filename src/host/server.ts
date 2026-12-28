@@ -5,6 +5,7 @@ import { type AuthInfo, createMcpHandler, McpServer } from "@modelcontextprotoco
 import { loadSkills } from "@modelcontextprotocol/server/ext/skills/node";
 import type { Database } from "../database/database.ts";
 import { type Group, groupWithKey } from "../group/groups.ts";
+import { numbersOf } from "../learning/numbers.ts";
 import { callTools } from "./call-tools.ts";
 import { friendTools } from "./friend-tools.ts";
 import { groupTools } from "./group-tools.ts";
@@ -31,6 +32,12 @@ const SKILLS = await loadSkills(fileURLToPath(new URL("skills", import.meta.url)
 /** 도구 하나가 받는 글은 길어야 친구 몇 주 치의 이야기라서, 이보다 큰 요청은 읽지 않아요. */
 const MOST_BYTES = 1024 * 1024;
 
+/**
+ * 누구나 보는 기록을 만드는 쪽이 통화의 숫자를 가져가는 주소예요. 뒤에는 전화 사업자가 통화에 붙인 이름이
+ * 와요. 짐작할 수 없는 긴 이름이고, 돌려주는 것도 어차피 공개하는 숫자라 키를 받지 않아요.
+ */
+const NUMBERS = "/numbers/";
+
 /** 호스트가 붙는 MCP 서버예요. 그룹의 API 키를 Bearer 토큰으로 보내면 그 그룹만 볼 수 있어요. */
 export function createHostServer(desk: Omit<Desk, "group">): Server {
   const handler = createMcpHandler(
@@ -53,6 +60,10 @@ export function createHostServer(desk: Omit<Desk, "group">): Server {
       if (pathname === "/health") {
         await desk.db.query("select 1");
         reply(response, 200, { ok: true });
+      } else if (pathname.startsWith(NUMBERS)) {
+        const numbers = await numbersOf(desk.db, pathname.slice(NUMBERS.length));
+        if (numbers) reply(response, 200, numbers);
+        else reply(response, 404, { error: "그런 통화가 없거나 아직 되짚지 않았어요." });
       } else if (pathname === "/mcp") {
         const auth = await authOf(desk.db, request);
         if (auth) await answer(Object.assign(request, { auth }), response);

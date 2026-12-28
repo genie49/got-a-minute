@@ -107,6 +107,10 @@ claude mcp add --transport http got-a-minute http://localhost:3000/mcp \
 
 그룹을 만들고, 키를 바꾸고, [통화를 녹음하는](docs/decisions/0024-recording-with-consent.md) 일만 도구가 아니라 서버에서 `pnpm admin`으로 해요.
 
+## 는 것을 남에게 보여 주기
+
+통화한 날과 낱말 수, 짐작한 수준을 [본인도 고칠 수 없게 남겨서](docs/decisions/0025-tamper-evident-log.md) 누구나 보게 할 수 있어요. 이 도구를 만든 사람의 기록은 [english-log](https://genie49.github.io/english-log/)에 쌓여요.
+
 ## Railway와 Supabase에 올리기
 
 서버는 Railway에, PostgreSQL은 [Supabase 무료 요금제](docs/decisions/0018-supabase-free.md)에 둬요.
