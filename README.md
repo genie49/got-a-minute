@@ -109,7 +109,7 @@ claude mcp add --transport http got-a-minute http://localhost:3000/mcp \
 
 ## 는 것을 남에게 보여 주기
 
-통화한 날과 낱말 수, 짐작한 수준을 [본인도 고칠 수 없게 남겨서](docs/decisions/0025-tamper-evident-log.md) 누구나 보게 할 수 있어요. 이 도구를 만든 사람의 기록은 [english-log](https://genie49.github.io/english-log/)에 쌓여요.
+통화한 날과 낱말 수, 짐작한 수준을 [본인도 고칠 수 없게 남겨서](docs/decisions/0025-tamper-evident-log.md) 누구나 보게 할 수 있어요. 이 도구를 만든 사람의 기록은 [english-log](https://github.com/genie49/english-log)에 쌓이고, [AI에게 주소만 주면](docs/decisions/0026-log-for-ai.md) 읽고 확인할 수 있어요.
 
 ## Railway와 Supabase에 올리기
 

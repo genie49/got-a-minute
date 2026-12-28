@@ -1,10 +1,10 @@
 # 0025. 사용자도 고칠 수 없는 공개 기록
 
-2026-12-28
+2026-12-28 · 웹페이지로 보여 주고, 통화마다 파일을 만들고, 한 사람만 기록하기로 한 것은 [0026](0026-log-for-ai.md)에서 바꿨어요.
 
 ## 무엇을
 
-- 사용자의 영어가 어떻게 늘었는지를 누구나 보는 [웹페이지](https://genie49.github.io/english-log/)에 남겨요. 기록과 코드는 따로 만든 공개 저장소 [english-log](https://github.com/genie49/english-log)에 있어요.
+- 사용자의 영어가 어떻게 늘었는지를 누구나 보는 웹페이지에 남겨요. 기록과 코드는 따로 만든 공개 저장소 [english-log](https://github.com/genie49/english-log)에 있어요.
 - 한 시간마다 GitHub Actions가 전화 사업자에게서 통화 시간과 녹음을 직접 읽어요. 영어 낱말 수와 짐작한 수준은 우리 서버의 `/numbers/<사업자가 통화에 붙인 이름>`에서 받아요. 이것으로 통화마다 파일을 하나 만들고, GitHub가 [서명해서](https://docs.github.com/en/actions/concepts/security/artifact-attestations) 그때를 [지울 수 없는 공개 장부](https://docs.sigstore.dev/logging/overview/)에 남겨요.
 - 날짜와 숫자는 통화마다 저절로 공개해요. 목소리는 녹음 파일 전체의 지문만 공개하고, 사용자가 고른 통화만 통째로 열어요. 이름과 나눈 이야기는 공개하지 않아요.
 - 녹음 원본은 사업자가 90일 뒤에 지우기 전에, 사용자만 보는 저장소로 통째로 옮겨요. 녹음은 [좋다고 한 사람만](0024-recording-with-consent.md) 해요.
